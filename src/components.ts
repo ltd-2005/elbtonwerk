@@ -76,30 +76,39 @@ export function heroScroll(root: HTMLElement) {
 /* ============================== */
 /* Flex accordion (services)      */
 /* ============================== */
+/* Record crate: each service is a sleeve standing in a crate; the record slides up out of it and spins */
 export function accordion() {
-  return `<div class="acc" data-acc>${services.map((s, i) => `
-    <a class="acc-p" href="#/leistungen/${s.slug}" data-cursor="Open" style="--i:${i}">
-      ${ph(s.imgs[0], s.tint, 'auto', 'acc-ph')}
-      <span class="acc-veil"></span>
-      <span class="acc-title">${s.de}</span>
-      <span class="acc-body">
-        ${pill(s.en, ['mustard', 'blue', 'red', 'ink'][i])}
-        <span class="acc-short">${s.short}</span>
-        <span class="acc-price">${s.price}</span>
-      </span>
+  const tones = ['mustard', 'blue', 'red', 'ink']
+  const labels = ['var(--mustard)', 'var(--blue)', 'var(--red)', 'var(--paper)']
+  return `<div class="crate" data-acc>${services.map((s, i) => `
+    <a class="svc" href="#/leistungen/${s.slug}" data-cursor="Play" style="--lc:${labels[i]};--rot:${[-2.2, 1.6, -1.2, 2.4][i]}deg;--off:${[5, 0, 8, 2.5][i]}">
+      <div class="svc-stage">
+        <span class="rec" aria-hidden="true"><span class="rec-in"><span class="rec-lab"><b>${s.de}</b><i>${s.price.replace(/^from /, '')}</i></span></span></span>
+        <div class="svc-sleeve" data-tilt="9">
+          ${ph(s.imgs[0], s.tint, '1/1', 'svc-ph')}<span class="glare"></span>
+          <span class="svc-no">Side ${'ABCD'[i]}</span>
+          <h3 class="svc-t">${s.de}</h3>
+        </div>
+      </div>
+      <div class="svc-info">
+        ${pill(s.en, tones[i])}
+        <p>${s.short}</p>
+        <span class="svc-price">${s.price}</span>
+      </div>
     </a>`).join('')}</div>`
 }
 export function mountAccordion(root: HTMLElement) {
-  $$('[data-acc]', root).forEach((acc) => {
-    const ps = $$('.acc-p', acc)
-    const activate = (i: number) => ps.forEach((p, j) => {
-      p.classList.toggle('on', i === j)
-      if (!isPhone()) gsap.to(p, { flexGrow: i === j ? 3.4 : 1, duration: 0.9, ease: E.architect })
-      gsap.to($('.acc-title', p), { fontWeight: i === j ? 300 : 850, duration: 0.9, ease: E.architect })
-    })
-    ps.forEach((p, i) => { on(p, 'pointerenter', () => activate(i)); on(p, 'focus', () => activate(i)) })
-    activate(0)
-    if (!prefersReduced) gsap.from(ps, { yPercent: 30, autoAlpha: 0, duration: 1.2, ease: E.settle, stagger: 0.1, scrollTrigger: { trigger: acc, start: 'top 80%', once: true } })
+  $$('[data-acc]', root).forEach((crate) => {
+    if (prefersReduced) return
+    const svcs = $$('.svc', crate)
+    const tl = gsap.timeline({ scrollTrigger: { trigger: crate, start: 'top 78%', once: true } })
+    tl.from($$('.svc-stage', crate), { y: 160, rotate: (i) => (i % 2 ? 9 : -9), autoAlpha: 0, duration: 1.2, ease: E.settle, stagger: 0.12 })
+      .from($$('.svc-info', crate), { y: 40, autoAlpha: 0, duration: 0.9, ease: E.settle, stagger: 0.1 }, '-=.8')
+      // each record peeks out once, as if someone flicked through the crate
+      .fromTo($$('.rec', crate), { yPercent: 0 }, { yPercent: -34, duration: 0.5, ease: 'power2.out', stagger: 0.12, yoyo: true, repeat: 1, clearProps: 'transform' }, '-=.6')
+    onCleanup(() => tl.kill())
+    svcs.forEach((s) => on(s, 'focus', () => s.classList.add('is-on')))
+    svcs.forEach((s) => on(s, 'blur', () => s.classList.remove('is-on')))
   })
 }
 
