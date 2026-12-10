@@ -21,7 +21,6 @@ function render() {
   <section class="hero" data-hero data-drift>
     <div class="hero-bg" data-depth="-.35">${ph('Wide shot of the Saal at dusk, warm lamps, instruments waiting', T.oak, 'auto', 'hero-bg-ph')}</div>
     <div class="hero-wash" aria-hidden="true"></div>
-    <canvas class="hero-waves" aria-hidden="true"></canvas>
     <h1 class="hero-h" aria-label="Elbtonwerk, recording studio in Hamburg">
       <span class="hw hw-1" data-hchars aria-hidden="true">ELBTON</span>
       <span class="hero-ph h1p" data-depth="1.5" data-cursor="Listen">${ph('Guitarist on a stool in the Saal, head down', T.sand, '4/5')}</span>
@@ -183,70 +182,10 @@ function render() {
   </section>`
 }
 
-/* Ripple rings from the pointer: the cursor is a sound source. */
-function heroWaves(hero: HTMLElement) {
-  const c = $<HTMLCanvasElement>('.hero-waves', hero)!
-  if (prefersReduced) { c.remove(); return }
-  const g = c.getContext('2d')!
-  const dpr = Math.min(devicePixelRatio || 1, lowPower ? 1.25 : 1.75)
-  let W = 0, H = 0, visible = true
-  const size = () => { W = hero.clientWidth; H = hero.clientHeight; c.width = W * dpr; c.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0) }
-  size(); const ro = new ResizeObserver(size); ro.observe(hero); onCleanup(() => ro.disconnect())
-  const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting)); io.observe(hero); onCleanup(() => io.disconnect())
-  type R = { x: number; y: number; r: number; a: number; s: number }
-  const rings: R[] = []
-  let lx = 0, ly = 0, acc = 0, idle = 0
-  const ink = () => getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#2f2e2c'
-  let col = ink()
-  const mo = new MutationObserver(() => (col = ink())); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); onCleanup(() => mo.disconnect())
-  on(hero, 'pointermove', (e: PointerEvent) => {
-    const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top
-    acc += Math.hypot(x - lx, y - ly); lx = x; ly = y; idle = 0
-    if (acc > 70) { acc = 0; rings.push({ x, y, r: 4, a: 0.5, s: 1.6 + Math.random() }) }
-  })
-  on(hero, 'pointerdown', (e: PointerEvent) => { const r = hero.getBoundingClientRect(); for (let k = 0; k < 3; k++) rings.push({ x: e.clientX - r.left, y: e.clientY - r.top, r: 4 + k * 26, a: 0.7, s: 3.2 }) })
-  let t0 = 0
-  const tick = (time: number, dt: number) => {
-    if (!visible) return
-    idle += dt
-    // idle: a slow pulse from the studio pill, like a metronome
-    if (idle > 2600 && time - t0 > 1.1) { t0 = time; rings.push({ x: W * 0.62, y: H * 0.52, r: 10, a: 0.28, s: 1.3 }) }
-    g.clearRect(0, 0, W, H)
-    g.strokeStyle = col
-    for (let i = rings.length - 1; i >= 0; i--) {
-      const q = rings[i]
-      q.r += q.s * dt * 0.09; q.a *= 0.985
-      if (q.a < 0.01) { rings.splice(i, 1); continue }
-      g.globalAlpha = q.a; g.lineWidth = 1.2
-      g.beginPath(); g.arc(q.x, q.y, q.r, 0, Math.PI * 2); g.stroke()
-    }
-    g.globalAlpha = 1
-  }
-  gsap.ticker.add(tick); onCleanup(() => gsap.ticker.remove(tick))
-}
-
-/* Spotlight: the wash thins under the pointer to show the room behind. */
-function spotlight(hero: HTMLElement) {
-  if (!finePointer || prefersReduced) return
-  const wash = $('.hero-wash', hero)!
-  const p = { x: 0.62, y: 0.5, s: 0 }
-  const q = { x: 0.62, y: 0.5, s: 0 }
-  on(hero, 'pointermove', (e: PointerEvent) => { const r = hero.getBoundingClientRect(); q.x = (e.clientX - r.left) / r.width; q.y = (e.clientY - r.top) / r.height; q.s = 1 })
-  on(hero, 'pointerleave', () => (q.s = 0))
-  const tick = () => {
-    p.x += (q.x - p.x) * 0.08; p.y += (q.y - p.y) * 0.08; p.s += (q.s - p.s) * 0.06
-    wash.style.setProperty('--mx', `${(p.x * 100).toFixed(2)}%`)
-    wash.style.setProperty('--my', `${(p.y * 100).toFixed(2)}%`)
-    wash.style.setProperty('--ms', `${(p.s * 22).toFixed(2)}vmax`)
-  }
-  gsap.ticker.add(tick); onCleanup(() => gsap.ticker.remove(tick))
-}
 
 function mount(root: HTMLElement) {
   const hero = $('[data-hero]', root)!
   gsap.set(hero, { autoAlpha: 0 })
-  heroWaves(hero)
-  spotlight(hero)
   heroScroll(root)
   if (!prefersReduced) gsap.to($('.hero-bg', hero), { yPercent: 18, scale: 1.08, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } })
   const n = hamburgNow()
