@@ -54,6 +54,10 @@ The label is the caption shown on the placeholder and describes the shot. To use
 `public/img/` and change `ph()` to render an `<img>` inside `.ph-in` (keep the `.ph` wrapper so the reveal and
 parallax effects still work). Searching `src/` for a caption finds the exact slot.
 
+## Background textures
+
+The page background and the section textures (`tx-dots`, `tx-weave`, `tx-check`, `tx-slats`, `tx-rings`) are drawn in code. Prompts for real texture photos and the footer photo are in `docs/background-image-prompts.md`.
+
 ## Forms
 
 All forms (booking, newsletter, instrument reservation) are for show only. They validate and animate but send nothing.

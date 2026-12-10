@@ -8,7 +8,7 @@ import { renderMap } from '../core/map'
 import { prefersReduced, on, onCleanup, $, $$, clamp, finePointer } from '../core/env'
 import { E } from '../core/motion'
 import {
-  btn, pill, head, roll, arrow, pageHero, heroIntro, heroScroll, acoustics, mountAcoustics, rentalGrid, mountRental, itemCard,
+  btn, pill, head, roll, arrow, pageHero, heroIntro, heroScroll, acoustics, mountAcoustics, rentalGrid, mountRental, itemCard, collage,
   storyStack, mountStack, processLine, mountProcess, talesList, mountTales, bookingForm, mountBooking, marquee, floorPlan, mountPlans,
   cardLoop, mountLoop, cable, mountCable, burst,
 } from '../components'
@@ -49,7 +49,7 @@ function gallery(imgs: [string, Tint][]) {
   return `<div class="gal">${imgs.map(([l, t], i) => `<div class="gal-i g${i % 3}" data-parallax="${[0.06, -0.08, 0.1][i % 3]}">${ph(l, t, ['4/5', '3/2', '1/1'][i % 3], '', `data-img="${['up', 'left', 'down'][i % 3]}"`)}</div>`).join('')}</div>`
 }
 function ctaBand(title: string, label = 'Book a session', href = '#/kontakt') {
-  return `<section class="cta-band"><div class="wrap cta-in"><h2 class="h-xl" data-split>${title}</h2>${btn(href, label, 'mustard', 'btn--lg')}</div></section>`
+  return `<section class="cta-band">${marquee(['Book a session', 'Aufnahme', 'Klangdesign', 'Feinschliff', 'Verleih', 'Musikwerkstatt'], -1, 'ink')}<div class="wrap cta-in"><h2 class="h-xl" data-split>${title}</h2>${btn(href, label, 'mustard', 'btn--lg')}</div></section>`
 }
 /** Sticky preview column that swaps as blocks scroll past. */
 function mountStickyPv(root: HTMLElement) {
@@ -96,7 +96,7 @@ const servicesPage: Page = {
       <div>${head('How long things <em>take</em>', 'Median project length in working days, 2025. Most of it is listening.')}</div>
       <figure class="chart-card" data-r="up"><figcaption><b>Days per project</b><span>Median, all clients</span></figcaption>${hBars(['Single, recorded and mixed', 'EP of four songs', 'Album', 'Short film sound', 'Game sound pack', 'Werkstatt song'], [3, 6, 14, 9, 21, 4], ' days')}</figcaption></figure>
     </section>
-    <section class="sec wrap">${head('One process for <em>everything</em>')}${processLine([['Anfrage', 'Tell us the project in a few lines.'], ['Vorgespräch', 'A call with the person who will do the work.'], ['Arbeit', 'Sessions, design or mixing in the right room.'], ['Korrektur', 'Two rounds of notes, included.'], ['Abgabe', 'Files in every format you need.']])}</section>
+    <section class="sec wrap tx tx-weave" data-zone="dark">${head('One process for <em>everything</em>')}${processLine([['Anfrage', 'Tell us the project in a few lines.'], ['Vorgespräch', 'A call with the person who will do the work.'], ['Arbeit', 'Sessions, design or mixing in the right room.'], ['Korrektur', 'Two rounds of notes, included.'], ['Abgabe', 'Files in every format you need.']])}</section>
     ${ctaBand('Not sure which one you <em>need</em>?', 'Ask Svea')}`,
   mount: (root) => { baseMount(root); mountProcess(root) },
   intro,
@@ -119,12 +119,13 @@ const servicePage: Page = {
       </div>
     </section>
     ${gallery(s.imgs.map((l, j) => [l, [s.tint, T.sand, T.fog][j]] as [string, Tint]))}
-    <section class="sec wrap split2 rev">
+    <section class="sec wrap split2 rev tx tx-dots">
       <figure class="chart-card" data-r="left"><figcaption><b>${s.chart.title}</b><span>${s.chart.note}</span></figcaption>${barChart(s.chart.labels, s.chart.values, s.chart.unit)}</figure>
       <div class="price-card" data-r="right" data-tilt="5"><span class="gloss"></span>${pill('Preis', 'mustard')}<p class="pc-big">${s.price}</p><p>${s.priceNote}</p>${btn('#/kontakt', 'Book ' + s.de, 'red')}</div>
     </section>
-    <section class="sec wrap">${head('Step by <em>step</em>')}${processLine(s.steps)}</section>
+    <section class="sec wrap tx tx-weave" data-zone="dark">${head('Step by <em>step</em>')}${processLine(s.steps)}</section>
     <section class="sec wrap">${head('Made with ' + s.de)}${storyStack(rel)}</section>
+    <section class="mq-sec">${marquee(['Aufnahme', 'Klangdesign', 'Feinschliff', 'Musikwerkstatt', 'Kehrwieder 12'], 1, 'plain')}</section>
     <section class="wrap">${nextLink(`#/leistungen/${nx.slug}`, 'Next service', nx.de)}</section>`
   },
   mount: (root) => { baseMount(root); mountProcess(root); mountStack(root) },
@@ -146,12 +147,12 @@ const roomsPage: Page = {
           <div class="rc-info"><h2 class="h-m">${r.de}</h2>${pill(r.en, tones[i % 4])}<p>${r.size} m², ${r.ceiling} m ceiling, RT60 ${r.rt60} s</p></div>
         </a>`).join('')}</div>
     </section>
-    <section class="sec wrap">${head('Compare the <em>sound</em>', 'Frequency response and character for each room, measured in January 2026.')}${acoustics()}</section>
+    <section class="sec wrap tx tx-weave" data-zone="dark">${head('Compare the <em>sound</em>', 'Frequency response and character for each room, measured in January 2026.')}${acoustics()}</section>
     <section class="sec wrap split2">
       <figure class="chart-card" data-r="left"><figcaption><b>Floor space</b><span>Square metres</span></figcaption>${hBars(rooms.map((r) => r.de), rooms.map((r) => r.size), ' m²')}</figure>
       <figure class="chart-card" data-r="right"><figcaption><b>Reverb time</b><span>RT60 in seconds at 500 Hz</span></figcaption>${barChart(rooms.map((r) => r.de.replace(/^(Der|Die|Das) /, '')), rooms.map((r) => r.rt60), ' s')}</figure>
     </section>
-    <section class="sec wrap avail">
+    <section class="sec wrap avail tx tx-dots">
       <div class="avail-l"><h2 class="h-l" data-split>When rooms are <em>free</em></h2><p data-r="up">Hover a month to see how full each room is. Summer evenings are the quiet time.</p></div>
       <figure class="chart-card avail-r" data-r="up"><figcaption><b>Booked share by month</b><span>2026</span></figcaption>${heatmap(availability.months, availability.rows)}</figure>
     </section>
@@ -173,12 +174,13 @@ const roomPage: Page = {
       <div><h2 class="h-l" data-split>The <em>room</em></h2>${r.body.map((b) => `<p data-r="up">${b}</p>`).join('')}<div class="fits" data-r="up">${r.fits.map((f, j) => pill(f, tones[j % 4])).join('')}</div></div>
       <figure class="chart-card plan-card" data-r="grow"><figcaption><b>Floor plan</b><span>${r.plan[0]} x ${r.plan[1]} m, main mic position marked</span></figcaption>${floorPlan(r.plan[0], r.plan[1], r.de)}</figure>
     </section>
-    <section class="sec wrap">${head('How it <em>sounds</em>')}${acoustics(r.slug)}</section>
+    <section class="sec wrap tx tx-weave" data-zone="dark">${head('How it <em>sounds</em>')}${acoustics(r.slug)}</section>
     ${gallery(r.imgs.map((l, j) => [l, [r.tint, T.sand, T.fog][j]] as [string, Tint]))}
-    <section class="sec wrap gear">
+    <section class="sec wrap gear tx tx-slats">
       ${head('In the <em>room</em>')}
       <ul class="gear-list">${r.gear.map((g, j) => `<li data-r="left" data-delay="${j * 0.05}"><span class="gear-n">${String(j + 1).padStart(2, '0')}</span>${g}</li>`).join('')}</ul>
     </section>
+    <section class="mq-sec">${marquee(rooms.map((x) => x.de), 1, 'plain')}</section>
     <section class="wrap">${nextLink(`#/raeume/${nx.slug}`, 'Next room', nx.de)}</section>`
   },
   mount: (root) => { baseMount(root); mountAcoustics(root); mountPlans(root) },
@@ -196,13 +198,13 @@ const rentalPage: Page = {
     const top = [...items].sort((a, b) => b.popularity - a.popularity).slice(0, 6)
     return `
     ${pageHero({ words: ['VER', 'LEIH'], pills: ['Instrument rental', 'From €12 a day'], lead: '140 instruments, serviced by Ole between every rental. Pick up at the canal door, or we deliver anywhere in Hamburg for €35.', imgs: [['Guitar wall in the Verleih, shallow focus', T.amber], ['Instrument cases stacked by the loading door', T.brick]], crumbs: [['#/', 'Home'], ['', 'Verleih']], meta: [['Desk', 'Mon-Sat 10-19'], ['Delivery', '€35 each way']] })}
-    <section class="sec wrap">${processLine([['Reservieren', 'Reserve online or at the desk.'], ['Abholen', 'Pick up at the canal door with ID and deposit.'], ['Spielen', 'Keep it a day, a week or a tour.'], ['Zurück', 'Bring it back, Ole checks it, deposit returns.']])}</section>
+    <section class="sec wrap tx tx-weave" data-zone="dark">${processLine([['Reservieren', 'Reserve online or at the desk.'], ['Abholen', 'Pick up at the canal door with ID and deposit.'], ['Spielen', 'Keep it a day, a week or a tour.'], ['Zurück', 'Bring it back, Ole checks it, deposit returns.']])}</section>
     <section class="sec wrap">${head('The <em>whole wall</em>', 'Filter by family. Every price is per day, with a weekly rate on each page.')}${rentalGrid()}</section>
     <section class="sec wrap split2">
       <figure class="chart-card" data-r="left"><figcaption><b>Rental days by family</b><span>2025</span></figcaption>${donut(byCat, '1,612', 'rental days')}</figure>
       <figure class="chart-card" data-r="right"><figcaption><b>Most wanted</b><span>Rental days per instrument, 2025</span></figcaption>${hBars(top.map((t) => t.name), top.map((t) => t.popularity), ' days')}</figure>
     </section>
-    <section class="sec wrap split2"><div>${head('Verleih <em>questions</em>')}</div>${faq([faqs[1], ['What is the deposit?', 'Between €250 and €1,200 depending on the instrument, held on your card and released when Ole has checked it.'], ['Can I take it on tour?', 'Yes, inside the EU. Ask for a tour rate, which is cheaper from three weeks.'], ['What if I break something?', 'Tell us. Small repairs are on us. Bigger ones come out of the deposit at cost.']])}</section>
+    <section class="sec wrap split2 tx tx-check"><div>${head('Verleih <em>questions</em>')}</div>${faq([faqs[1], ['What is the deposit?', 'Between €250 and €1,200 depending on the instrument, held on your card and released when Ole has checked it.'], ['Can I take it on tour?', 'Yes, inside the EU. Ask for a tour rate, which is cheaper from three weeks.'], ['What if I break something?', 'Tell us. Small repairs are on us. Bigger ones come out of the deposit at cost.']])}</section>
     ${ctaBand('Need it for <em>tonight</em>?', 'Call the Verleih desk', 'tel:+494038612209')}`
   },
   mount: (root) => { baseMount(root); mountRental(root); mountProcess(root) },
@@ -224,7 +226,7 @@ const itemPage: Page = {
     const rel = items.filter((x) => x.cat === it.cat && x.slug !== it.slug).concat(items.filter((x) => x.cat !== it.cat)).slice(0, 4)
     return `
     ${pageHero({ words: twoWords(it.name), pills: [it.en + ', ' + it.year, `€${it.day} a day`], lead: it.note, imgs: [[it.img, it.tint], ['Detail of the same instrument, macro', T.sand]], crumbs: [['#/', 'Home'], ['#/verleih', 'Verleih'], ['', it.name]], meta: [['Family', `${it.cat}, ${rentalCatsEn[it.cat]}`], ['Condition', it.cond]] })}
-    <section class="sec wrap item-detail">
+    <section class="sec wrap item-detail tx tx-dots">
       <div class="id-l">
         <dl class="spec">${[['Built', String(it.year)], ['Per day', `€${it.day}`], ['Per week', `€${it.week}`], ['Deposit', `€${it.deposit}`], ['Condition', it.cond], ['Family', `${it.cat} (${rentalCatsEn[it.cat]})`]].map(([k, v]) => `<div data-r="left"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       </div>
@@ -234,17 +236,17 @@ const itemPage: Page = {
           <label class="field"><span>Days: <b data-calc-d>3</b></span><input type="range" min="1" max="28" value="3" data-calc-r></label>
           <p class="calc-total"><span data-calc-t>€${it.day * 3}</span><small>plus €${it.deposit} deposit, released on return</small></p>
           <div class="calc-bar"><i data-calc-bar></i></div>
-          <button class="btn btn--red" type="button" data-reserve data-magnetic><span class="btn-fill"></span><span class="btn-t">${roll('Reserve this instrument')}</span></button>
+          <button class="btn btn--red" type="button" data-reserve><span class="btn-fill"></span><span class="btn-t">${roll('Reserve this instrument')}</span></button>
           <p class="calc-note" hidden data-reserve-note>Reserved for you to confirm at the Verleih desk. Ole will check it over before pickup.</p>
         </div>
         <div class="chart-card" data-r="up"><h2 class="h-s">Free days</h2>${calendar(i + 3)}<p class="cal-key"><i></i>Free <i class="b"></i>Booked</p></div>
       </div>
     </section>
-    <section class="sec wrap">${head('Also on the <em>wall</em>')}<div class="rent-grid four">${rel.map(itemCard).join('')}</div></section>
+    <section class="sec wrap">${head('Also on the <em>wall</em>')}${collage(rel)}</section>
     ${ctaBand('Record with it <em>here</em> instead?', 'Book a room with it')}`
   },
   mount: (root) => {
-    baseMount(root)
+    baseMount(root); mountRental(root)
     $$('[data-calc]', root).forEach((c) => {
       const day = Number(c.dataset.day), week = Number(c.dataset.week)
       const r = $<HTMLInputElement>('[data-calc-r]', c)!, t = $('[data-calc-t]', c)!, bar = $('[data-calc-bar]', c)!
@@ -275,7 +277,7 @@ const storiesPage: Page = {
   label: () => ['Geschichten', 'Stories'],
   render: () => `
     ${pageHero({ words: ['MADE', 'HERE'], pills: ['Geschichten', 'Six projects, start to finish'], lead: 'A folk album with a fish market choir, a film recorded on a pilot boat, a game that sounds like the North Sea. The full story of each, with the numbers.', imgs: [['Band listening to a playback, backs to camera', T.harbor], ['Vinyl test pressing on the Brücke desk', T.amber]], crumbs: [['#/', 'Home'], ['', 'Geschichten']] })}
-    <section class="sec wrap">
+    <section class="sec wrap tx tx-weave" data-zone="dark">
       <div class="masonry">${stories.map((s, i) => `
         <a class="story-card sc${i % 3}" href="#/geschichten/${s.slug}" data-tilt="5" data-cursor="Read" data-r="${['up', 'rise', 'grow'][i % 3]}">
           <div class="sc-media">${ph(s.imgs[0], s.tint, ['4/5', '1/1', '3/4'][i % 3])}<span class="gloss"></span></div>
@@ -301,17 +303,18 @@ const storyPage: Page = {
     return `
     ${pageHero({ words: twoWords(s.title), pills: [s.kind + ', ' + s.year, s.client], lead: s.lead, imgs: [[s.imgs[0], s.tint], [s.imgs[1], T.fog]], crumbs: [['#/', 'Home'], ['#/geschichten', 'Geschichten'], ['', s.title]] })}
     <section class="sec wrap">${factsRow(s.stats)}</section>
-    <section class="sec wrap prose2">
+    <section class="sec wrap prose2 tx tx-slats">
       <div class="prose2-l"><div class="sticky-q"><blockquote class="pull" data-split>“${s.quote}”</blockquote><p class="pull-who" data-r="up">${s.who}</p></div></div>
       <div class="prose2-r">${s.body.map((b, j) => `<p data-r="up" ${j === 0 ? 'class="lead dropcap"' : ''}>${b}</p>`).join('')}
         <div class="rooms-used" data-r="up"><span>Rooms used</span>${s.rooms.map((rs) => { const r = rooms.find((x) => x.slug === rs)!; return `<a class="pill pill--line" href="#/raeume/${rs}">${r.de}</a>` }).join('')}</div>
       </div>
     </section>
     <section class="strip" data-strip data-cursor="Drag"><div class="strip-track">${[...s.imgs, 'Session notes pinned to brick', 'Playback on the Brücke speakers'].map((l, j) => `<div class="strip-i">${ph(l, [s.tint, T.sand, T.fog, T.brick, T.night][j], ['4/5', '3/2', '1/1', '3/4', '3/2'][j])}</div>`).join('')}</div></section>
-    <section class="sec wrap split2">
+    <section class="sec wrap split2 tx tx-weave" data-zone="dark">
       <div>${head('Where the <em>hours</em> went', 'Share of studio time by stage.')}</div>
       <figure class="chart-card" data-r="up"><figcaption><b>Time split</b><span>${s.title}</span></figcaption>${donut(s.split, String(s.year), s.kind.toLowerCase())}</figure>
     </section>
+    <section class="mq-sec">${marquee(stories.map((x) => x.title), 1, 'plain')}</section>
     <section class="wrap">${nextLink(`#/geschichten/${nx.slug}`, 'Next story', nx.title)}</section>`
   },
   mount: (root) => {
@@ -344,10 +347,10 @@ const talesPage: Page = {
       </a>
     </section>
     <section class="sec wrap">${head('All <em>tales</em>')}${talesList()}</section>
-    <section class="sec wrap news" data-r="up">
+    <section class="sec wrap news tx tx-weave" data-zone="dark" data-r="up">
       <h2 class="h-l" data-split>The <em>Hafenpost</em></h2>
       <p>One email a month. A tale, free Werkstatt places and the instruments that just came back from repair.</p>
-      <form class="news-f" data-news novalidate><label class="sr" for="nl-e">Email</label><input id="nl-e" type="email" placeholder="name@example.de" autocomplete="email"><button class="btn btn--red" type="submit" data-magnetic><span class="btn-fill"></span><span class="btn-t">${roll('Subscribe')}</span></button><p class="news-ok" hidden>Danke. The next Hafenpost goes out on the first Monday of the month.</p></form>
+      <form class="news-f" data-news novalidate><label class="sr" for="nl-e">Email</label><input id="nl-e" type="email" placeholder="name@example.de" autocomplete="email"><button class="btn btn--red" type="submit"><span class="btn-fill"></span><span class="btn-t">${roll('Subscribe')}</span></button><p class="news-ok" hidden>Danke. The next Hafenpost goes out on the first Monday of the month.</p></form>
     </section>`
   },
   mount: (root) => {
@@ -378,6 +381,7 @@ const talePage: Page = {
         <p class="tale-sign" data-r="up">Written by ${['Ole Petersen', 'Merle Johannsen', 'Merle Johannsen', 'Jannik Behrens', 'Ole Petersen', 'Svea Lorenzen'][i]}</p>
       </div>
     </article>
+    <section class="mq-sec">${marquee(['Hafenpost', 'Speicherstadt', 'Elbe', 'Block P', 'Kehrwiederfleet'], 1, 'plain')}</section>
     <section class="wrap">${nextLink(`#/erzaehlungen/${nx.slug}`, 'Next tale', nx.title)}</section>`
   },
   mount: (root) => {
@@ -402,7 +406,7 @@ const aboutPage: Page = {
   render: () => `
     ${pageHero({ words: ['SINCE', '2009'], pills: ['Über uns', 'Six people, one warehouse'], lead: 'Merle signed the lease on the third floor of Block P with a desk from a closing radio studio. Seventeen years later the building is full of us.', imgs: [['Team on the loading dock, backs to camera, harbour behind', T.harbor], ['Old coffee winch on the warehouse facade', T.rust]], crumbs: [['#/', 'Home'], ['', 'Über uns']] })}
     <section class="sec wrap intro"><p class="intro-t" data-scrub>The building was a coffee warehouse until 1974 and a carpet store until 2007. We kept the columns, the winch and the smell on wet days. Everything else we built to make records that sound like a room and not like a computer.</p></section>
-    <section class="sec wrap tline" data-tline>
+    <section class="sec wrap tline tx tx-rings" data-tline>
       <div class="tline-year" aria-hidden="true"><span class="ty-roll">${timeline.map((t) => `<b>${t.year}</b>`).join('')}</span></div>
       <ol class="tline-list">${timeline.map((t) => `<li class="tl-i" data-year="${t.year}"><h3 class="h-s">${t.title}</h3><p>${t.text}</p><div class="tl-ph" data-img="left">${ph(`${t.title}, ${t.year}`, [T.oak, T.night, T.amber, T.sand, T.brick, T.harbor, T.sky][timeline.indexOf(t) % 7], '3/2')}</div></li>`).join('')}</ol>
     </section>
@@ -411,7 +415,7 @@ const aboutPage: Page = {
       <div>${head('Growing <em>slowly</em>', 'Sessions per year. We would rather fill five rooms well than open a sixth.')}</div>
       <figure class="chart-card" data-r="up"><figcaption><b>Sessions per year</b><span>2012-2026</span></figcaption>${lineChart(sessionsPerYear.map((s) => String(s[0])), [{ name: 'Sessions', values: sessionsPerYear.map((s) => s[1]) }], { min: 0, max: 500 })}</figure>
     </section>
-    <section class="sec wrap values">
+    <section class="sec wrap values tx tx-weave" data-zone="dark">
       ${head('What we <em>promise</em>')}
       <div class="val-grid">${[['Prices before you book', 'You see the number before we start. Overtime is announced, never discovered.'], ['Raw files are yours', 'Every take, every stem, on a drive you keep.'], ['Free places for teenagers', '24 Nachwuchs places a month for young people from Wilhelmsburg and Veddel.'], ['Instruments get looked after', 'Ole services every rental between every booking.']].map(([h, p], i) => `<div class="val val${i}" data-r="${['dropTilt', 'rise', 'dropTilt', 'rise'][i]}" data-tilt="6">${pill(String(i + 1), tones[i], 'val-n')}<h3 class="h-s">${h}</h3><p>${p}</p><span class="gloss"></span></div>`).join('')}</div>
     </section>
@@ -436,14 +440,14 @@ const pricesPage: Page = {
   label: () => ['Preise', 'Prices'],
   render: () => `
     ${pageHero({ words: ['FAIR', 'PRICES'], pills: ['Preise', 'All prices include VAT'], lead: 'Hourly, daily or weekly, always with an engineer. You see the total before you book, and overtime is announced before it happens.', imgs: [['Invoice-free handshake over the console, hands only', T.amber], ['Clock on a brick wall above the door', T.brick]], crumbs: [['#/', 'Home'], ['', 'Preise']] })}
-    <section class="sec wrap"><div class="plans">${plans.map((p, i) => `
+    <section class="sec wrap tx tx-dots"><div class="plans">${plans.map((p, i) => `
       <div class="plan plan--${p.tone} ${i === 1 ? 'hot' : ''}" data-tilt="5" data-r="${['left', 'up', 'right'][i]}">
         <span class="gloss"></span>${pill(p.en, p.tone === 'red' ? 'ink' : p.tone)}
         <h2 class="h-m">${p.name}</h2><p class="plan-price"><b>${p.price}</b><span>${p.per}</span></p><p>${p.text}</p>
         <ul class="ticks">${p.list.map((x) => `<li>${x}</li>`).join('')}</ul>
         ${btn('#/kontakt', 'Book ' + p.en.toLowerCase(), i === 1 ? 'ink' : 'line')}
       </div>`).join('')}</div></section>
-    <section class="sec wrap split2 est-sec">
+    <section class="sec wrap split2 est-sec tx tx-weave" data-zone="dark">
       <div>${head('Work out your <em>total</em>', 'Move the sliders. The number is what you pay, VAT included.')}</div>
       <div class="chart-card est" data-est data-r="up">
         <label class="field"><span>Room</span><select data-e-room>${rooms.map((r) => `<option value="${r.slug}">${r.de}</option>`).join('')}</select></label>
@@ -458,7 +462,7 @@ const pricesPage: Page = {
     <section class="sec wrap">${head('Room <em>rates</em>')}
       <table class="rates" data-r="up"><thead><tr><th>Room</th><th>Hour</th><th>Day</th><th>Dry hire</th></tr></thead><tbody>${rooms.map((r, i) => `<tr><th scope="row">${r.de}</th><td>${r.rate}</td><td>${['€720', '€420', 'with any room', '€540', '€380'][i]}</td><td>${['€55 / h', '€35 / h', 'no', '€45 / h', '€30 / h'][i]}</td></tr>`).join('')}</tbody></table>
     </section>
-    <section class="sec wrap split2"><div>${head('Questions about <em>money</em>')}</div>${faq(faqs)}</section>
+    <section class="sec wrap split2 tx tx-check"><div>${head('Questions about <em>money</em>')}</div>${faq(faqs)}</section>
     ${ctaBand('Want a fixed <em>quote</em>?', 'Ask for a quote')}`,
   mount: (root) => {
     baseMount(root)
@@ -492,7 +496,8 @@ const contactPage: Page = {
   label: () => ['Kontakt', 'Say moin'],
   render: () => `
     ${pageHero({ words: ['SAY', 'MOIN'], pills: ['Kontakt', 'Answer within one working day'], lead: `Book a session, ask about a rental, or just come by. ${studio.street}, ${studio.city}.`, imgs: [['Front desk with a bell and a plant', T.moss], ['Loading door open onto the canal', T.harbor]], crumbs: [['#/', 'Home'], ['', 'Kontakt']], meta: [['Phone', studio.phone], ['Email', studio.email]] })}
-    <section class="sec wrap book">
+    <section class="mq-sec">${marquee(['Moin', 'Kehrwieder 12', 'Speicherstadt', 'U3 Baumwall', 'Hafenpost'], -1, 'plain')}</section>
+    <section class="sec wrap book tx tx-check">
       <div class="book-l">
         <h2 class="h-l" data-split>Book <em>a session</em></h2>
         <p data-r="up">Three short steps. Svea sends dates and a fixed quote.</p>
@@ -500,7 +505,7 @@ const contactPage: Page = {
       </div>
       <div class="book-r" data-r="up">${bookingForm()}</div>
     </section>
-    <section class="sec wrap visit">
+    <section class="sec wrap visit tx tx-weave" data-zone="dark">
       <div class="visit-l">
         <h2 class="h-l" data-split>Opening <em>hours</em></h2>
         <ul class="hours" data-r="up">${studio.hours.map((h) => `<li><span>${h[0]}</span><b>${h[1]}-${h[2]}</b></li>`).join('')}<li><span>Verleih desk</span><b>Mon-Sat 10:00-19:00</b></li></ul>

@@ -369,3 +369,35 @@ export const genres: [string, number][] = [['Indie', 812], ['Folk', 604], ['Jazz
 export const sessionsPerYear: [number, number][] = [[2012, 118], [2014, 176], [2016, 244], [2018, 301], [2020, 212], [2022, 338], [2024, 402], [2026, 446]]
 
 export const marqueeWords = ['Aufnahme', 'Klangdesign', 'Feinschliff', 'Musikwerkstatt', 'Verleih', 'Speicherstadt']
+
+/* ---------------- Emphasis ----------------
+   Key facts in bold, German names in the accent colour, and the line that lands
+   (the end of a quote, the close of a story) set apart. Applied once to the copy. */
+const TERMS = ['Musikwerkstatt', 'Elbphilharmonie', 'Speicherstadt', 'Hafenklavier', 'Klangdesign', 'Feinschliff', 'Dachboden', 'Fischmarkt', 'Foley pit', 'Werkstatt', 'Bandecho', 'Aufnahme', 'Verleih', 'Brücke', 'Kammer', 'Keller', 'Saal', 'Elbe']
+const NUM = /(?<![\w€>])(€?\d[\d,.:]*(?:\s?(?:%|m²|metres|centimetres|minutes?|days?|nights?|hours?|weeks?|weekends|singers|sacks|songs|guitars|episodes|sound files|instruments|am|pm|Hz|inch))?)(?![\w<])/g
+const SENT = /(?<=[.!?])\s+(?=[A-Z0-9“"])/
+function term(t: string) {
+  for (const w of TERMS) {
+    const re = new RegExp(`(?<![\\wäöüÄÖÜß>])${w}(?![\\wäöüß])`)
+    if (re.test(t)) return t.replace(re, `<b class="hl">${w}</b>`)
+  }
+  return t
+}
+const nums = (t: string) => t.replace(NUM, '<b>$1</b>')
+function landing(t: string, cls: string) {
+  const parts = t.split(SENT)
+  if (parts.length > 1) { const last = parts.pop()!; return `${parts.join(' ')} <span class="${cls}">${last}</span>` }
+  const k = t.lastIndexOf(', ')
+  return k > 0 ? `${t.slice(0, k + 2)}<span class="${cls}">${t.slice(k + 2)}</span>` : `<span class="${cls}">${t}</span>`
+}
+const richLead = (t: string) => term(nums(t))
+const richBody = (arr: string[]) => arr.map((p, i) => { let o = term(nums(p)); if (i === arr.length - 1) { const parts = o.split(SENT); if (parts.length > 1) { const last = parts.pop()!; o = `${parts.join(' ')} <b>${last}</b>` } } return o })
+const richQuote = (t: string) => landing(nums(t), 'hl')
+services.forEach((s) => { s.lead = richLead(s.lead); s.body = richBody(s.body) })
+rooms.forEach((r) => { r.lead = richLead(r.lead); r.body = richBody(r.body) })
+items.forEach((it) => { it.note = richLead(it.note) })
+stories.forEach((s) => { s.lead = richLead(s.lead); s.body = richBody(s.body); s.quote = richQuote(s.quote) })
+tales.forEach((t) => { t.lead = richLead(t.lead); t.body = richBody(t.body) })
+testimonials.forEach((t) => { t.quote = richQuote(t.quote) })
+team.forEach((p) => { p.note = nums(p.note) })
+timeline.forEach((t) => { t.text = term(nums(t.text)) })

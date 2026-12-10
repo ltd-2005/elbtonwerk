@@ -100,9 +100,10 @@ export function mountMap(root: HTMLElement) {
     gsap.to(walker, { motionPath: { path: route, align: route, alignOrigin: [0.5, 0.5] }, duration: 3.2, ease: 'sine.inOut', repeat: -1, yoyo: true, delay: 2.4 })
 
     if (finePointer) {
-      const tiltEl = map.querySelector('.map-tilt')!
-      const rx = gsap.quickTo(tiltEl, 'rotateX', { duration: 1, ease: 'power3.out' }), ry = gsap.quickTo(tiltEl, 'rotateY', { duration: 1, ease: 'power3.out' })
-      gsap.set(tiltEl, { transformPerspective: 1400 })
+      const tiltEl = map.querySelector<HTMLElement>('.map-tilt')!
+      const st = { rx: 0, ry: 0 }
+      const write = () => { tiltEl.style.transform = `perspective(1400px) rotateX(${st.rx.toFixed(2)}deg) rotateY(${st.ry.toFixed(2)}deg)` }
+      const rx = gsap.quickTo(st, 'rx', { duration: 1, ease: 'power3.out', onUpdate: write }), ry = gsap.quickTo(st, 'ry', { duration: 1, ease: 'power3.out', onUpdate: write })
       on(map, 'pointermove', (e: PointerEvent) => { const r = map.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - 0.5) * 8); rx(-((e.clientY - r.top) / r.height - 0.5) * 6) })
       on(map, 'pointerleave', () => { rx(0); ry(0) })
     }

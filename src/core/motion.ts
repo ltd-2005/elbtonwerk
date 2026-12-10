@@ -13,6 +13,8 @@ export const E = {
 }
 
 /* ---------- Split headings ---------- */
+// once a line or word has risen into place its mask stops clipping, so accents, commas and descenders are never cut
+const release = (self: SplitText) => { (self as any).masks?.forEach((m: HTMLElement) => { m.style.overflow = 'visible'; m.style.clipPath = 'none' }) }
 function splitHeads(root: HTMLElement) {
   $$('[data-split]', root).forEach((el) => {
     const mode = el.dataset.split || 'lines'
@@ -25,7 +27,7 @@ function splitHeads(root: HTMLElement) {
         onSplit(self) {
           gsap.set(el, { autoAlpha: 1 })
           return gsap.from(self.chars, {
-            yPercent: 115, rotate: 8, transformOrigin: '0% 100%', duration: 1.1, ease: E.settle, stagger: 0.018,
+            yPercent: 115, rotate: 8, transformOrigin: '0% 100%', duration: 1.1, ease: E.settle, stagger: 0.018, onComplete: () => release(self),
             scrollTrigger: immediate ? undefined : { trigger: el, start, once: true },
           })
         },
@@ -47,7 +49,7 @@ function splitHeads(root: HTMLElement) {
         onSplit(self) {
           gsap.set(el, { autoAlpha: 1 })
           const ems = el.querySelectorAll('em')
-          const tl = gsap.timeline({ scrollTrigger: immediate ? undefined : { trigger: el, start, once: true } })
+          const tl = gsap.timeline({ scrollTrigger: immediate ? undefined : { trigger: el, start, once: true }, onComplete: () => release(self) })
           tl.from(self.lines, { yPercent: 112, rotate: 2.5, transformOrigin: '0 100%', duration: 1.15, ease: E.settle, stagger: 0.08 })
           if (ems.length) tl.from(ems, { color: 'currentColor', duration: 0.8, ease: E.quiet }, '-=.6')
           return tl
@@ -202,17 +204,26 @@ export function tilt(root: ParentNode) {
   if (!finePointer || prefersReduced) return
   $$('[data-tilt]', root as HTMLElement).forEach((el) => {
     const max = parseFloat(el.dataset.tilt || '8')
-    gsap.set(el, { transformPerspective: 900 })
-    const rx = gsap.quickTo(el, 'rotateX', { duration: 0.7, ease: 'power3.out' })
-    const ry = gsap.quickTo(el, 'rotateY', { duration: 0.7, ease: 'power3.out' })
-    const gloss = el.querySelector<HTMLElement>('.gloss')
+    // tween a proxy and write the transform ourselves, so GSAP never owns this element's 3D state
+    const st = { rx: 0, ry: 0, s: 1 }
+    const write = () => { el.style.transform = st.rx || st.ry || st.s !== 1 ? `perspective(1000px) rotateX(${st.rx.toFixed(2)}deg) rotateY(${st.ry.toFixed(2)}deg) scale(${st.s.toFixed(3)})` : '' }
+    const mk = (k: 'rx' | 'ry' | 's') => gsap.quickTo(st, k, { duration: 0.6, ease: 'power3.out', onUpdate: write })
+    const rx = mk('rx'), ry = mk('ry'), sc = mk('s')
+    const glares = $$('.glare, .gloss', el)
     on(el, 'pointermove', (e: PointerEvent) => {
       const r = el.getBoundingClientRect()
       const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height
-      ry((px - 0.5) * max * 2); rx(-(py - 0.5) * max * 2)
-      if (gloss) gloss.style.background = `radial-gradient(60% 60% at ${px * 100}% ${py * 100}%, rgba(255,255,255,.28), transparent 70%)`
+      ry((px - 0.5) * max * 2); rx(-(py - 0.5) * max * 2); sc(1.03)
+      // glare tracks the pointer inside each glare layer
+      glares.forEach((g) => {
+        const gr = g.getBoundingClientRect()
+        g.style.setProperty('--gx', `${((e.clientX - gr.left) / gr.width) * 100}%`)
+        g.style.setProperty('--gy', `${((e.clientY - gr.top) / gr.height) * 100}%`)
+        g.style.setProperty('--ga', `${120 + (px - 0.5) * 90}deg`)
+      })
+      el.classList.add('is-tilt')
     })
-    on(el, 'pointerleave', () => { rx(0); ry(0); if (gloss) gloss.style.background = '' })
+    on(el, 'pointerleave', () => { rx(0); ry(0); sc(1); el.classList.remove('is-tilt') })
   })
 }
 
@@ -325,6 +336,15 @@ export function standardReveals(root: HTMLElement) {
   tilt(root)
   drift(root)
   marquees(root)
+  zones(root)
+}
+
+/* ---------- Dark stretches: the whole palette eases to dark while one is on screen ---------- */
+export function zones(root: HTMLElement) {
+  const html = document.documentElement
+  html.classList.remove('zone-dark')
+  $$('[data-zone="dark"]', root).forEach((z) => ScrollTrigger.create({ trigger: z, start: 'top 55%', end: 'bottom 45%', onToggle: (self) => html.classList.toggle('zone-dark', self.isActive), refreshPriority: -10 }))
+  onCleanup(() => html.classList.remove('zone-dark'))
 }
 
 export const registerMotion = () => gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin)

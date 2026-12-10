@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { CustomEase } from 'gsap/CustomEase'
 import { registerMotion } from './core/motion'
 import { initScroll } from './core/scroll'
-import { shellHTML, initTheme, initGrain, initHeader, initFooter, initCursor, runLoader } from './core/shell'
+import { shellHTML, initTheme, initGrain, initHeader, initFooter, initCursor, initScrollbar, runLoader } from './core/shell'
 import { setRoutes, startRouter, setIntroGate } from './core/router'
 import { home } from './pages/home'
 import { pages as P } from './pages/inner'
@@ -24,6 +24,7 @@ initGrain()
 initScroll()
 initHeader()
 initFooter()
+initScrollbar()
 initCursor()
 
 // skip link without touching the hash router

@@ -7,7 +7,7 @@ import { renderMap } from '../core/map'
 import { prefersReduced, finePointer, lowPower, on, onCleanup, $, $$ } from '../core/env'
 import {
   btn, pill, head, roll, arrow, accordion, mountAccordion, roomTrack, mountRoomTrack, acoustics, mountAcoustics, growScene, mountGrow,
-  rentalGrid, mountRental, beforeAfter, mountBeforeAfter, storyStack, mountStack, processLine, mountProcess, talesList, mountTales,
+  rentalRows, mountRows, beforeAfter, mountBeforeAfter, storyStack, mountStack, processLine, mountProcess, talesList, mountTales,
   photoWall, mountWall, cable, mountCable, bookingForm, mountBooking, marquee, heroIntro, heroScroll,
 } from '../components'
 import { hamburgNow } from '../core/shell'
@@ -61,7 +61,7 @@ function render() {
   </section>
 
   <!-- 5. Numbers + genre chart -->
-  <section class="sec wrap stats">
+  <section class="sec wrap stats tx tx-dots">
     <div class="stats-l">
       <h2 class="h-l" data-split>What the building <em>hears</em></h2>
       <div class="odo-list">
@@ -78,7 +78,7 @@ function render() {
   <section class="sec-h">${roomTrack()}</section>
 
   <!-- 7. Acoustics dashboard -->
-  <section class="sec wrap">
+  <section class="sec wrap tx tx-weave" data-zone="dark">
     ${head('Hear the room <em>before</em> you book it', 'We measured every room at the main mic position. Pick one and watch the curve change.')}
     ${acoustics()}
   </section>
@@ -95,12 +95,13 @@ function render() {
         ${donut(rentByCat, '1,612', 'rental days')}
       </figure>
     </div>
-    ${rentalGrid(8)}
-    <div class="center" data-r="up">${btn('#/verleih', 'See all 140 instruments', 'ink')}</div>
+    </section>
+  <section class="rows-sec" aria-label="Instruments to rent">${rentalRows()}
+  <div class="center wrap" data-r="up">${btn('#/verleih', 'See all 140 instruments', 'ink')}</div>
   </section>
 
   <!-- 10. Before / after -->
-  <section class="sec wrap ba-sec">
+  <section class="sec wrap ba-sec tx tx-rings" data-zone="dark">
     <div class="ba-head">
       ${head('Feinschliff, <em>by ear</em>', 'Drag across the take. Left is what came out of the room, right is what left the Brücke.')}
       ${btn('#/leistungen/feinschliff', 'How we mix and master', 'line')}
@@ -116,10 +117,13 @@ function render() {
   </section>
 
   <!-- 12. Process -->
-  <section class="sec wrap proc-sec">
+  <section class="sec wrap proc-sec tx tx-slats">
     ${head('From first call to <em>finished file</em>', 'Most projects take two weeks from enquiry to master. Here is what happens in between.')}
     ${processLine([['Anfrage', 'Tell us what you are making. Svea replies within one working day.'], ['Vorgespräch', 'A 30 minute call with your engineer about songs and references.'], ['Session', 'Record in the room that suits the song, rough mixes the same night.'], ['Feinschliff', 'Mix and master with two rounds of notes.'], ['Abgabe', 'Masters for streaming, vinyl and radio, plus every raw file.']])}
   </section>
+
+  <!-- 12b. Marquee of rooms -->
+  <section class="mq-sec">${marquee(['Saal', 'Kammer', 'Brücke', 'Keller', 'Dachboden', 'Verleih'], -1, 'plain')}</section>
 
   <!-- 13. Tales list -->
   <section class="sec wrap">
@@ -169,7 +173,7 @@ function render() {
   </section>
 
   <!-- 18. Booking -->
-  <section class="sec wrap book" id="book">
+  <section class="sec wrap book tx tx-check" id="book">
     <div class="book-l">
       <h2 class="h-xl" data-split>Book <em>a session</em></h2>
       <p data-r="up">Three short steps. You get dates and a fixed quote back, never an automatic invoice.</p>
@@ -248,7 +252,7 @@ function mount(root: HTMLElement) {
   const n = hamburgNow()
   $$('[data-status]', root).forEach((s) => (s.innerHTML = `<i class="dot ${n.open ? 'on' : ''}"></i>${n.text}`))
   $$('[data-clock]', root).forEach((c) => (c.textContent = `Hamburg ${n.time}`))
-  mountAccordion(root); mountRoomTrack(root); mountAcoustics(root); mountGrow(root); mountRental(root)
+  mountAccordion(root); mountRoomTrack(root); mountAcoustics(root); mountGrow(root); mountRows(root)
   mountBeforeAfter(root); mountStack(root); mountProcess(root); mountTales(root); mountWall(root); mountCable(root); mountBooking(root)
   // crossed marquee bands tilt with scroll
   if (!prefersReduced) {

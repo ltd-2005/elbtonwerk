@@ -13,7 +13,7 @@ import { FREQS, RADAR_AXES, rooms, items, rentalCats, rentalCatsEn, services, ty
 gsap.registerPlugin(Flip, Draggable, InertiaPlugin, ScrollTrigger)
 
 export const roll = (t: string) => `<span class="roll"><span class="roll-a">${t}</span><span class="roll-b" aria-hidden="true">${t}</span></span>`
-export const btn = (href: string, label: string, tone = 'ink', extra = '') => `<a class="btn btn--${tone} ${extra}" href="${href}" data-magnetic><span class="btn-fill"></span><span class="btn-t">${roll(label)}</span></a>`
+export const btn = (href: string, label: string, tone = 'ink', extra = '') => `<a class="btn btn--${tone} ${extra}" href="${href}"><span class="btn-fill"></span><span class="btn-t">${roll(label)}</span></a>`
 export const pill = (t: string, tone = 'mustard', extra = '') => `<span class="pill pill--${tone} ${extra}">${t}</span>`
 export const arrow = `<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`
 
@@ -104,65 +104,109 @@ export function mountAccordion(root: HTMLElement) {
 }
 
 /* ============================== */
-/* Pinned horizontal room gallery */
+/* Varied 3D glare cards          */
 /* ============================== */
+type Shape = 'tall' | 'wide' | 'arch' | 'square' | 'round' | 'post'
+const SHAPES: Shape[] = ['tall', 'wide', 'round', 'arch', 'post', 'square']
+const RATIO: Record<Shape, string> = { tall: '3/4', wide: '4/3', arch: '4/5', square: '1/1', round: '1/1', post: '2/3' }
+export type GCard = { href: string; img: string; tint: Tint; title: string; sub?: string; pills?: string; extra?: string; cursor?: string; aria?: string; data?: string }
+export function gcard(c: GCard, i: number, shape: Shape = SHAPES[i % SHAPES.length]) {
+  return `<a class="gc gc--${shape}" href="${c.href}" data-cursor="${c.cursor || 'Open'}" ${c.aria ? `aria-label="${c.aria}"` : ''} ${c.data || ''}>
+    <div class="gc-face" data-tilt="11">
+      <div class="gc-media">${ph(c.img, c.tint, RATIO[shape], 'gc-ph')}<span class="glare"></span>${c.pills ? `<div class="gc-pills">${c.pills}</div>` : ''}</div>
+      <div class="gc-info"><h3>${c.title}</h3>${c.extra || ''}${c.sub ? `<p>${c.sub}</p>` : ''}</div>
+    </div>
+  </a>`
+}
+const OFF = [0, 9, 3, 12, 5, 10, 2, 8]
+const DEPTH = [1, 1.14, 0.92, 1.1, 0.95, 1.16, 0.9, 1.06]
+const ROT = [-2, 1.5, -1, 2.2, -1.6, 1, -2.4, 1.8]
+const slot = (html: string, i: number, shape: Shape) => `<div class="gl-slot gl-slot--${shape}" style="--y:${OFF[i % 8]};--d:${DEPTH[i % 8]};--rot:${ROT[i % 8]}deg" data-d="${DEPTH[i % 8]}">${html}</div>`
+const roomCard = (r: (typeof rooms)[number], i: number, shape: Shape) => gcard({
+  href: `#/raeume/${r.slug}`, img: r.imgs[0], tint: r.tint, title: r.de, cursor: 'Step in', aria: `${r.de}, ${i + 1} of ${rooms.length}`,
+  pills: pill(r.en, ['mustard', 'blue', 'red', 'ink', 'mustard'][i]),
+  extra: `<dl class="gc-dl"><div><dt>Size</dt><dd>${r.size} m²</dd></div><div><dt>RT60</dt><dd>${r.rt60} s</dd></div><div><dt>Rate</dt><dd>${r.rate}</dd></div></dl>`,
+}, i, shape)
+
+/* Pinned sliding gallery: cards of different size, shape and height, each travelling at its own depth */
 export function roomTrack() {
-  return `<div class="hrz" data-hrz>
-    <div class="hrz-pin">
-      <div class="hrz-head">
+  const shapes: Shape[] = ['wide', 'tall', 'round', 'arch', 'square']
+  return `<div class="gl" data-glide>
+    <div class="gl-pin">
+      <div class="gl-head">
         <h2 class="h-l" data-split>Five rooms, <em>five sounds</em></h2>
         <div class="hrz-count" aria-hidden="true"><span class="hc-roll"><span>${rooms.map((_, i) => `<b>${i + 1}</b>`).join('')}</span></span><i>/ ${rooms.length}</i></div>
       </div>
-      <div class="hrz-track">${rooms.map((r, i) => `
-        <a class="hrz-card" href="#/raeume/${r.slug}" data-cursor="Step in" aria-roledescription="slide" aria-label="${r.de}, ${i + 1} of ${rooms.length}">
-          <div class="hrz-media">${ph(r.imgs[0], r.tint, '4/5', 'hrz-ph')}<span class="gloss"></span></div>
-          <div class="hrz-info">
-            <h3>${r.de}</h3>
-            ${pill(r.en, ['mustard', 'blue', 'red', 'ink', 'mustard'][i])}
-            <dl><div><dt>Size</dt><dd>${r.size} m²</dd></div><div><dt>RT60</dt><dd>${r.rt60} s</dd></div><div><dt>Rate</dt><dd>${r.rate}</dd></div></dl>
-          </div>
-        </a>`).join('')}
-        <div class="hrz-end"><p>Every booking includes the Brücke and an engineer.</p>${btn('#/raeume', 'See all rooms', 'red')}</div>
+      <div class="gl-track">${rooms.map((r, i) => slot(roomCard(r, i, shapes[i]), i, shapes[i])).join('')}
+        <div class="gl-end"><p>Every booking includes the <b class="hl">Brücke</b> and an engineer.</p>${btn('#/raeume', 'See all rooms', 'red')}</div>
       </div>
       <div class="hrz-bar"><i></i></div>
     </div>
   </div>`
 }
 export function mountRoomTrack(root: HTMLElement) {
-  const el = $('[data-hrz]', root)
-  if (!el) return
-  const track = $('.hrz-track', el)!
-  const cards = $$('.hrz-card', el)
-  const roll = $('.hc-roll > span', el)!
-  const mm = gsap.matchMedia()
-  mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
-    const dist = () => track.scrollWidth - window.innerWidth + parseFloat(getComputedStyle(track).paddingLeft)
-    let centers: number[] = []
-    const measure = () => { centers = cards.map((c) => c.offsetLeft + c.offsetWidth / 2) }
-    measure()
-    gsap.to(track, {
-      x: () => -dist(), ease: 'none',
-      scrollTrigger: {
-        trigger: el, start: 'top top', end: () => `+=${dist()}`, pin: $('.hrz-pin', el), scrub: 0.8, invalidateOnRefresh: true,
-        onRefresh: measure,
-        onUpdate: (self) => {
-          gsap.set($('.hrz-bar i', el), { scaleX: self.progress })
-          const x = gsap.getProperty(track, 'x') as number
-          const mid = window.innerWidth / 2
-          let best = 0, bd = 1e9
-          cards.forEach((c, i) => {
-            const d = (centers[i] + x - mid) / window.innerWidth
-            const a = Math.abs(d)
-            if (a < bd) { bd = a; best = i }
-            gsap.set(c, { scale: 1 - clamp(a, 0, 1) * 0.12, opacity: 1 - clamp(a, 0, 1.2) * 0.38 })
-            gsap.set($('.ph-in', c), { xPercent: d * -12 })
-          })
-          gsap.to(roll, { yPercent: -100 * best / rooms.length, duration: 0.5, ease: 'expo.out', overwrite: true })
+  $$('[data-glide]', root).forEach((el) => {
+    const track = $('.gl-track', el)!
+    const slots = $$('.gl-slot', el)
+    const roll = $('.hc-roll > span', el)
+    const mm = gsap.matchMedia()
+    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+      const dist = () => track.scrollWidth - window.innerWidth
+      let centers: number[] = []
+      const measure = () => { centers = slots.map((c) => c.offsetLeft + c.offsetWidth / 2) }
+      measure()
+      const depth = slots.map((s) => parseFloat(s.dataset.d || '1'))
+      const sx = slots.map((s) => gsap.quickSetter(s, 'x', 'px'))
+      const sr = slots.map((s) => gsap.quickSetter(s, 'rotate', 'deg'))
+      const inner = slots.map((s) => gsap.quickSetter($('.ph-in', s)!, 'xPercent'))
+      const rot0 = slots.map((s) => parseFloat(getComputedStyle(s).getPropertyValue('--rot')) || 0)
+      let last = -1
+      gsap.to(track, {
+        x: () => -dist(), ease: 'none',
+        scrollTrigger: {
+          trigger: el, start: 'top top', end: () => `+=${dist()}`, pin: $('.gl-pin', el), scrub: 0.9, invalidateOnRefresh: true, anticipatePin: 1,
+          onRefresh: measure,
+          onUpdate: (self) => {
+            gsap.set($('.hrz-bar i', el), { scaleX: self.progress })
+            const x = gsap.getProperty(track, 'x') as number
+            const mid = window.innerWidth / 2
+            let best = 0, bd = 1e9
+            slots.forEach((_, i) => {
+              const d = (centers[i] + x - mid) / window.innerWidth
+              const a = Math.abs(d)
+              if (a < bd) { bd = a; best = i }
+              sx[i](d * (depth[i] - 1) * -window.innerWidth * 0.32)
+              sr[i](rot0[i] * clamp(a * 2.2, 0, 1.6))
+              inner[i](d * -14)
+            })
+            if (roll && best !== last) { last = best; gsap.to(roll, { yPercent: -100 * best / rooms.length, duration: 0.5, ease: 'expo.out', overwrite: true }) }
+          },
         },
-      },
+      })
     })
+    onCleanup(() => mm.revert())
   })
-  onCleanup(() => mm.revert())
+}
+
+/* Two rows that slide against each other as the page scrolls */
+export function rentalRows(list = items.slice(0, 10)) {
+  const half = Math.ceil(list.length / 2)
+  const rowShapes: Shape[] = ['square', 'tall', 'wide', 'round', 'post', 'arch']
+  const row = (arr: Item[], dir: number, off: number) => `<div class="row" data-dir="${dir}">${arr.map((it, j) => { const i = j + off; const sh = rowShapes[(i + (dir < 0 ? 3 : 0)) % rowShapes.length]; return slot(itemGCard(it, i, sh), i, sh) }).join('')}</div>`
+  return `<div class="rows" data-rows>${row(list.slice(0, half), 1, 0)}${row(list.slice(half), -1, half)}</div>`
+}
+export function mountRows(root: HTMLElement) {
+  $$('[data-rows]', root).forEach((el) => {
+    const mm = gsap.matchMedia()
+    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+      $$('.row', el).forEach((r) => {
+        const dir = Number(r.dataset.dir)
+        const over = () => Math.max(0, r.scrollWidth - window.innerWidth) + window.innerWidth * 0.08
+        gsap.fromTo(r, { x: () => (dir > 0 ? window.innerWidth * 0.04 : -over()) }, { x: () => (dir > 0 ? -over() : window.innerWidth * 0.04), ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true } })
+      })
+    })
+    onCleanup(() => mm.revert())
+  })
 }
 
 /* ============================== */
@@ -243,36 +287,44 @@ export function mountGrow(root: HTMLElement) {
 }
 
 /* ============================== */
-/* Rental grid with Flip filters  */
+/* Rental collage with Flip filters */
 /* ============================== */
-export function itemCard(it: Item, i = 0) {
-  return `<a class="item" href="#/verleih/${it.slug}" data-cat="${it.cat}" data-tilt="7" data-cursor="Rent">
-    <div class="item-media">${ph(it.img, it.tint, '1/1', 'item-ph')}<span class="gloss"></span>${pill(rentalCatsEn[it.cat], ['mustard', 'blue', 'red', 'ink'][i % 4], 'item-cat')}</div>
-    <div class="item-info"><h3>${it.name}</h3><p>${it.en}, ${it.year}</p><span class="item-price">€${it.day}<small>/day</small></span></div>
-  </a>`
+export function itemGCard(it: Item, i = 0, shape?: Shape) {
+  return gcard({
+    href: `#/verleih/${it.slug}`, img: it.img, tint: it.tint, title: it.name, cursor: 'Rent', data: `data-cat="${it.cat}"`,
+    pills: pill(rentalCatsEn[it.cat], ['mustard', 'blue', 'red', 'ink'][i % 4]),
+    extra: `<span class="gc-price">€${it.day}<small>/day</small></span>`, sub: `${it.en}, ${it.year}`,
+  }, i, shape)
 }
+export const itemCard = (it: Item, i = 0) => itemGCard(it, i)
+const COLLAGE: Shape[] = ['tall', 'square', 'wide', 'round', 'arch', 'post', 'square', 'tall', 'wide', 'arch', 'round', 'post']
 export function rentalGrid(limit = 99) {
   return `<div class="rent" data-rent>
     <div class="chips" role="group" aria-label="Filter instruments">
       <button class="chip on" data-f="all" aria-pressed="true">All</button>
       ${rentalCats.map((c) => `<button class="chip" data-f="${c}" aria-pressed="false">${c}<small>${rentalCatsEn[c]}</small></button>`).join('')}
     </div>
-    <div class="rent-grid">${items.slice(0, limit).map(itemCard).join('')}</div>
+    <div class="collage">${items.slice(0, limit).map((it, i) => `<div class="cl-slot" data-cat="${it.cat}" style="--rot:${ROT[i % 8]}deg;--y:${OFF[(i * 3) % 8]}">${itemGCard(it, i, COLLAGE[i % COLLAGE.length])}</div>`).join('')}</div>
   </div>`
+}
+export function collage(list: Item[]) {
+  return `<div class="collage four">${list.map((it, i) => `<div class="cl-slot" style="--rot:${ROT[i % 8]}deg;--y:${OFF[(i * 3) % 8]}">${itemGCard(it, i, (['wide', 'round', 'tall', 'square'] as Shape[])[i % 4])}</div>`).join('')}</div>`
 }
 export function mountRental(root: HTMLElement) {
   $$('[data-rent]', root).forEach((el) => {
-    const grid = $('.rent-grid', el)!
-    const cards = $$('.item', grid)
+    const grid = $('.collage', el)!
+    const cards = $$('.cl-slot', grid)
     $$('[data-f]', el).forEach((b) => on(b, 'click', () => {
       $$('[data-f]', el).forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)) })
       const f = b.dataset.f
       const state = Flip.getState(cards)
       cards.forEach((c) => (c.style.display = f === 'all' || c.dataset.cat === f ? '' : 'none'))
-      Flip.from(state, { duration: prefersReduced ? 0 : 0.8, ease: E.architect, scale: true, absolute: true, stagger: 0.03, onEnter: (els) => gsap.fromTo(els, { autoAlpha: 0, scale: 0.6, rotate: -6 }, { autoAlpha: 1, scale: 1, rotate: 0, duration: 0.7, ease: E.drop }), onLeave: (els) => gsap.to(els, { autoAlpha: 0, scale: 0.6, duration: 0.4 }) })
-      ScrollTrigger.refresh()
+      Flip.from(state, { duration: prefersReduced ? 0 : 0.8, ease: E.architect, scale: true, absolute: true, stagger: 0.03, onEnter: (els) => gsap.fromTo(els, { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.7, ease: E.drop }), onLeave: (els) => gsap.to(els, { autoAlpha: 0, scale: 0.6, duration: 0.4 }), onComplete: () => ScrollTrigger.refresh() })
     }))
-    if (!prefersReduced) gsap.from(cards, { y: 80, rotate: (i) => (i % 2 ? 4 : -4), autoAlpha: 0, duration: 1, ease: E.settle, stagger: { each: 0.06, grid: 'auto' }, scrollTrigger: { trigger: grid, start: 'top 85%', once: true } })
+  })
+  $$('.collage', root).forEach((grid) => {
+    if (prefersReduced) return
+    gsap.from($$('.cl-slot', grid), { y: 90, rotate: (i) => (i % 2 ? 5 : -5), autoAlpha: 0, duration: 1.1, ease: E.settle, stagger: 0.07, scrollTrigger: { trigger: grid, start: 'top 85%', once: true } })
   })
 }
 
@@ -319,31 +371,42 @@ export function mountBeforeAfter(root: HTMLElement) {
 /* ============================== */
 /* Sticky stack (stories)         */
 /* ============================== */
-export function storyStack(list = stories.slice(0, 4)) {
-  return `<div class="stack" data-stack>${list.map((s, i) => `
-    <article class="stk" style="--i:${i}">
-      <div class="stk-in">
-        <a class="stk-media" href="#/geschichten/${s.slug}" data-cursor="Read" aria-label="Read ${s.title}">${ph(s.imgs[0], s.tint, 'auto', 'stk-ph')}</a>
-        <div class="stk-text">
-          <div class="stk-pills">${pill(s.kind, ['mustard', 'blue', 'red', 'ink'][i % 4])}${pill(String(s.year), 'line')}</div>
-          <h3 class="h-m">${s.title}</h3>
-          <p>${s.lead}</p>
-          <dl class="stk-stats">${s.stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-          <a class="link" href="#/geschichten/${s.slug}">${roll('Read the story')} ${arrow}</a>
-        </div>
-      </div>
-      <span class="stk-veil"></span>
-    </article>`).join('')}</div>`
+export function storyStack(list = stories.slice(0, 5)) {
+  const shapes: Shape[] = ['wide', 'tall', 'round', 'arch', 'square', 'post']
+  return `<div class="sreel" data-reel aria-roledescription="carousel" aria-label="Stories">
+    <div class="sreel-track">${list.map((s, i) => slot(gcard({
+      href: `#/geschichten/${s.slug}`, img: s.imgs[0], tint: s.tint, title: s.title, cursor: 'Read', aria: `${s.title}, ${i + 1} of ${list.length}`,
+      pills: pill(s.kind, ['mustard', 'blue', 'red', 'ink'][i % 4]) + pill(String(s.year), 'paper'), sub: s.lead,
+    }, i, shapes[i % shapes.length]), i, shapes[i % shapes.length])).join('')}</div>
+    <div class="sreel-ui"><button class="sreel-b" data-reel-prev aria-label="Previous story">${arrow}</button><span class="sreel-n"><b>1</b> / ${list.length}</span><button class="sreel-b" data-reel-next aria-label="Next story">${arrow}</button><span class="sreel-hint">Drag the sreel</span></div>
+  </div>`
 }
 export function mountStack(root: HTMLElement) {
-  $$('[data-stack]', root).forEach((el) => {
-    const cards = $$('.stk', el)
-    if (prefersReduced) return
-    cards.forEach((c, i) => {
-      if (i === cards.length - 1) return
-      gsap.to($('.stk-in', c), { scale: 0.88, rotate: i % 2 ? 1.5 : -1.5, ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 12%', scrub: true } })
-      gsap.to($('.stk-veil', c), { opacity: 0.55, ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 12%', scrub: true } })
+  $$('[data-reel]', root).forEach((el) => {
+    const track = $('.sreel-track', el)!
+    const slots = $$('.gl-slot', track)
+    const n = $('.sreel-n b', el)!
+    const minX = () => Math.min(0, el.clientWidth - track.scrollWidth)
+    let cur = 0
+    const update = () => {
+      const x = gsap.getProperty(track, 'x') as number
+      let best = 0, bd = 1e9
+      slots.forEach((s, i) => { const d = Math.abs(s.offsetLeft + x); if (d < bd) { bd = d; best = i } })
+      if (best !== cur) { cur = best; n.textContent = String(best + 1) }
+    }
+    const go = (dir: number) => {
+      const i = clamp(cur + dir, 0, slots.length - 1)
+      gsap.to(track, { x: clamp(-slots[i].offsetLeft, minX(), 0), duration: prefersReduced ? 0 : 1.1, ease: E.settle, onUpdate: update, onComplete: () => { cur = i; n.textContent = String(i + 1) } })
+    }
+    on($("[data-reel-prev]", el)!, 'click', () => go(-1))
+    on($("[data-reel-next]", el)!, 'click', () => go(1))
+    const [d] = Draggable.create(track, {
+      type: 'x', inertia: !prefersReduced, edgeResistance: 0.85, bounds: { minX: minX(), maxX: 0 }, minimumMovement: 6, allowContextMenu: true, zIndexBoost: false,
+      onPress() { this.applyBounds({ minX: minX(), maxX: 0 }); el.classList.add('grab') }, onRelease: () => el.classList.remove('grab'),
+      onDrag: update, onThrowUpdate: update,
     })
+    onCleanup(() => d.kill())
+    if (!prefersReduced) gsap.from(slots, { x: 220, rotate: (i) => (i % 2 ? 7 : -7), autoAlpha: 0, duration: 1.3, ease: E.settle, stagger: 0.09, scrollTrigger: { trigger: el, start: 'top 82%', once: true } })
   })
 }
 
@@ -519,7 +582,7 @@ export function bookingForm() {
     </div></div>
     <div class="bf-nav">
       <button type="button" class="btn btn--line" data-prev disabled><span class="btn-fill"></span><span class="btn-t">${roll('Back')}</span></button>
-      <button type="button" class="btn btn--red" data-next data-magnetic><span class="btn-fill"></span><span class="btn-t">${roll('Next step')}</span></button>
+      <button type="button" class="btn btn--red" data-next><span class="btn-fill"></span><span class="btn-t">${roll('Next step')}</span></button>
     </div>
     <div class="bf-done" hidden>
       <h3 class="h-m">Request noted, <em>danke</em>.</h3>
@@ -590,9 +653,17 @@ export function burst(from: HTMLElement) {
 /* ============================== */
 /* Full-width velocity marquee    */
 /* ============================== */
+const MQ_IMGS: [string, Tint][] = [
+  ['Tape reels on the Brücke desk', T.amber], ['Iron column in the Saal', T.oak], ['Brick vault with one bulb', T.brick], ['Canal at dusk from the loading door', T.night],
+  ['Guitar wall in the Verleih', T.amber], ['Singer in the Kammer, back to camera', T.plum], ['Fog over the Elbe at Övelgönne', T.fog], ['Synth wall in the Dachboden', T.moss],
+]
 export function marquee(words: string[], speed = 1, tone = 'ink', cls = '') {
   const tones = ['mustard', 'blue', 'red', 'line']
-  return `<div class="mq mq--${tone} ${cls}" data-marquee="${speed}" aria-hidden="true"><div class="mq-track">${words.map((w, i) => `<span class="mq-w ${i % 2 ? 'o' : ''}">${w}</span><span class="pill pill--${tones[i % 4]} mq-pill">${['Since 2009', 'Speicherstadt', 'Hamburg', 'Elbe side'][i % 4]}</span>`).join('')}</div></div>`
+  return `<div class="mq mq--${tone} ${cls}" data-marquee="${speed}" aria-hidden="true"><div class="mq-track">${words.map((w, i) => {
+    const [label, tint] = MQ_IMGS[(i * 3 + w.length) % MQ_IMGS.length]
+    const extra = i % 2 ? `<span class="pill pill--${tones[i % 4]} mq-pill">${['Since 2009', 'Speicherstadt', 'Hamburg', 'Elbe side'][i % 4]}</span>` : ''
+    return `<span class="mq-w ${i % 3 === 1 ? 'o' : ''}">${w}</span><span class="mq-ph" style="--tilt:${i % 2 ? 5 : -6}deg">${ph(label, tint, 'auto')}</span>${extra}`
+  }).join('')}</div></div>`
 }
 
 /* ============================== */
