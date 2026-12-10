@@ -1,0 +1,22 @@
+{
+  "name": "elbtonwerk",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/big-shoulders-display": "^5.3.1",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30"
+  },
+  "devDependencies": {
+    "playwright-core": "*",
+    "typescript": "*",
+    "vite": "*"
+  }
+}
