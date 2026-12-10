@@ -7,8 +7,12 @@ import { ph } from './ph'
 import { T } from '../data'
 
 /* ---------- Theme ---------- */
+const store = {
+  get: (k: string) => { try { return localStorage.getItem(k) } catch { return null } },
+  set: (k: string, v: string) => { try { localStorage.setItem(k, v) } catch { /* storage blocked */ } },
+}
 export function initTheme() {
-  const saved = localStorage.getItem('etw-theme')
+  const saved = store.get('etw-theme')
   if (saved) document.documentElement.dataset.theme = saved
 }
 function toggleTheme() {
@@ -16,12 +20,12 @@ function toggleTheme() {
   const isDark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
   const next = isDark ? 'light' : 'dark'
   const flash = $('.theme-flash')!
-  if (prefersReduced) { root.dataset.theme = next; localStorage.setItem('etw-theme', next); return }
+  if (prefersReduced) { root.dataset.theme = next; store.set('etw-theme', next); return }
   const b = $('.theme-t')!.getBoundingClientRect()
   gsap.timeline()
     .set(flash, { display: 'block', clipPath: `circle(0% at ${b.left + b.width / 2}px ${b.top + b.height / 2}px)`, background: next === 'dark' ? '#1E1D1B' : '#E4E1DC' })
     .to(flash, { clipPath: `circle(150% at ${b.left + b.width / 2}px ${b.top + b.height / 2}px)`, duration: 0.9, ease: 'architect' })
-    .add(() => { root.dataset.theme = next; localStorage.setItem('etw-theme', next) })
+    .add(() => { root.dataset.theme = next; store.set('etw-theme', next) })
     .to(flash, { autoAlpha: 0, duration: 0.4 })
     .set(flash, { display: 'none', autoAlpha: 1 })
 }
