@@ -1,4 +1,5 @@
 import { gsap } from 'gsap'
+import { idleOffscreen } from './perf'
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin'
 import { mapPoints } from '../data'
 import { prefersReduced, finePointer, on, $$, $ } from './env'
@@ -97,7 +98,7 @@ export function mountMap(root: HTMLElement) {
       .from(svg.querySelectorAll('.pin'), { scale: 0, transformOrigin: '50% 50%', duration: 0.7, ease: 'back.out(2.2)', stagger: 0.07 }, 1.2)
       .from(route, { autoAlpha: 0, duration: 0.5 }, 2)
     // walker loops along the walking route from U3 Baumwall
-    gsap.to(walker, { motionPath: { path: route, align: route, alignOrigin: [0.5, 0.5] }, duration: 3.2, ease: 'sine.inOut', repeat: -1, yoyo: true, delay: 2.4 })
+    idleOffscreen(map, gsap.to(walker, { motionPath: { path: route, align: route, alignOrigin: [0.5, 0.5] }, duration: 3.2, ease: 'sine.inOut', repeat: -1, yoyo: true, delay: 2.4 }))
 
     if (finePointer) {
       const tiltEl = map.querySelector<HTMLElement>('.map-tilt')!

@@ -5,6 +5,7 @@ import { standardReveals } from './motion'
 import { mountCharts } from './charts'
 import { mountMap } from './map'
 import { scrollTo } from './scroll'
+import { cullSections } from './perf'
 import { transitionOut, transitionIn, footerReveal } from './shell'
 
 export interface Page {
@@ -44,6 +45,7 @@ function mountPage(page: Page, params: string[]) {
     mountMap(main)
     page.mount?.(main, params)
     footerReveal()
+    cullSections(main)
   }, main)
   requestAnimationFrame(() => ScrollTrigger.refresh())
   document.fonts?.ready.then(() => ScrollTrigger.refresh())

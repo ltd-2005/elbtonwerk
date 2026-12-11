@@ -1,5 +1,6 @@
 import { gsap } from 'gsap'
 import { prefersReduced, finePointer, on, onCleanup, $$ } from './env'
+import { idleOffscreen } from './perf'
 /* Floating studio gear.
    Each object is drawn as a flat placeholder until real cut-outs arrive.
    To use your own images: put transparent PNGs in public/img/gear/ named after the kind
@@ -50,7 +51,7 @@ export function mountGear(root: ParentNode) {
     const f = g.querySelector<HTMLElement>('.gear-f')!
     gsap.from(g, { autoAlpha: 0, scale: 0.6, rotate: (i % 2 ? 1 : -1) * 25, duration: 1.2, ease: 'back.out(1.6)', scrollTrigger: { trigger: g, start: 'top 95%', once: true } })
     if (prefersReduced) return
-    gsap.to(f, { y: -14 - (i % 3) * 6, rotate: (i % 2 ? 4 : -4), duration: 2.6 + (i % 4) * 0.5, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: -(i * 0.7) })
+    idleOffscreen(g, gsap.to(f, { y: -14 - (i % 3) * 6, rotate: (i % 2 ? 4 : -4), duration: 2.6 + (i % 4) * 0.5, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: -(i * 0.7) }))
   })
   if (prefersReduced || !finePointer) return
   const items = els.map((g) => {
@@ -84,5 +85,5 @@ export function mountGear(root: ParentNode) {
       it.t.style.setProperty('--go', (0.25 + near * 0.75).toFixed(2))
     })
   }
-  on(window, 'pointermove', (e: PointerEvent) => { px = e.clientX; py = e.clientY; if (!queued) { queued = true; requestAnimationFrame(frame) } })
+  on(window, 'pointermove', (e: PointerEvent) => { px = e.clientX; py = e.clientY; if (!queued) { queued = true; requestAnimationFrame(frame) } }, { passive: true })
 }

@@ -30,14 +30,21 @@ function toggleTheme() {
     .set(flash, { display: 'none', autoAlpha: 1 })
 }
 
-/* ---------- Grain: baked once to a data URL ---------- */
+/* ---------- Grain: baked once ---------- */
+// A short blob: address instead of a data URL. The data URL was a ~700 KB string inside a custom property,
+// and the browser re-read it for every rule that uses it each time a colour variable changed.
+function blobUrl(c: HTMLCanvasElement) {
+  const bin = atob(c.toDataURL('image/png').split(',')[1]), u8 = new Uint8Array(bin.length)
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i)
+  return URL.createObjectURL(new Blob([u8], { type: 'image/png' }))
+}
 export function initGrain() {
   const c = document.createElement('canvas'); c.width = c.height = 180
   const g = c.getContext('2d')!
   const d = g.createImageData(180, 180)
-  for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255 }
+  for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() < 0.5 ? 0 : 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = Math.random() * 150 }
   g.putImageData(d, 0, 0)
-  document.documentElement.style.setProperty('--grain', `url(${c.toDataURL()})`)
+  document.documentElement.style.setProperty('--grain', `url(${blobUrl(c)})`)
   // paper and felt: soft mottling plus short fibres, drawn wrapped so the tile repeats without seams
   const S = 512, t = document.createElement('canvas'); t.width = t.height = S
   const x = t.getContext('2d')!
@@ -54,7 +61,7 @@ export function initGrain() {
     x.lineWidth = 0.6 + Math.random() * 0.7
     wrap((ox, oy) => { x.beginPath(); x.moveTo(cx + ox, cy + oy); x.quadraticCurveTo(cx + ox + Math.cos(a) * l / 2 + bend, cy + oy + Math.sin(a) * l / 2 - bend, cx + ox + Math.cos(a) * l, cy + oy + Math.sin(a) * l); x.stroke() })
   }
-  document.documentElement.style.setProperty('--tex', `url(${t.toDataURL()})`)
+  document.documentElement.style.setProperty('--tex', `url(${blobUrl(t)})`)
 }
 
 /* ---------- Hamburg clock + open status ---------- */
@@ -129,16 +136,18 @@ export function shellHTML() {
 }
 
 /* ---------- Custom scrollbar: always visible, never takes layout space ---------- */
+/** Page height and viewport height, measured on resize instead of read every frame. */
+export const pageSize = { docH: 0, vh: 0 }
 export function initScrollbar() {
   const bar = $('.sbar')!, thumb = bar.querySelector('i') as HTMLElement
   let docH = 0, vh = innerHeight, th = 60, lastY = -1, lastH = -1
-  const measure = () => { docH = document.documentElement.scrollHeight; vh = innerHeight }
+  let track = 0
+  const measure = () => { docH = document.documentElement.scrollHeight; vh = innerHeight; track = bar.clientHeight; pageSize.docH = docH; pageSize.vh = vh }
   measure()
   new ResizeObserver(measure).observe(document.body)
   window.addEventListener('resize', measure)
   const setY = gsap.quickSetter(thumb, 'y', 'px')
   gsap.ticker.add(() => {
-    const track = bar.clientHeight
     const nh = Math.max(40, Math.round(track * Math.min(1, vh / Math.max(docH, 1))))
     if (nh !== lastH) { lastH = th = nh; thumb.style.height = nh + 'px' }
     const max = Math.max(1, docH - vh)
@@ -166,12 +175,13 @@ export function initScrollbar() {
 export function initHeader() {
   const hdr = $('[data-hdr]')!
   const prog = $('.hdr-prog')!
-  let hidden = false
+  let hidden = false, lastP = -1, frost = false
   const setP = gsap.quickSetter(prog, 'scaleX')
   gsap.ticker.add(() => {
-    const y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight
-    setP(max > 0 ? clamp(y / max, 0, 1) : 0)
-    hdr.classList.toggle('is-frost', y > 60)
+    const y = window.scrollY, max = pageSize.docH - pageSize.vh
+    const pv = max > 0 ? Math.round(clamp(y / max, 0, 1) * 1000) / 1000 : 0
+    if (pv !== lastP) { lastP = pv; setP(pv) }
+    if (y > 60 !== frost) { frost = y > 60; hdr.classList.toggle('is-frost', frost) }
     const v = scrollState.velocity
     if (!document.body.classList.contains('menu-open')) {
       if (v > 6 && y > 300 && !hidden) { hidden = true; gsap.to(hdr, { yPercent: -110, duration: 0.6, ease: 'expo.out' }) }
@@ -271,7 +281,13 @@ export function initFooter() {
   fit()
   new ResizeObserver(fit).observe(svg)
   document.fonts?.ready.then(fit)
-  new IntersectionObserver(([e]) => (fw.visible = e.isIntersecting)).observe(ftr)
+  // the footer sits fixed behind the page, so "on screen" means the page has scrolled far enough to uncover it
+  let ftrH = ftr.offsetHeight, ftrLoop: gsap.core.Tween | null = null
+  new ResizeObserver(() => { ftrH = ftr.offsetHeight }).observe(ftr)
+  gsap.ticker.add(() => {
+    const v = window.scrollY > pageSize.docH - pageSize.vh - ftrH - 80
+    if (v !== fw.visible) { fw.visible = v; if (ftrLoop) v ? ftrLoop.play() : ftrLoop.pause() }
+  })
   gsap.ticker.add((_t, dt) => {
     if (!fw.visible || !fw.W) return
     fw.t += prefersReduced ? 0 : dt * 0.0011
@@ -299,7 +315,7 @@ export function initFooter() {
     }
   })
   // the photo itself drifts and breathes
-  if (!prefersReduced) gsap.fromTo($('.ftr-ph .ph-in', ftr), { scale: 1.18, xPercent: -3 }, { scale: 1.06, xPercent: 3, duration: 18, ease: 'sine.inOut', repeat: -1, yoyo: true })
+  if (!prefersReduced) { ftrLoop = gsap.fromTo($('.ftr-ph .ph-in', ftr), { scale: 1.18, xPercent: -3 }, { scale: 1.06, xPercent: 3, duration: 18, ease: 'sine.inOut', repeat: -1, yoyo: true }); if (!fw.visible) ftrLoop.pause() }
 }
 
 export function footerReveal() {
