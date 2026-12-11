@@ -382,8 +382,10 @@ export function mountBeforeAfter(root: HTMLElement) {
     if (!prefersReduced) {
       const o = { p: 50 }
       gsap.fromTo(o, { p: 8 }, { p: 50, duration: 1.8, ease: 'elastic.out(1,.5)', onUpdate: () => set(o.p), scrollTrigger: { trigger: el, start: 'top 75%', once: true } })
-      idleOffscreen(el, gsap.fromTo(head, { left: '0%' }, { left: '100%', duration: 6, ease: 'none', repeat: -1 }))
-      gsap.from($$('rect', el), { scaleY: 0, transformOrigin: '50% 50%', duration: 0.8, ease: E.settle, stagger: { each: 0.004, from: 'start' }, scrollTrigger: { trigger: el, start: 'top 85%', once: true } })
+      // the playhead box is as wide as the panel, so xPercent 0 to 100 sweeps its line across without redrawing the waveforms
+      idleOffscreen(el, gsap.fromTo(head, { xPercent: 0 }, { xPercent: 100, duration: 6, ease: 'none', repeat: -1 }))
+      // one sweep per waveform instead of 280 separate bar tweens, which each forced a style read when they started
+      gsap.fromTo($$('.wave', el), { clipPath: 'inset(0 100% 0 0)', scaleY: 0.2 }, { clipPath: 'inset(0 0% 0 0)', scaleY: 1, transformOrigin: '50% 50%', duration: 1.1, ease: E.settle, scrollTrigger: { trigger: el, start: 'top 85%', once: true } })
     }
   })
 }

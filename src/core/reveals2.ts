@@ -1,3 +1,4 @@
+import { bake } from './ph'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { prefersReduced, isPhone, onCleanup, $$ } from './env'
@@ -82,6 +83,8 @@ export function takeovers(root: HTMLElement) {
     // the takeover photo wears the chosen photo's colours and caption
     bg.style.setProperty('--a', src.style.getPropertyValue('--a'))
     bg.style.setProperty('--b', src.style.getPropertyValue('--b'))
+    const bin = bg.querySelector<HTMLElement>('.ph-in'), bk = bake(src.style.getPropertyValue('--a').trim(), src.style.getPropertyValue('--b').trim())
+    if (bin && bk) bin.style.backgroundImage = bk
     const cap = bg.querySelector('.ph-cap'), scap = src.querySelector('.ph-cap')
     if (cap && scap) cap.textContent = scap.textContent
     if (prefersReduced || isPhone()) return
