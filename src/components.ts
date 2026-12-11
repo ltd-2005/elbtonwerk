@@ -4,6 +4,7 @@ import { Flip } from 'gsap/Flip'
 import { Draggable } from 'gsap/Draggable'
 import { InertiaPlugin } from 'gsap/InertiaPlugin'
 import { ph } from './core/ph'
+import { gear, type GearKind } from './core/gear'
 import { prefersReduced, finePointer, lowPower, on, onCleanup, $, $$, clamp, isPhone } from './core/env'
 import { E, weightText, hoverPreview } from './core/motion'
 import { scrollState } from './core/scroll'
@@ -28,8 +29,9 @@ export function head(title: string, text = '', cls = '') {
 export function pageHero(o: { words: [string, string]; pills: [string, string]; lead: string; imgs: [string, Tint][]; crumbs?: [string, string][]; meta?: [string, string][] }) {
   const crumbs = o.crumbs ? `<nav class="crumbs" aria-label="Breadcrumb">${o.crumbs.map(([h, l]) => (h ? `<a href="${h}">${l}</a>` : `<span aria-current="page">${l}</span>`)).join('<i>/</i>')}</nav>` : ''
   return `
-  <section class="phero" data-drift data-phero>
+  <section class="phero has-gear" data-drift data-phero>
     ${crumbs}
+    ${heroGear(o.words.join(''))}
     <h1 class="phero-h" aria-label="${o.words.join(' ')}" style="--fs:${Math.min(17, 128 / (o.words[0].length + o.words[1].length)).toFixed(2)}vw;--fsm:${Math.min(30, 150 / Math.max(o.words[0].length, o.words[1].length)).toFixed(2)}vw">
       <span class="pw pw-1" data-hchars aria-hidden="true">${o.words[0]}</span>
       <span class="phero-ph p1" data-depth="1.4">${ph(o.imgs[0][0], o.imgs[0][1], '4/5')}</span>
@@ -43,6 +45,13 @@ export function pageHero(o: { words: [string, string]; pills: [string, string]; 
       ${o.meta ? `<dl class="phero-meta">${o.meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
     </div>
   </section>`
+}
+
+const GEAR_SETS: GearKind[][] = [['mic', 'reel'], ['headphones', 'knob'], ['guitar', 'cable'], ['synth', 'sticks'], ['vu', 'mic'], ['reel', 'headphones']]
+function heroGear(seed: string) {
+  const n = [...seed].reduce((a, c) => a + c.charCodeAt(0), 0)
+  const [a, b] = GEAR_SETS[n % GEAR_SETS.length]
+  return gear(a, { x: 84, y: 70, w: 10, r: -10, depth: 1.6, cls: 'hide-sm' }) + gear(b, { x: 3, y: 66, w: 8, r: 12, depth: -1.3 })
 }
 
 /** Shared hero intro used by home and inner pages. Returns a paused timeline. */
@@ -476,11 +485,17 @@ const wallShots: [string, Tint][] = [
   ['Cables coiled on a hook', T.night], ['Coffee cup on a mixing desk', T.amber], ['Bassist tuning, hands only', T.oak], ['Brick arch with a lamp', T.brick],
   ['Harbour crane from the loading door', T.harbor], ['Drumsticks on a snare', T.rust], ['Choir folder and pencils', T.sand], ['Synth knobs, macro', T.moss],
   ['Tape box stack on a shelf', T.amber], ['Rain on the Kehrwiederfleet', T.sky], ['Guitar case with stickers turned away', T.plum], ['Headphones on a music stand', T.steel],
-  ['Ferry passing at dawn', T.fog], ['Piano hammers, macro', T.oak], ['Microphone shadow on brick', T.brick], ['Studio cat asleep on an amp', T.sand],
+  ['Ferry passing at dawn', T.fog], ['Piano hammers, macro', T.oak], ['Microphone shadow on brick', T.brick], ['Studio cat asleep on an amp', T.sand], ['Load-in through the canal door', T.harbor],
+]
+// hand-placed collage: x, y and w in vw on a 150 x 85 vw board, so it overlaps and fills edge to edge
+const wallLay: [number, number, number, string, number][] = [
+  [0, 3, 30, '5/4', -7], [27, 0, 20, '4/5', 6], [45, 5, 34, '16/10', -3], [77, 0, 22, '1/1', 10], [97, 6, 28, '4/5', -9], [123, 2, 25, '5/4', 5],
+  [2, 28, 22, '4/5', 5], [22, 26, 36, '5/4', -4], [56, 27, 18, '1/1', 12], [72, 22, 26, '4/5', -6], [122, 26, 26, '1/1', -11],
+  [0, 57, 32, '16/10', 4], [30, 56, 22, '1/1', -10], [50, 47, 30, '5/4', 7], [96, 44, 30, '16/10', -5], [78, 58, 20, '4/5', 9], [118, 55, 31, '5/4', 6],
 ]
 export function photoWall() {
   return `<div class="wall" data-wall data-cursor="Drag">
-    <div class="wall-board">${wallShots.map(([l, t], i) => `<div class="wall-tile" style="--x:${(i % 4) * 25 + (Math.floor(i / 4) % 2) * 9}%;--y:${Math.floor(i / 4) * 25 + (i % 3) * 3}%;--r:${((i * 37) % 13) - 6}deg;--w:${[16, 12, 14, 18, 13, 15][i % 6]}vw">${ph(l, t, i % 3 ? '4/5' : '5/4')}</div>`).join('')}</div>
+    <div class="wall-board">${wallLay.map(([x, y, w, ratio, r], i) => { const [l, t] = wallShots[i % wallShots.length]; return `<div class="wall-tile" style="--x:${(x / 150 * 100).toFixed(2)}%;--y:${(y / 85 * 100).toFixed(2)}%;--r:${r}deg;--w:${w};z-index:${(i * 7) % 5}">${ph(l, t, ratio)}</div>` }).join('')}</div>
   </div>`
 }
 export function mountWall(root: HTMLElement) {

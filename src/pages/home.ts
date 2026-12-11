@@ -11,6 +11,7 @@ import {
   photoWall, mountWall, cable, mountCable, bookingForm, mountBooking, marquee, heroIntro, heroScroll,
 } from '../components'
 import { hamburgNow } from '../core/shell'
+import { gear } from '../core/gear'
 
 const inlinePh = (t: [string, string]) => `<span class="inline-ph" style="--a:${t[0]};--b:${t[1]}" aria-hidden="true"></span>`
 
@@ -18,7 +19,8 @@ function render() {
   const rentByCat = rentalCats.map((c) => [rentalCatsEn[c], items.filter((i) => i.cat === c).reduce((a, i) => a + i.popularity, 0)] as [string, number])
   return `
   <!-- 1. Hero -->
-  <section class="hero" data-hero data-drift>
+  <section class="has-gear hero" data-hero data-drift>
+    ${gear('headphones', { x: 74, y: 58, w: 13, r: -12, depth: 1.6, cls: 'hide-sm' })}${gear('reel', { x: 2, y: 70, w: 8, r: 0, depth: -1.2 })}${gear('knob', { x: 88, y: 16, w: 6.5, r: 20, depth: 2 })}${gear('sticks', { x: 40, y: 74, w: 9, r: 10, depth: -1.6, cls: 'hide-sm' })}
     <div class="hero-bg" data-depth="-.35">${ph('Wide shot of the Saal at dusk, warm lamps, instruments waiting', T.oak, 'auto', 'hero-bg-ph')}</div>
     <div class="hero-wash" aria-hidden="true"></div>
     <h1 class="hero-h" aria-label="Elbtonwerk, recording studio in Hamburg">
@@ -44,7 +46,8 @@ function render() {
   </section>
 
   <!-- 3. Statement with scrub-lit words -->
-  <section class="intro wrap">
+  <section class="has-gear intro wrap">
+    ${gear('cable', { x: 84, y: -6, w: 11, r: 8, depth: 1.3 })}${gear('vu', { x: 80, y: 40, w: 12, r: -9, depth: -1, cls: 'hide-sm' })}
     <p class="intro-t" data-scrub>We record bands ${inlinePh(T.oak)} choirs, films and podcasts in a warehouse that stored coffee for ninety years. ${inlinePh(T.brick)} Five rooms, one analogue desk, a wall of instruments you can take home, and six people who care how your snare sounds ${inlinePh(T.night)} at three in the morning.</p>
     <div class="intro-facts">
       <div data-r="up"><b data-count>4,800</b><span>sessions since 2009</span></div>
@@ -53,6 +56,8 @@ function render() {
     </div>
   </section>
 
+  <div class="aura" data-aura aria-hidden="true"><span class="aura-g"></span></div>
+
   <!-- 4. Services accordion -->
   <section class="sec wrap">
     ${head('Four ways to make <em>noise</em>', 'Each one has its own room, its own people and a fixed price you see before you book.')}
@@ -60,7 +65,7 @@ function render() {
   </section>
 
   <!-- 5. Numbers + genre chart -->
-  <section class="sec wrap stats tx tx-dots">
+  <section class="sec wrap stats tx tx-dots" data-build>
     <div class="stats-l">
       <h2 class="h-l" data-split>What the building <em>hears</em></h2>
       <div class="odo-list">
@@ -86,7 +91,8 @@ function render() {
   ${growScene('FROM ROOM', 'TO RECORD', 'Band tracking live in the Saal, wide, from the back', T.brick, 'Die Kaltmamsells, Fischmarkt Sessions, day four')}
 
   <!-- 9. Verleih -->
-  <section class="sec wrap rent-sec">
+  <section class="has-gear sec wrap rent-sec">
+    ${gear('guitar', { x: 82, y: 2, w: 14, r: 6, depth: 1.4 })}
     <div class="rent-head">
       ${head('Take the <em>instrument</em> home', 'Pianos by barge, timpani by van, tape echoes by bike. 140 instruments, from €12 a day, serviced by Ole between every rental.')}
       <figure class="chart-card rent-donut" data-r="grow">
@@ -100,7 +106,8 @@ function render() {
   </section>
 
   <!-- 10. Before / after -->
-  <section class="sec wrap ba-sec tx tx-rings" data-zone="dark">
+  <section class="has-gear sec wrap ba-sec tx tx-rings" data-zone="dark">
+    ${gear('synth', { x: 70, y: -4, w: 16, r: -7, depth: 1.2, cls: 'hide-sm' })}
     <div class="ba-head">
       ${head('Feinschliff, <em>by ear</em>', 'Drag across the take. Left is what came out of the room, right is what left the Brücke.')}
       ${btn('#/leistungen/feinschliff', 'How we mix and master', 'line')}
@@ -115,11 +122,24 @@ function render() {
     <div class="center" data-r="up">${btn('#/geschichten', 'All stories', 'ink')}</div>
   </section>
 
+  <!-- 11b. Photo takeover: a story photo grows into this section -->
+  <section class="takeover wrap" data-takeover>
+    ${ph('Session photo', T.brick, 'auto', 'to-bg')}
+    <div class="to-in">
+      <h2 class="h-xl">Every record starts as <em>one afternoon</em></h2>
+      <p>Most of the stories above began with a single booking: one room, one engineer, <b>four hours</b>. Bring the idea, we bring the room.</p>
+      ${btn('#/kontakt', 'Book a session', 'mustard', 'btn--lg')}
+    </div>
+  </section>
+
   <!-- 12. Process -->
-  <section class="sec wrap proc-sec tx tx-slats">
+  <section class="has-gear sec wrap proc-sec tx tx-slats">
+    ${gear('mic', { x: 86, y: 6, w: 9, r: 12, depth: 1.5 })}${gear('headphones', { x: 46, y: 86, w: 10, r: 14, depth: -1.1, cls: 'hide-sm' })}
     ${head('From first call to <em>finished file</em>', 'Most projects take two weeks from enquiry to master. Here is what happens in between.')}
     ${processLine([['Anfrage', 'Tell us what you are making. Svea replies within one working day.'], ['Vorgespräch', 'A 30 minute call with your engineer about songs and references.'], ['Session', 'Record in the room that suits the song, rough mixes the same night.'], ['Feinschliff', 'Mix and master with two rounds of notes.'], ['Abgabe', 'Masters for streaming, vinyl and radio, plus every raw file.']])}
   </section>
+
+  <div class="aura" data-aura aria-hidden="true"><span class="aura-g"></span></div>
 
   <!-- 12b. Marquee of rooms -->
   <section class="mq-sec">${marquee(['Saal', 'Kammer', 'Brücke', 'Keller', 'Dachboden', 'Verleih'], -1, 'plain')}</section>
@@ -131,7 +151,8 @@ function render() {
   </section>
 
   <!-- 14. Availability heatmap -->
-  <section class="sec wrap avail">
+  <section class="has-gear sec wrap avail" data-build>
+    ${gear('knob', { x: 90, y: 0, w: 7, r: -30, depth: 1.8 })}
     <div class="avail-l">
       <h2 class="h-l" data-split>Autumn fills <em>first</em></h2>
       <p data-r="up">October and November are almost booked out by August. Summer evenings in the Keller and Dachboden are the easiest slots to get.</p>
@@ -151,13 +172,15 @@ function render() {
   </section>
 
   <!-- 16. Quotes on a cable -->
-  <section class="sec wrap cable-sec">
+  <section class="has-gear sec wrap cable-sec">
+    ${gear('reel', { x: 86, y: 2, w: 10, depth: 1.3, cls: 'hide-sm' })}
     ${head('Plugged in, <em>in their words</em>', 'Tap a card to see who said it.')}
     ${cable(testimonials)}
   </section>
 
   <!-- 17. Visit map -->
-  <section class="sec wrap visit">
+  <section class="has-gear sec wrap visit">
+    ${gear('sticks', { x: 44, y: -4, w: 8, r: -14, depth: 1.2, cls: 'hide-sm' })}
     <div class="visit-l">
       <h2 class="h-l" data-split>Find us at <em>Kehrwieder</em></h2>
       <dl class="visit-dl" data-r="up">
@@ -172,7 +195,7 @@ function render() {
   </section>
 
   <!-- 18. Booking -->
-  <section class="sec wrap book tx tx-check" id="book">
+  <section class="sec wrap book" id="book" data-wave="hill">
     <div class="book-l">
       <h2 class="h-xl" data-split>Book <em>a session</em></h2>
       <p data-r="up">Three short steps. You get dates and a fixed quote back, never an automatic invoice.</p>

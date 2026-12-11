@@ -23,7 +23,7 @@ function toggleTheme() {
   if (prefersReduced) { root.dataset.theme = next; store.set('etw-theme', next); return }
   const b = $('.theme-t')!.getBoundingClientRect()
   gsap.timeline()
-    .set(flash, { display: 'block', clipPath: `circle(0% at ${b.left + b.width / 2}px ${b.top + b.height / 2}px)`, background: next === 'dark' ? '#1E1D1B' : '#E4E1DC' })
+    .set(flash, { display: 'block', clipPath: `circle(0% at ${b.left + b.width / 2}px ${b.top + b.height / 2}px)`, background: next === 'dark' ? '#1E1D1B' : '#F0EEEA' })
     .to(flash, { clipPath: `circle(150% at ${b.left + b.width / 2}px ${b.top + b.height / 2}px)`, duration: 0.9, ease: 'architect' })
     .add(() => { root.dataset.theme = next; store.set('etw-theme', next) })
     .to(flash, { autoAlpha: 0, duration: 0.4 })

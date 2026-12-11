@@ -7,6 +7,7 @@ import { barChart, hBars, donut, heatmap, lineChart } from '../core/charts'
 import { renderMap } from '../core/map'
 import { prefersReduced, on, onCleanup, $, $$, clamp, finePointer } from '../core/env'
 import { E } from '../core/motion'
+import { gear } from '../core/gear'
 import {
   btn, pill, head, roll, arrow, pageHero, heroIntro, heroScroll, acoustics, mountAcoustics, rentalGrid, mountRental, itemCard, collage,
   storyStack, mountStack, processLine, mountProcess, talesList, mountTales, bookingForm, mountBooking, marquee, floorPlan, mountPlans,
@@ -49,7 +50,7 @@ function gallery(imgs: [string, Tint][]) {
   return `<div class="gal">${imgs.map(([l, t], i) => `<div class="gal-i g${i % 3}" data-parallax="${[0.06, -0.08, 0.1][i % 3]}">${ph(l, t, ['4/5', '3/2', '1/1'][i % 3], '', `data-img="${['up', 'left', 'down'][i % 3]}"`)}</div>`).join('')}</div>`
 }
 function ctaBand(title: string, label = 'Book a session', href = '#/kontakt') {
-  return `<section class="cta-band">${marquee(['Book a session', 'Aufnahme', 'Klangdesign', 'Feinschliff', 'Verleih', 'Musikwerkstatt'], -1, 'ink')}<div class="wrap cta-in"><h2 class="h-xl" data-split>${title}</h2>${btn(href, label, 'mustard', 'btn--lg')}</div></section>`
+  return `<section class="cta-band has-gear" data-wave="wave">${gear('headphones', { x: 82, y: 40, w: 12, r: -14, depth: 1.5, cls: 'hide-sm' })}${gear('knob', { x: 6, y: 62, w: 6, r: 25, depth: -1.4 })}${marquee(['Book a session', 'Aufnahme', 'Klangdesign', 'Feinschliff', 'Verleih', 'Musikwerkstatt'], -1, 'ink')}<div class="wrap cta-in"><h2 class="h-xl" data-split>${title}</h2>${btn(href, label, 'mustard', 'btn--lg')}</div></section>`
 }
 /** Sticky preview column that swaps as blocks scroll past. */
 function mountStickyPv(root: HTMLElement) {
@@ -111,7 +112,7 @@ const servicePage: Page = {
     const rel = stories.slice(i, i + 2)
     return `
     ${pageHero({ words: splitDe[s.slug], pills: [s.en, s.pill], lead: s.lead, imgs: [[s.imgs[0], s.tint], [s.imgs[1], T.sand]], crumbs: [['#/', 'Home'], ['#/leistungen', 'Leistungen'], ['', s.de]], meta: [['From', s.price], ['Team', ['Merle and Hauke', 'Jannik', 'Hauke', 'Fenja'][i]]] })}
-    <section class="sec wrap">${factsRow(s.facts)}</section>
+    <section class="sec wrap" data-build>${factsRow(s.facts)}</section>
     <section class="sec wrap prose2">
       <div class="prose2-l"><h2 class="h-l" data-split>What happens <em>in the room</em></h2></div>
       <div class="prose2-r">${s.body.map((b, j) => `<p data-r="up" ${j === 0 ? 'class="lead"' : ''}>${b}</p>`).join('')}
@@ -169,7 +170,7 @@ const roomPage: Page = {
     const r = rooms[i], nx = rooms[(i + 1) % rooms.length]
     return `
     ${pageHero({ words: twoWords(r.de), pills: [r.en, r.rate], lead: r.lead, imgs: [[r.imgs[0], r.tint], [r.imgs[1], T.fog]], crumbs: [['#/', 'Home'], ['#/raeume', 'Räume'], ['', r.de]], meta: [['Size', `${r.size} m²`], ['Reverb', `${r.rt60} s`]] })}
-    <section class="sec wrap">${factsRow([['m² floor', String(r.size)], ['m ceiling', String(r.ceiling)], ['s RT60', String(r.rt60)], ['players max', String(r.capacity)]])}</section>
+    <section class="sec wrap" data-build>${factsRow([['m² floor', String(r.size)], ['m ceiling', String(r.ceiling)], ['s RT60', String(r.rt60)], ['players max', String(r.capacity)]])}</section>
     <section class="sec wrap split2">
       <div><h2 class="h-l" data-split>The <em>room</em></h2>${r.body.map((b) => `<p data-r="up">${b}</p>`).join('')}<div class="fits" data-r="up">${r.fits.map((f, j) => pill(f, tones[j % 4])).join('')}</div></div>
       <figure class="chart-card plan-card" data-r="grow"><figcaption><b>Floor plan</b><span>${r.plan[0]} x ${r.plan[1]} m, main mic position marked</span></figcaption>${floorPlan(r.plan[0], r.plan[1], r.de)}</figure>
@@ -302,7 +303,7 @@ const storyPage: Page = {
     const s = stories[i], nx = stories[(i + 1) % stories.length]
     return `
     ${pageHero({ words: twoWords(s.title), pills: [s.kind + ', ' + s.year, s.client], lead: s.lead, imgs: [[s.imgs[0], s.tint], [s.imgs[1], T.fog]], crumbs: [['#/', 'Home'], ['#/geschichten', 'Geschichten'], ['', s.title]] })}
-    <section class="sec wrap">${factsRow(s.stats)}</section>
+    <section class="sec wrap" data-build>${factsRow(s.stats)}</section>
     <section class="sec wrap prose2 tx tx-slats">
       <div class="prose2-l"><div class="sticky-q"><blockquote class="pull" data-split>“${s.quote}”</blockquote><p class="pull-who" data-r="up">${s.who}</p></div></div>
       <div class="prose2-r">${s.body.map((b, j) => `<p data-r="up" ${j === 0 ? 'class="lead dropcap"' : ''}>${b}</p>`).join('')}
@@ -410,6 +411,7 @@ const aboutPage: Page = {
       <div class="tline-year" aria-hidden="true"><span class="ty-roll">${timeline.map((t) => `<b>${t.year}</b>`).join('')}</span></div>
       <ol class="tline-list">${timeline.map((t) => `<li class="tl-i" data-year="${t.year}"><h3 class="h-s">${t.title}</h3><p>${t.text}</p><div class="tl-ph" data-img="left">${ph(`${t.title}, ${t.year}`, [T.oak, T.night, T.amber, T.sand, T.brick, T.harbor, T.sky][timeline.indexOf(t) % 7], '3/2')}</div></li>`).join('')}</ol>
     </section>
+    <div class="aura" data-aura aria-hidden="true"><span class="aura-g"></span></div>
     <section class="sec team-sec">${`<div class="wrap">${head('Who is in the <em>building</em>', 'Drag, click or use the arrow keys.')}</div>`}${cardLoop(team)}</section>
     <section class="sec wrap split2">
       <div>${head('Growing <em>slowly</em>', 'Sessions per year. We would rather fill five rooms well than open a sixth.')}</div>
@@ -440,7 +442,8 @@ const pricesPage: Page = {
   label: () => ['Preise', 'Prices'],
   render: () => `
     ${pageHero({ words: ['FAIR', 'PRICES'], pills: ['Preise', 'All prices include VAT'], lead: 'Hourly, daily or weekly, always with an engineer. You see the total before you book, and overtime is announced before it happens.', imgs: [['Invoice-free handshake over the console, hands only', T.amber], ['Clock on a brick wall above the door', T.brick]], crumbs: [['#/', 'Home'], ['', 'Preise']] })}
-    <section class="sec wrap tx tx-dots"><div class="plans">${plans.map((p, i) => `
+    <div class="aura" data-aura aria-hidden="true"><span class="aura-g"></span></div>
+    <section class="sec wrap tx tx-dots" data-build><div class="plans">${plans.map((p, i) => `
       <div class="plan plan--${p.tone} ${i === 1 ? 'hot' : ''}" data-tilt="5" data-r="${['left', 'up', 'right'][i]}">
         <span class="gloss"></span>${pill(p.en, p.tone === 'red' ? 'ink' : p.tone)}
         <h2 class="h-m">${p.name}</h2><p class="plan-price"><b>${p.price}</b><span>${p.per}</span></p><p>${p.text}</p>
