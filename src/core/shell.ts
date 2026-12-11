@@ -123,7 +123,7 @@ export function shellHTML() {
   <div class="pt" aria-hidden="true"><div class="pt-a"></div><div class="pt-b"><span class="pt-label"></span><span class="pill pill--mustard pt-pill"></span></div></div>
   <div class="theme-flash" aria-hidden="true"></div>
   <div class="tip" role="status" aria-live="polite"></div>
-  <div class="cur" aria-hidden="true"><div class="cur-dot"></div><div class="cur-label"><span></span></div></div>
+  <div class="cur" aria-hidden="true"><div class="cur-b"><span class="cur-t"></span></div></div>
   <div class="live sr" aria-live="polite"></div>
   <div class="sbar" aria-hidden="true"><i></i></div>`
 }
@@ -334,38 +334,73 @@ export function footerReveal() {
 export function initCursor() {
   if (!finePointer || prefersReduced) return
   document.documentElement.classList.add('has-cursor')
-  const cur = $('.cur')!, dot = $('.cur-dot', cur)!, label = $('.cur-label', cur)!, lt = $('span', label)!
-  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y, lx = x, ly = y
+  // one cursor only: a small dot that morphs into a pill naming what a click will do
+  const cur = $('.cur')!, b = $('.cur-b', cur)!, t = $('.cur-t', cur)!
+  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y
   window.addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY }, { passive: true })
-  const setDot = gsap.quickSetter(dot, 'css')
-  const setLab = gsap.quickSetter(label, 'css')
+  const setPos = gsap.quickSetter(cur, 'css')
+  const setB = gsap.quickSetter(b, 'css')
+  let pill = false
   gsap.ticker.add(() => {
     const px = cx, py = cy
-    cx += (x - cx) * 0.32; cy += (y - cy) * 0.32
-    lx += (x - lx) * 0.16; ly += (y - ly) * 0.16
-    const vx = cx - px, vy = cy - py, sp = Math.min(Math.hypot(vx, vy), 40)
-    setDot({ x: cx, y: cy, rotate: (Math.atan2(vy, vx) * 180) / Math.PI, scaleX: 1 + sp / 50, scaleY: 1 - sp / 120 })
-    setLab({ x: lx, y: ly })
+    cx += (x - cx) * 0.35; cy += (y - cy) * 0.35
+    setPos({ x: cx, y: cy })
+    if (!pill) {
+      const vx = cx - px, vy = cy - py, sp = Math.min(Math.hypot(vx, vy), 40)
+      setB({ rotate: (Math.atan2(vy, vx) * 180) / Math.PI, scaleX: 1 + sp / 60, scaleY: 1 - sp / 140 })
+    }
   })
-  let mode = ''
-  const setMode = (m: string, text = '') => {
-    if (m === mode && !text) return
-    mode = m
-    cur.dataset.mode = m
-    if (m === 'label') { lt.textContent = text; gsap.to(label, { scale: 1, duration: 0.5, ease: 'back.out(1.8)' }); gsap.to(dot, { scale: 0, duration: 0.3 }) }
-    else { gsap.to(label, { scale: 0, duration: 0.35, ease: 'power3.in' }); gsap.to(dot, { scale: m === 'link' ? 0.45 : m === 'text' ? 0 : 1, duration: 0.35 }) }
+  let current: string | null | undefined = undefined
+  const morph = (label: string | null) => {
+    if (label === current) return
+    current = label
+    if (label === null) { pill = false; cur.classList.remove('is-pill'); gsap.to(b, { width: 14, height: 14, scale: 0, duration: 0.25, overwrite: 'auto' }); return }
+    if (!label) {
+      pill = false; cur.classList.remove('is-pill')
+      gsap.to(t, { autoAlpha: 0, duration: 0.12, overwrite: true })
+      gsap.to(b, { width: 14, height: 14, scale: 1, duration: 0.45, ease: 'expo.out', overwrite: 'auto' })
+      return
+    }
+    pill = true; cur.classList.add('is-pill')
+    t.textContent = label
+    const w = t.scrollWidth + 30
+    gsap.set(b, { rotate: 0, scaleX: 1, scaleY: 1 })
+    gsap.to(b, { width: w, height: 34, scale: 1, duration: 0.5, ease: 'expo.out', overwrite: 'auto' })
+    gsap.fromTo(t, { autoAlpha: 0, yPercent: 60 }, { autoAlpha: 1, yPercent: 0, duration: 0.35, delay: 0.08, ease: 'expo.out', overwrite: true })
   }
-  gsap.set(label, { scale: 0 })
-  document.addEventListener('pointerover', (e) => {
-    const t = e.target as HTMLElement
-    const lab = t.closest<HTMLElement>('[data-cursor]')
-    if (lab) return setMode('label', lab.dataset.cursor)
-    if (t.closest('input, textarea, select')) return setMode('text')
-    if (t.closest('a, button, [role="button"], label, [data-tip]')) return setMode('link')
-    setMode('')
-  })
-  document.addEventListener('pointerdown', () => gsap.to(cur, { scale: 0.8, duration: 0.2 }))
-  document.addEventListener('pointerup', () => gsap.to(cur, { scale: 1, duration: 0.5, ease: 'elastic.out(1,.4)' }))
+  const labelFor = (el: HTMLElement): string | null => {
+    const d = el.closest<HTMLElement>('[data-cursor]')
+    if (d?.dataset.cursor) return d.dataset.cursor
+    if (el.closest('input[type="range"]')) return 'Slide'
+    if (el.closest('input[type="checkbox"], input[type="radio"], .chk')) return 'Select'
+    if (el.closest('input, textarea, select')) return null
+    const a = el.closest('a')
+    if (a) {
+      const h = a.getAttribute('href') || ''
+      if (h.startsWith('tel:')) return 'Call'
+      if (h.startsWith('mailto:')) return 'Email'
+      if (/^https?:/.test(h)) return 'Visit'
+      return 'Open'
+    }
+    const btn = el.closest<HTMLElement>('button, [role="button"], label, .pin, [data-tip]')
+    if (btn) {
+      if (btn.matches('.menu-btn')) return document.body.classList.contains('menu-open') ? 'Close' : 'Menu'
+      if (btn.matches('.theme-t')) return 'Switch theme'
+      if (btn.matches('[data-f], .chip')) return 'Filter'
+      if (btn.matches('.faq-q, [aria-expanded]')) return btn.getAttribute('aria-expanded') === 'true' ? 'Close' : 'Open'
+      if (btn.matches('[data-reel-prev], [data-prev], .back, [data-back]')) return 'Back'
+      if (btn.matches('[data-reel-next], [data-next]')) return 'Next'
+      if (btn.matches('[type="submit"]')) return 'Send'
+      if (btn.matches('.pin, [data-tip]')) return 'Details'
+      if (btn.matches('label')) return 'Select'
+      return btn.getAttribute('aria-label') || 'Press'
+    }
+    return ''
+  }
+  document.addEventListener('pointerover', (e) => { const el = e.target as HTMLElement; cur.classList.toggle('on-red', !!el.closest('.btn--red, .mq--red, .menu-btn, .next')); morph(labelFor(el)) })
+  document.addEventListener('click', (e) => requestAnimationFrame(() => { current = undefined; morph(labelFor(e.target as HTMLElement)) }))
+  document.addEventListener('pointerdown', () => gsap.to(cur, { scale: 0.88, duration: 0.15 }))
+  document.addEventListener('pointerup', () => gsap.to(cur, { scale: 1, duration: 0.5, ease: 'back.out(2)' }))
   document.documentElement.addEventListener('pointerleave', () => gsap.to(cur, { autoAlpha: 0, duration: 0.3 }))
   document.documentElement.addEventListener('pointerenter', () => gsap.to(cur, { autoAlpha: 1, duration: 0.3 }))
 }
