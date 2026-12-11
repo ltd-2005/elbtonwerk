@@ -1187,34 +1187,82 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.3); }
 
 /* ================= sideways and 45 degree scenes (core/lanes.ts) ================= */
 /* --- photos travelling along a 45 degree lane --- */
-.slant { position: relative; }
-.slant-pin { position: relative; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 28px; padding-block: calc(var(--hdr) + 8px) 24px; overflow: hidden; }
-.slant-copy { position: relative; z-index: 2; width: 100%; }
-.slant-copy .intro-t { max-width: min(24ch, 50vw); font-size: clamp(26px, min(3.7vw, 5vh), 68px); }
-.slant-win { position: absolute; top: 0; bottom: 0; right: 0; width: 46%; overflow: hidden; z-index: 1; }
-.slant-lane { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(45deg); }
-.slant-track { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 5vw; height: 0; will-change: transform; }
-.slant-it { flex: none; width: clamp(200px, 21vw, 360px); transform: translateY(var(--up)) rotate(calc(-45deg + var(--tilt))); outline: 6px solid var(--paper); box-shadow: 12px 14px 0 0 color-mix(in srgb, var(--shadow) 85%, transparent); }
-.slant-pin > .intro-facts { position: relative; z-index: 2; width: min(100% - 2 * var(--m), 50vw); margin-left: var(--m); grid-template-columns: repeat(3, auto); justify-content: start; gap: clamp(24px, 3vw, 56px); }
-.slant-pin > .intro-facts b { font-size: clamp(40px, 4.4vw, 80px); }
 
 /* --- staircase sliding along its own slope --- */
-.stairs { position: relative; --d: 320px; }
+.stairs { position: relative; --d: 320px; --card: 300px; }
 .stairs-pin { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
-.stairs-head { position: absolute; left: var(--m); bottom: 9vh; z-index: 3; width: min(36vw, 560px); }
+.stairs-head { position: absolute; left: var(--m); bottom: 6vh; z-index: 3; width: min(32vw, 520px); }
 .stairs-head h2 { margin: 0 0 16px; }
 .stairs-head p { margin: 0; color: var(--ink2); max-width: 34ch; }
-.stairs-stage { position: absolute; left: 44vw; top: calc(var(--hdr) + 9vh); width: 0; height: 0; }
+.stairs-stage { position: absolute; left: 50vw; top: calc(var(--hdr) + 5vh); width: 0; height: 0; }
 .stairs-flight { list-style: none; margin: 0; padding: 0; position: absolute; left: 0; top: 0; will-change: transform; }
-.stairs-rail { position: absolute; left: -14px; top: 14px; width: calc(var(--d) * (var(--n) - 1) * 1.4142); height: 2px; background: var(--line); transform-origin: 0 50%; transform: rotate(45deg); }
+.stairs-rail { position: absolute; left: 0; top: 0; width: calc(var(--d) * (var(--n) - 1) * 1.4142); height: 2px; background: var(--line); transform-origin: 0 50%; transform: rotate(45deg); }
 .stairs-rail i { display: block; height: 100%; background: var(--red); transform-origin: 0 50%; transform: scaleX(0); }
 .stairs-flight { z-index: 1; }
-.stair { position: absolute; left: calc(var(--i) * var(--d)); top: calc(var(--i) * var(--d)); width: clamp(260px, 25vw, 400px); padding: 22px 24px 24px; background: var(--paper); border-radius: 8px; box-shadow: 8px 9px 0 0 color-mix(in srgb, var(--shadow) 80%, transparent); opacity: .5; transition: opacity .45s, background-color .45s, color .45s, scale .6s cubic-bezier(.34, 1.56, .64, 1); scale: .92; transform-origin: 0 0; }
-.stair.on { opacity: 1; scale: 1; background: var(--red); color: var(--on-red, #fff); }
-.stair.past { opacity: 0; }
-.stair-n { font: 750 15px var(--fd); letter-spacing: .1em; }
-.stair h3 { margin: 6px 0 10px; font: 850 clamp(32px, 3.2vw, 56px)/.92 var(--fd); text-transform: uppercase; }
-.stair p { margin: 0; font-size: 16px; max-width: 30ch; }
+
+/* --- shared: colour squares and the dial drawn over photos --- */
+.sq { position: absolute; left: var(--l); top: var(--t); width: calc(var(--s) * 1vw + 6px); aspect-ratio: 5 / 4; background: var(--c); pointer-events: none; }
+.dial { position: absolute; display: grid; place-items: center; aspect-ratio: 1; }
+.dial svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; overflow: visible; }
+.dial circle { fill: none; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.dial-bg { stroke: rgba(255, 255, 255, .3); stroke-dasharray: 2 5; }
+.dial-fg { stroke: #F7F6F3; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.dial b { position: relative; padding: .42em .8em .36em; border-radius: 99px; background: var(--mustard); color: var(--on-mustard); font: 750 clamp(13px, 1.1vw, 18px)/1 var(--fd); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+
+/* --- diagonal drift (base = plain stacked version for phones and reduced motion) --- */
+.drift { position: relative; }
+.drift-pin { position: relative; display: grid; gap: clamp(28px, 6vw, 56px); padding-block: clamp(64px, 12vw, 120px) 0; }
+.drift-copy { padding-inline: var(--m); }
+.drift-copy .intro-t { max-width: 22ch; }
+.drift-field { position: relative; height: min(104vw, 720px); margin-inline: var(--m); }
+.df { position: absolute; left: var(--l); top: var(--t); will-change: transform; }
+.df-s:not(.sq) { left: var(--ml); top: var(--mt); width: var(--mw); }
+.df .ph { outline: 5px solid var(--paper); box-shadow: 8px 9px 0 0 color-mix(in srgb, var(--shadow) 85%, transparent); }
+.df .ph-cap { display: none; }
+.df-a { display: none; }
+.drift-big { position: relative; aspect-ratio: 4 / 5; overflow: hidden; color: #F7F6F3; }
+.drift-big > .ph { position: absolute; inset: 0; aspect-ratio: auto; }
+.drift-big > .ph .ph-cap { bottom: auto; top: calc(var(--hdr) + 14px); left: var(--m); }
+.drift-over { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(20, 18, 16, 0) 38%, rgba(20, 18, 16, .78)); }
+.drift-over .dial { left: 50%; top: 40%; width: min(46vw, 44vh, 420px); translate: -50% -50%; }
+.drift-over .dial-fg { stroke-dashoffset: .22; }
+.drift-facts { position: absolute; left: var(--m); right: var(--m); bottom: clamp(28px, 6vh, 64px); margin: 0; display: flex; flex-wrap: wrap; gap: 18px clamp(28px, 5vw, 88px); }
+.drift-facts dt { font: 850 clamp(44px, 6vw, 112px)/.86 var(--fd); color: var(--mustard); }
+.drift-facts dd { margin: 6px 0 0; max-width: 18ch; font-size: clamp(14px, 1.1vw, 18px); }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .drift-pin { display: block; height: 100vh; height: 100svh; padding: 0; overflow: hidden; }
+  .drift-copy { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: var(--hdr) 0 0; pointer-events: none; }
+  .drift-copy .intro-t { max-width: min(27ch, 42vw); font-size: clamp(22px, min(2.75vw, 4.3vh), 50px); line-height: 1.06; text-align: center; }
+  .drift-field { position: absolute; inset: 0; height: auto; margin: 0; z-index: 1; }
+  .df-a { display: block; }
+  .df-a:not(.sq), .df-s:not(.sq) { left: var(--l); top: var(--t); width: var(--w); }
+  .drift-big { position: absolute; inset: 0; z-index: 3; aspect-ratio: auto; will-change: transform; }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .drift-field { height: 60vw; max-height: 800px; }
+  .df-a { display: block; }
+  .df-a:not(.sq), .df-s:not(.sq) { left: var(--l); top: var(--t); width: var(--w); }
+  .drift-big { aspect-ratio: 16 / 9; margin-inline: var(--m); }
+}
+@media (max-width: 700px) { .drift-over .dial { top: 30%; width: min(42vw, 200px); } }
+
+/* --- step cards on the slope --- */
+.stair { position: absolute; left: calc(var(--i) * var(--d)); top: calc(var(--i) * var(--d)); width: var(--card); aspect-ratio: 1; overflow: hidden; border-radius: 8px; color: #F7F6F3; box-shadow: 10px 11px 0 0 color-mix(in srgb, var(--shadow) 85%, transparent); }
+.stair > .ph { position: absolute; inset: 0; aspect-ratio: auto; }
+.stair > .ph .ph-cap { bottom: auto; top: 12px; right: 46%; }
+.stair::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 18, 16, .12) 20%, rgba(20, 18, 16, .8)); }
+.stair .dial { z-index: 2; right: 8%; top: 8%; width: 36%; }
+.stair .dial-fg { transition: stroke-dashoffset 1.1s cubic-bezier(.16, 1, .3, 1) .1s; }
+.stair .dial b { scale: 0; transition: scale .5s cubic-bezier(.34, 1.56, .64, 1) .2s; }
+.stair-txt { position: absolute; z-index: 2; left: 7%; right: 7%; bottom: 7%; opacity: 0; translate: 0 18px; transition: opacity .5s, translate .7s cubic-bezier(.16, 1, .3, 1); }
+.stair h3 { margin: 0 0 8px; font: 850 clamp(30px, 3.2vw, 58px)/.92 var(--fd); text-transform: uppercase; color: var(--mustard); }
+.stair p { margin: 0; font-size: clamp(14px, 1.05vw, 17px); max-width: 30ch; }
+.stair.on .dial-fg, .stair.past .dial-fg { stroke-dashoffset: calc(1 - var(--f)); }
+.stair.on .dial b, .stair.past .dial b { scale: 1; }
+.stair.on .stair-txt, .stair.past .stair-txt { opacity: 1; translate: none; }
+.side-sq { z-index: 0; }
+.side-p { position: relative; }
 
 /* --- sideways chapters --- */
 .side { position: relative; }
@@ -1245,18 +1293,12 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.3); }
 .side .hrz-bar { margin: 0 var(--m) 28px; }
 
 @media (max-width: 1023px), (prefers-reduced-motion: reduce) {
-  .slant-pin { min-height: 0; padding-block: clamp(64px, 12vw, 120px) 24px; overflow: visible; }
-  .slant-copy .intro-t { max-width: 22ch; }
-  .slant-win { position: relative; width: 100%; height: 78vw; max-height: 620px; order: 3; }
-  .slant-it { width: clamp(150px, 38vw, 300px); }
-  .slant-pin > .intro-facts { width: auto; margin-inline: var(--m); }
   .stairs-pin { height: auto; overflow: visible; padding: clamp(64px, 12vw, 120px) var(--m); }
   .stairs-head { position: static; width: auto; margin-bottom: 40px; }
   .stairs-stage { position: static; width: auto; height: auto; }
   .stairs-rail { display: none; }
-  .stairs-flight { position: static; display: grid; gap: 18px; }
-  .stair { position: static; width: auto; max-width: 440px; opacity: .6; scale: 1; margin-left: calc(var(--i) * 6vw); }
-  .stair.on { opacity: 1; }
+  .stairs-flight { position: static; display: grid; gap: 22px; }
+  .stair { position: relative; left: auto; top: auto; width: min(84%, 440px); margin-left: calc(var(--i) * 4%); }
   .side-pin { height: auto; overflow: visible; padding-top: clamp(64px, 12vw, 120px); }
   .side-head { grid-template-columns: 1fr; gap: 12px; }
   .side-count { display: none; }
@@ -1270,4 +1312,3 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.3); }
   .side-end { width: min(70vw, 320px); scroll-snap-align: start; align-self: center; }
   .side .hrz-bar { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .slant-track { transform: translateX(-30%); } .stair { opacity: 1; } }
