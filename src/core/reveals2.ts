@@ -84,7 +84,9 @@ export function takeovers(root: HTMLElement) {
     bg.style.setProperty('--a', src.style.getPropertyValue('--a'))
     bg.style.setProperty('--b', src.style.getPropertyValue('--b'))
     const bin = bg.querySelector<HTMLElement>('.ph-in'), bk = bake(src.style.getPropertyValue('--a').trim(), src.style.getPropertyValue('--b').trim())
-    if (bin && bk) bin.style.backgroundImage = bk
+    const simg = src.querySelector('img')
+    if (bin && simg) { bg.classList.add('ph--photo'); bin.classList.remove('bk'); bin.style.backgroundImage = ''; bin.innerHTML = `<img src="${simg.getAttribute('src')}" alt="" decoding="async">` }
+    else if (bin && bk) bin.style.backgroundImage = bk
     const cap = bg.querySelector('.ph-cap'), scap = src.querySelector('.ph-cap')
     if (cap && scap) cap.textContent = scap.textContent
     if (prefersReduced || isPhone()) return
