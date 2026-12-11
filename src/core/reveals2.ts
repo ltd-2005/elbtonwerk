@@ -85,22 +85,43 @@ export function takeovers(root: HTMLElement) {
     const cap = bg.querySelector('.ph-cap'), scap = src.querySelector('.ph-cap')
     if (cap && scap) cap.textContent = scap.textContent
     if (prefersReduced || isPhone()) return
-    const rot = (Math.random() < 0.5 ? -1 : 1) * (8 + Math.random() * 8)
-    let from = { x: 0, y: 0, w: 0, h: 0 }
-    const measure = () => {
-      gsap.set(bg, { clearProps: 'left,top,width,height,rotate' })
-      const s = sec.getBoundingClientRect(), r = src.getBoundingClientRect()
-      from = { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height }
+    // Until the growth starts the chosen photo stays an ordinary card in its own slot. The stand-in is hidden,
+    // then takes over at exactly the card's place, size, tilt and corner shape, and grows from there.
+    const HOLD = 0.3
+    let ang = 0, rad = '0px'
+    const style = () => {
+      ang = 0; rad = '0px'
+      for (let n: HTMLElement | null = src; n && n !== prev; n = n.parentElement) {
+        const c = getComputedStyle(n)
+        if (c.rotate && c.rotate !== 'none') ang += parseFloat(c.rotate) || 0
+        if (c.transform && c.transform !== 'none') { const m = new DOMMatrixReadOnly(c.transform); ang += Math.atan2(m.b, m.a) * 180 / Math.PI }
+        if (rad === '0px' && parseFloat(c.borderTopLeftRadius) > 0 && (n === src || c.overflow !== 'visible')) rad = c.borderTopLeftRadius.includes('%') ? '50%' : c.borderTopLeftRadius
+      }
     }
-    measure()
+    style()
+    const ease = gsap.parseEase('power2.inOut')
+    let shown = false
+    const show = (v: boolean) => { if (v === shown) return; shown = v; bg.style.visibility = v ? 'visible' : 'hidden'; src.style.visibility = v ? 'hidden' : '' }
+    bg.style.visibility = 'hidden'
+    const draw = (prog: number) => {
+      if (prog <= HOLD) { show(false); return }
+      show(true)
+      const p = ease((prog - HOLD) / (1 - HOLD))
+      if (p >= 0.999) { gsap.set(bg, { left: 0, top: 0, width: '100%', height: '100%', rotate: 0, borderRadius: 0 }); return }
+      // the card's centre and unrotated size, read live so pinned or drifting cards are matched where they are now
+      const s = sec.getBoundingClientRect(), r = src.getBoundingClientRect()
+      const w = src.offsetWidth, h = src.offsetHeight
+      const cx = r.left + r.width / 2 - s.left, cy = r.top + r.height / 2 - s.top
+      const W = sec.offsetWidth, H = sec.offsetHeight
+      const bw = w + (W - w) * p, bh = h + (H - h) * p
+      gsap.set(bg, { left: cx + (W / 2 - cx) * p - bw / 2, top: cy + (H / 2 - cy) * p - bh / 2, width: bw, height: bh, rotate: ang * (1 - p), borderRadius: p > 0.6 ? 0 : rad })
+    }
     const tl = gsap.timeline({
-      scrollTrigger: { trigger: sec, start: 'top 95%', end: 'top top', scrub: 0.8, invalidateOnRefresh: true, onRefreshInit: measure },
+      scrollTrigger: { trigger: sec, start: 'top 95%', end: 'top top', scrub: 0.8, invalidateOnRefresh: true, onRefresh: style },
     })
-    tl.fromTo(bg,
-      { left: () => from.x, top: () => from.y, width: () => from.w, height: () => from.h, rotate: rot },
-      { left: 0, top: 0, width: () => sec.offsetWidth, height: () => sec.offsetHeight, rotate: 0, ease: 'power2.inOut' })
+    tl.to({}, { duration: 0.7 })
     tl.fromTo(sec.querySelectorAll('.to-in > *'), { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.08, ease: 'power3.out', duration: 0.4 }, 0.7)
-    ScrollTrigger.create({ trigger: sec, start: 'top 95%', onLeaveBack: () => (src.style.visibility = ''), onEnter: () => (src.style.visibility = 'hidden') })
+    tl.eventCallback('onUpdate', () => draw(tl.progress() * tl.duration() / 0.7 > 1 ? 1 : tl.progress() * tl.duration() / 0.7))
     onCleanup(() => { tl.kill(); src.style.visibility = '' })
   })
 }
