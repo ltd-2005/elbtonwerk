@@ -135,7 +135,7 @@ function render() {
   </section>
 
   <!-- 12. Process as a staircase on a 45 degree slope -->
-  <section class="proc-sec tx tx-slats">
+  <section class="proc-sec">
     ${stairs({ head: 'From first call to <em>finished file</em>', text: 'Most projects take two weeks from enquiry to master. Here is what happens in between.', steps: [['Anfrage', 'Tell us what you are making. Svea replies within one working day.', 'Front desk with a bell and a plant', T.moss], ['Vorgespräch', 'A 30 minute call with your engineer about songs and references.', 'Two ribbon microphones on a stereo bar', T.steel], ['Session', 'Record in the room that suits the song, rough mixes the same night.', 'Engineer moving a microphone stand in the Saal', T.oak], ['Feinschliff', 'Mix and master with two rounds of notes.', 'Tape reels on the Brücke desk', T.amber], ['Abgabe', 'Masters for streaming, vinyl and radio, plus every raw file.', 'Harbour ferry passing at sunrise, seen from a window', T.sky]] })}
   </section>
 

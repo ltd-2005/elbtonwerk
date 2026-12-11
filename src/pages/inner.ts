@@ -177,7 +177,7 @@ const roomPage: Page = {
     </section>
     <section class="sec wrap tx tx-weave" data-zone="dark">${head('How it <em>sounds</em>')}${acoustics(r.slug)}</section>
     ${gallery(r.imgs.map((l, j) => [l, [r.tint, T.sand, T.fog][j]] as [string, Tint]))}
-    <section class="sec wrap gear tx tx-slats">
+    <section class="sec wrap gear">
       ${head('In the <em>room</em>')}
       <ul class="gear-list">${r.gear.map((g, j) => `<li data-r="left" data-delay="${j * 0.05}"><span class="gear-n">${String(j + 1).padStart(2, '0')}</span>${g}</li>`).join('')}</ul>
     </section>
@@ -304,7 +304,7 @@ const storyPage: Page = {
     return `
     ${pageHero({ words: twoWords(s.title), pills: [s.kind + ', ' + s.year, s.client], lead: s.lead, imgs: [[s.imgs[0], s.tint], [s.imgs[1], T.fog]], crumbs: [['#/', 'Home'], ['#/geschichten', 'Geschichten'], ['', s.title]] })}
     <section class="sec wrap" data-build>${factsRow(s.stats)}</section>
-    <section class="sec wrap prose2 tx tx-slats">
+    <section class="sec wrap prose2">
       <div class="prose2-l"><div class="sticky-q"><blockquote class="pull" data-split>“${s.quote}”</blockquote><p class="pull-who" data-r="up">${s.who}</p></div></div>
       <div class="prose2-r">${s.body.map((b, j) => `<p data-r="up" ${j === 0 ? 'class="lead dropcap"' : ''}>${b}</p>`).join('')}
         <div class="rooms-used" data-r="up"><span>Rooms used</span>${s.rooms.map((rs) => { const r = rooms.find((x) => x.slug === rs)!; return `<a class="pill pill--line" href="#/raeume/${rs}">${r.de}</a>` }).join('')}</div>

@@ -90,12 +90,11 @@ h1 em, h2 em, h3 em, .pull em { font-style: normal; color: var(--red); }
 main { overflow-x: clip; position: relative; z-index: 2; background-color: var(--bg); background-image: var(--tex); background-size: 512px 512px; min-height: 100vh; outline: none; }
 body { background-color: var(--bg); background-image: var(--tex); background-size: 512px 512px; }
 /* section textures from the studio: perforated panel, grille cloth, the kitchen-table check, acoustic slats */
-.tx { isolation: isolate; }
+.tx { position: relative; isolation: isolate; }
 .tx::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
 .tx-dots::before { background: radial-gradient(circle, color-mix(in srgb, var(--ink) 13%, transparent) 1.7px, transparent 2.3px) 0 0 / 20px 20px; }
 .tx-weave::before { background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--ink) 7%, transparent) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink) 6%, transparent) 0 1px, transparent 1px 3px); }
 .tx-check::before { background: linear-gradient(90deg, color-mix(in srgb, var(--mustard) 16%, transparent) 50%, transparent 0) 0 0 / 56px 56px, linear-gradient(color-mix(in srgb, var(--mustard) 16%, transparent) 50%, transparent 0) 0 0 / 56px 56px; }
-.tx-slats::before { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink) 6%, transparent) 0 22px, transparent 22px 30px, color-mix(in srgb, var(--ink) 3%, transparent) 30px 34px, transparent 34px 46px); }
 .tx-rings::before { background: repeating-radial-gradient(circle at 85% 30%, transparent 0 26px, color-mix(in srgb, var(--ink) 7%, transparent) 26px 27.5px); }
 
 /* ---------- pills, buttons, chips ---------- */
