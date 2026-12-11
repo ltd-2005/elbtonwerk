@@ -6,7 +6,7 @@ import { mountCharts } from './charts'
 import { mountMap } from './map'
 import { prime } from './imgs'
 import { scrollTo } from './scroll'
-import { cullSections } from './perf'
+import { cullSections, cullFar } from './perf'
 import { transitionOut, transitionIn, footerReveal } from './shell'
 
 export interface Page {
@@ -47,6 +47,7 @@ function mountPage(page: Page, params: string[]) {
     page.mount?.(main, params)
     footerReveal()
     cullSections(main)
+    cullFar(main)
   }, main)
   prime()
   requestAnimationFrame(() => ScrollTrigger.refresh())

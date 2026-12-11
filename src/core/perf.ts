@@ -36,3 +36,31 @@ export function cullSections(main: HTMLElement) {
   ScrollTrigger.addEventListener('refresh', lock)
   onCleanup(() => { ScrollTrigger.removeEventListener('refreshInit', unlock); ScrollTrigger.removeEventListener('refresh', lock) })
 }
+
+/** The sections cullSections must leave alone (pinned scenes and their pin spacers, the hero, the takeover)
+    are skipped too, but only while they are well away from the screen: content-visibility: hidden would break
+    a pin if it were on while the pin is active, so it is switched on and off by distance instead. Their size
+    is held at exactly what it was, so nothing moves. Fewer live elements makes every whole-page restyle
+    (the dark-stretch colour shift above all) and every frame's layer update cheaper. */
+export function cullFar(main: HTMLElement) {
+  if (!('contentVisibility' in document.documentElement.style)) return
+  const els = ([...main.children] as HTMLElement[]).filter((c) => !c.classList.contains('cv') && c.offsetHeight > 200)
+  if (!els.length) return
+  const off = (e: HTMLElement) => { e.style.contentVisibility = ''; e.style.containIntrinsicSize = '' }
+  const io = new IntersectionObserver((es) => es.forEach((en) => {
+    const e = en.target as HTMLElement
+    if (en.isIntersecting) return off(e)
+    const c = getComputedStyle(e), r = en.boundingClientRect
+    const w = r.width - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight) - parseFloat(c.borderLeftWidth) - parseFloat(c.borderRightWidth)
+    const h = r.height - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom) - parseFloat(c.borderTopWidth) - parseFloat(c.borderBottomWidth)
+    e.style.containIntrinsicSize = `${Math.max(0, w)}px ${Math.max(0, h)}px`
+    e.style.contentVisibility = 'hidden'
+  }), { rootMargin: '150% 0px' })
+  // ScrollTrigger measures everything on refresh, so everything is live while it does
+  const unlock = () => { io.disconnect(); els.forEach(off) }
+  const lock = () => { els.forEach((e) => io.observe(e)) }
+  lock()
+  ScrollTrigger.addEventListener('refreshInit', unlock)
+  ScrollTrigger.addEventListener('refresh', lock)
+  onCleanup(() => { unlock(); ScrollTrigger.removeEventListener('refreshInit', unlock); ScrollTrigger.removeEventListener('refresh', lock) })
+}

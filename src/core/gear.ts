@@ -2,6 +2,7 @@ import { gsap } from 'gsap'
 import { prefersReduced, finePointer, on, onCleanup, $$ } from './env'
 import { idleOffscreen } from './perf'
 import { gearFile } from './files'
+import { scrollState } from './scroll'
 /* Floating studio gear.
    Each object is drawn as a flat placeholder until real cut-outs arrive.
    To use real cut-outs: put transparent PNGs in src/assets/photos named as in docs/image-prompts.md
@@ -66,14 +67,22 @@ export function mountGear(root: ParentNode) {
   const io = new IntersectionObserver((es) => es.forEach((e) => { const it = items.find((i) => i.g === e.target); if (it) it.vis = e.isIntersecting }))
   items.forEach((i) => io.observe(i.g))
   onCleanup(() => io.disconnect())
-  let px = innerWidth / 2, py = innerHeight / 2, queued = false
+  let px = innerWidth / 2, py = innerHeight / 2, queued = false, readAt = 0, readY = 0
+  const boxes = new Map<object, { left: number; top: number; width: number; height: number }>()
   const frame = () => {
     queued = false
     const nx = px / innerWidth - 0.5, ny = py / innerHeight - 0.5
     const live = items.filter((i) => i.vis)
-    const rects = live.map((i) => i.t.getBoundingClientRect())
-    live.forEach((it, k) => {
-      const r = rects[k], cx = r.left + r.width / 2, cy = r.top + r.height / 2
+    // measuring every gear on every pointer frame forced a layout each time; measure at most every 250 ms
+    // and shift the cached boxes by how far the page has scrolled since
+    const now = performance.now()
+    if (now - readAt > 250 || live.some((i) => !boxes.has(i))) {
+      readAt = now; readY = scrollState.y
+      live.forEach((i) => { const r = i.t.getBoundingClientRect(); boxes.set(i, { left: r.left, top: r.top, width: r.width, height: r.height }) })
+    }
+    const sdy = scrollState.y - readY
+    live.forEach((it) => {
+      const b = boxes.get(it)!, r = { left: b.left, top: b.top - sdy, width: b.width, height: b.height }, cx = r.left + r.width / 2, cy = r.top + r.height / 2
       const dx = px - cx, dy = py - cy, dist = Math.hypot(dx, dy), near = Math.max(0, 1 - dist / 420)
       // drift with the pointer by depth, shy away a little when the pointer comes close
       it.x(nx * 46 * it.d - (dx / (dist || 1)) * near * 34)

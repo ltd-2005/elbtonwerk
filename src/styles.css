@@ -598,6 +598,11 @@ section > .mq, .page-mq { margin-block: 40px; }
 .wall-tile:hover { rotate: 0deg; z-index: 9 !important; }
 /* the board and each photo move on their own layers, so dragging and the pointer drift never redraw the wall */
 .wall-board, .wall-tile .ph { will-change: transform; }
+/* photos moved every frame by scroll or pointer get their own layer, so the photo is drawn once and then only
+   moved, instead of being redrawn each frame (desktop only: on phones these scenes are static) */
+@media (min-width: 768px) {
+  [data-depth], .hero-bg, .grow-frame .ph-in, .ftr-ph .ph-in, [data-parallax], .ph[data-inner-parallax] .ph-in, .side-p .ph-in, .gl-slot, .gl-slot .ph-in { will-change: transform; }
+}
 
 /* ---------- cable ---------- */
 .cable { position: relative; height: clamp(520px, 46vw, 760px); }
