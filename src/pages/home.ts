@@ -1,7 +1,7 @@
 import { gsap } from 'gsap'
 import type { Page } from '../core/router'
 import { ph } from '../core/ph'
-import { T, studio, rooms, genres, availability, items, rentalCats, rentalCatsEn, testimonials, marqueeWords, services } from '../data'
+import { T, studio, rooms, genres, availability, items, rentalCats, rentalCatsEn, testimonials, marqueeWords, services, tales } from '../data'
 import { barChart, donut, heatmap } from '../core/charts'
 import { renderMap } from '../core/map'
 import { prefersReduced, finePointer, lowPower, on, onCleanup, $, $$ } from '../core/env'
@@ -12,6 +12,7 @@ import {
 } from '../components'
 import { hamburgNow } from '../core/shell'
 import { gear } from '../core/gear'
+import { slantLane, mountSlant, stairs, mountStairs, sideTrack, mountSide } from '../core/lanes'
 
 const inlinePh = (t: [string, string]) => `<span class="inline-ph" style="--a:${t[0]};--b:${t[1]}" aria-hidden="true"></span>`
 
@@ -45,15 +46,18 @@ function render() {
     ${marquee([...marqueeWords].reverse(), -1, 'red', 'mq-b')}
   </section>
 
-  <!-- 3. Statement with scrub-lit words -->
-  <section class="has-gear intro wrap">
-    ${gear('cable', { x: 84, y: -6, w: 11, r: 8, depth: 1.3 })}${gear('vu', { x: 80, y: 40, w: 12, r: -9, depth: -1, cls: 'hide-sm' })}
-    <p class="intro-t" data-scrub>We record bands ${inlinePh(T.oak)} choirs, films and podcasts in a warehouse that stored coffee for ninety years. ${inlinePh(T.brick)} Five rooms, one analogue desk, a wall of instruments you can take home, and six people who care how your snare sounds ${inlinePh(T.night)} at three in the morning.</p>
-    <div class="intro-facts">
+  <!-- 3. Statement, with photos travelling past on a 45 degree lane -->
+  <section class="intro has-gear">
+    ${gear('cable', { x: 40, y: 4, w: 9, r: 8, depth: 1.3, cls: 'hide-sm' })}
+    ${slantLane({
+      copy: `<p class="intro-t" data-lane-words>We record bands ${inlinePh(T.oak)} choirs, films and podcasts in a warehouse that stored coffee for ninety years. ${inlinePh(T.brick)} Five rooms, one analogue desk, a wall of instruments you can take home, and six people who care how your snare sounds ${inlinePh(T.night)} at three in the morning.</p>`,
+      after: `<div class="intro-facts">
       <div data-r="up"><b data-count>4,800</b><span>sessions since 2009</span></div>
       <div data-r="up"><b data-count>140</b><span>instruments in the Verleih</span></div>
       <div data-r="up"><b data-count>64</b><span>microphones in the locker</span></div>
-    </div>
+    </div>`,
+      shots: [['Iron column in the Saal', T.oak, '4/5'], ['Console at dusk with canal light on the faders', T.night, '1/1'], ['Guitar wall in the Verleih', T.amber, '5/4'], ['Drummer in the Keller under the brick vault, seen from behind', T.oak, '4/5'], ['Canal at dusk from the loading door', T.night, '1/1'], ['Attic studio with skylights and roof beams', T.sky, '4/5']],
+    })}
   </section>
 
   <div class="aura" data-aura aria-hidden="true"><span class="aura-g"></span></div>
@@ -132,11 +136,9 @@ function render() {
     </div>
   </section>
 
-  <!-- 12. Process -->
-  <section class="has-gear sec wrap proc-sec tx tx-slats">
-    ${gear('mic', { x: 86, y: 6, w: 9, r: 12, depth: 1.5 })}${gear('headphones', { x: 46, y: 86, w: 10, r: 14, depth: -1.1, cls: 'hide-sm' })}
-    ${head('From first call to <em>finished file</em>', 'Most projects take two weeks from enquiry to master. Here is what happens in between.')}
-    ${processLine([['Anfrage', 'Tell us what you are making. Svea replies within one working day.'], ['Vorgespräch', 'A 30 minute call with your engineer about songs and references.'], ['Session', 'Record in the room that suits the song, rough mixes the same night.'], ['Feinschliff', 'Mix and master with two rounds of notes.'], ['Abgabe', 'Masters for streaming, vinyl and radio, plus every raw file.']])}
+  <!-- 12. Process as a staircase on a 45 degree slope -->
+  <section class="proc-sec tx tx-slats">
+    ${stairs({ head: 'From first call to <em>finished file</em>', text: 'Most projects take two weeks from enquiry to master. Here is what happens in between.', steps: [['Anfrage', 'Tell us what you are making. Svea replies within one working day.'], ['Vorgespräch', 'A 30 minute call with your engineer about songs and references.'], ['Session', 'Record in the room that suits the song, rough mixes the same night.'], ['Feinschliff', 'Mix and master with two rounds of notes.'], ['Abgabe', 'Masters for streaming, vinyl and radio, plus every raw file.']] })}
   </section>
 
   <div class="aura" data-aura aria-hidden="true"><span class="aura-g"></span></div>
@@ -144,10 +146,13 @@ function render() {
   <!-- 12b. Marquee of rooms -->
   <section class="mq-sec">${marquee(['Saal', 'Kammer', 'Brücke', 'Keller', 'Dachboden', 'Verleih'], -1, 'plain')}</section>
 
-  <!-- 13. Tales list -->
-  <section class="sec wrap">
-    ${head('Tales from <em>Block P</em>', 'Short pieces from the studio diary. Barges, floods, fog horns.')}
-    ${talesList()}
+  <!-- 13. Tales pass sideways, picture and paragraph together -->
+  <section class="side-sec">
+    ${sideTrack({
+      head: 'Tales from <em>Block P</em>', text: 'Short pieces from the studio diary. Barges, floods, fog horns.',
+      panels: tales.map((t, i) => ({ href: `#/erzaehlungen/${t.slug}`, img: t.img, tint: t.tint, kicker: `${t.date} · ${t.read}`, title: t.title, text: t.lead, ratio: ['4/5', '1/1', '5/4'][i % 3] })),
+      end: `<p>Six tales so far. <b class="hl">More</b> every month.</p>${btn('#/erzaehlungen', 'Read all tales', 'red')}`,
+    })}
   </section>
 
   <!-- 14. Availability heatmap -->
@@ -215,7 +220,7 @@ function mount(root: HTMLElement) {
   $$('[data-status]', root).forEach((s) => (s.innerHTML = `<i class="dot ${n.open ? 'on' : ''}"></i>${n.text}`))
   $$('[data-clock]', root).forEach((c) => (c.textContent = `Hamburg ${n.time}`))
   mountAccordion(root); mountRoomTrack(root); mountAcoustics(root); mountGrow(root); mountRows(root)
-  mountBeforeAfter(root); mountStack(root); mountProcess(root); mountTales(root); mountWall(root); mountCable(root); mountBooking(root)
+  mountBeforeAfter(root); mountStack(root); mountProcess(root); mountTales(root); mountSlant(root); mountStairs(root); mountSide(root); mountWall(root); mountCable(root); mountBooking(root)
   // crossed marquee bands tilt with scroll
   if (!prefersReduced) {
     gsap.fromTo('.mq-a', { rotate: -3 }, { rotate: -1, ease: 'none', scrollTrigger: { trigger: '.mqs', start: 'top bottom', end: 'bottom top', scrub: true } })
