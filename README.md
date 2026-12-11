@@ -66,3 +66,10 @@ All forms (booking, newsletter, instrument reservation) are for show only. They 
 
 - Reduced motion: no loader animation (still a 3 second cover), no scroll scenes, everything visible.
 - Touch devices: no custom cursor, magnetic buttons or tilt; pinned horizontal sections become swipeable rows.
+
+## Swapping in the gear cut-outs
+
+The floating studio objects (mic, headphones, guitar, synth, cable, reel, vu, sticks, knob) are drawn placeholders.
+Drop transparent PNGs named after each kind into `public/img/gear/` (for example `public/img/gear/mic.png`),
+then set `GEAR_PNG = true` in `src/core/gear.ts`. The float, pointer drift and glare carry over, and the glare is masked to each PNG's outline.
+Positions and sizes live where each `gear(...)` call is placed in `src/pages/home.ts`, `src/pages/inner.ts` and `src/components.ts`.

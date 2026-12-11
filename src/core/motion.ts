@@ -1,6 +1,8 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
+import { builds, waves, auras, takeovers } from './reveals2'
+import { mountGear } from './gear'
 import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin'
 import { prefersReduced, finePointer, lowPower, on, onCleanup, $$, clamp, isPhone } from './env'
 import { scrollState } from './scroll'
@@ -337,6 +339,11 @@ export function standardReveals(root: HTMLElement) {
   drift(root)
   marquees(root)
   zones(root)
+  builds(root)
+  waves(root)
+  auras(root)
+  takeovers(root)
+  mountGear(root)
 }
 
 /* ---------- Dark stretches: the whole palette eases to dark while one is on screen ---------- */
