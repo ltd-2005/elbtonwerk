@@ -4,15 +4,27 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { prefersReduced } from './env'
 
 export let lenis: Lenis | null = null
-export const scrollState = { velocity: 0, direction: 1 }
+/* y is the scroll position for this frame. Reading window.scrollY after any style write makes the browser
+   finish style and layout on the spot, so every per-frame reader uses this cached value instead. */
+export const scrollState = { velocity: 0, direction: 1, y: 0 }
 
 export function initScroll() {
+  scrollState.y = window.scrollY
+  window.addEventListener('scroll', () => { if (!lenis) scrollState.y = window.scrollY }, { passive: true })
   if (!prefersReduced) {
     lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, smoothWheel: true, easing: (t) => 1 - Math.pow(1 - t, 4) })
     lenis.on('scroll', (l: Lenis) => {
+      scrollState.y = l.scroll
       scrollState.velocity = l.velocity
       scrollState.direction = l.direction || scrollState.direction
       ScrollTrigger.update()
+    })
+    // ScrollTrigger reads the position from Lenis instead of asking the page, which would force a layout each time
+    const l = lenis
+    ScrollTrigger.scrollerProxy(document.documentElement, {
+      scrollTop(v?: number) { if (arguments.length) { l.scrollTo(v!, { immediate: true, force: true }); scrollState.y = v! } return l.scroll },
+      getBoundingClientRect() { return { top: 0, left: 0, width: innerWidth, height: innerHeight } },
+      pinType: 'fixed',
     })
     gsap.ticker.add((t) => lenis!.raf(t * 1000))
     gsap.ticker.lagSmoothing(0)

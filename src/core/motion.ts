@@ -253,6 +253,10 @@ export function marquees(root: HTMLElement) {
     const base = parseFloat(m.dataset.marquee || '1')
     let x = 0, visible = false, slow = 1, dir = base < 0 ? -1 : 1
     const set = gsap.quickSetter(track, 'x', 'px')
+    // measured on resize, never inside the frame loop (reading it there forced a layout every frame)
+    let half = track.scrollWidth / 2
+    const ro = new ResizeObserver(() => { half = track.scrollWidth / 2 }); ro.observe(track); onCleanup(() => ro.disconnect())
+    let lastSk = 0
     const skew = gsap.quickTo(track, 'skewX', { duration: 0.5, ease: 'power3.out' })
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting))
     io.observe(m); onCleanup(() => io.disconnect())
@@ -262,12 +266,12 @@ export function marquees(root: HTMLElement) {
       if (!visible) return
       const v = scrollState.velocity
       if (Math.abs(v) > 0.5) dir = Math.sign(v) * Math.sign(base)
-      const half = track.scrollWidth / 2
       x -= (Math.abs(base) * 0.06 * dt + Math.abs(v) * 0.6) * dir * slow
       if (x <= -half) x += half
       if (x > 0) x -= half
       set(x)
-      if (!lowPower) skew(clamp(-v * 0.25, -8, 8))
+      // whole degrees only: each new slant makes the browser redraw the band, so it should change rarely
+      if (!lowPower) { const sk = Math.round(clamp(-v * 0.25, -8, 8)); if (sk !== lastSk) { lastSk = sk; skew(sk) } }
     }
     gsap.ticker.add(tick); onCleanup(() => gsap.ticker.remove(tick))
   })
@@ -291,7 +295,7 @@ export function weightText(el: HTMLElement, opts: { radius?: number; min?: numbe
     if (!vis) { raf = 0; return }
     let moving = false
     chars.forEach((c, i) => {
-      const dx = centers[i].x - px, dy = centers[i].y - (py + window.scrollY)
+      const dx = centers[i].x - px, dy = centers[i].y - (py + scrollState.y)
       const d = Math.sqrt(dx * dx + dy * dy)
       const t = active ? clamp(1 - d / radius, 0, 1) : 0
       const target = max - (max - min) * t * t

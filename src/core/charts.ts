@@ -102,7 +102,9 @@ export function waveBars(n: number, seed: number, tidy: boolean) {
 export function waveform(n: number, seed: number, tidy: boolean, cls = '') {
   const vals = waveBars(n, seed, tidy)
   const W = 1000, H = 220, bw = W / n
-  return `<svg class="wave ${cls}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${vals.map((v, i) => { const h = v * H * 0.92; return `<rect x="${(i * bw + bw * 0.18).toFixed(1)}" y="${((H - h) / 2).toFixed(1)}" width="${(bw * 0.64).toFixed(1)}" height="${h.toFixed(1)}" rx="${(bw * 0.3).toFixed(1)}"/>` }).join('')}</svg>`
+  // one path for all bars: a single element to style instead of one per bar
+  const d = vals.map((v, i) => { const h = v * H * 0.92; return `M${(i * bw + bw * 0.18).toFixed(1)} ${((H - h) / 2).toFixed(1)}h${(bw * 0.64).toFixed(1)}v${h.toFixed(1)}h-${(bw * 0.64).toFixed(1)}z` }).join('')
+  return `<svg class="wave ${cls}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`
 }
 
 /* ---------- Animate everything with [data-chart] ---------- */

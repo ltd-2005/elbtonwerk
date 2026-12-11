@@ -85,5 +85,8 @@ export function mountGear(root: ParentNode) {
       it.t.style.setProperty('--go', (0.25 + near * 0.75).toFixed(2))
     })
   }
-  on(window, 'pointermove', (e: PointerEvent) => { px = e.clientX; py = e.clientY; if (!queued) { queued = true; requestAnimationFrame(frame) } }, { passive: true })
+  // runs first in the frame, before anything writes styles, so reading the positions costs no extra layout
+  const tick = () => { if (queued) frame() }
+  gsap.ticker.add(tick, false, true); onCleanup(() => gsap.ticker.remove(tick))
+  on(window, 'pointermove', (e: PointerEvent) => { px = e.clientX; py = e.clientY; queued = true }, { passive: true })
 }

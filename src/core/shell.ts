@@ -151,7 +151,7 @@ export function initScrollbar() {
     const nh = Math.max(40, Math.round(track * Math.min(1, vh / Math.max(docH, 1))))
     if (nh !== lastH) { lastH = th = nh; thumb.style.height = nh + 'px' }
     const max = Math.max(1, docH - vh)
-    const y = Math.round(clamp(window.scrollY / max, 0, 1) * (track - th))
+    const y = Math.round(clamp(scrollState.y / max, 0, 1) * (track - th))
     if (y !== lastY) { lastY = y; setY(y) }
   })
   let grab = -1
@@ -178,7 +178,7 @@ export function initHeader() {
   let hidden = false, lastP = -1, frost = false
   const setP = gsap.quickSetter(prog, 'scaleX')
   gsap.ticker.add(() => {
-    const y = window.scrollY, max = pageSize.docH - pageSize.vh
+    const y = scrollState.y, max = pageSize.docH - pageSize.vh
     const pv = max > 0 ? Math.round(clamp(y / max, 0, 1) * 1000) / 1000 : 0
     if (pv !== lastP) { lastP = pv; setP(pv) }
     if (y > 60 !== frost) { frost = y > 60; hdr.classList.toggle('is-frost', frost) }
@@ -285,7 +285,7 @@ export function initFooter() {
   let ftrH = ftr.offsetHeight, ftrLoop: gsap.core.Tween | null = null
   new ResizeObserver(() => { ftrH = ftr.offsetHeight }).observe(ftr)
   gsap.ticker.add(() => {
-    const v = window.scrollY > pageSize.docH - pageSize.vh - ftrH - 80
+    const v = scrollState.y > pageSize.docH - pageSize.vh - ftrH - 80
     if (v !== fw.visible) { fw.visible = v; if (ftrLoop) v ? ftrLoop.play() : ftrLoop.pause() }
   })
   gsap.ticker.add((_t, dt) => {
