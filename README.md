@@ -47,12 +47,25 @@ without a 404 fallback.
 - `src/components.ts` holds the shared sections (accordion, room track, stack, cable, form and so on).
 - `src/pages/` holds the home page and all nested pages.
 
-## Swapping in real photos
+## Photos and how they load
 
-Every picture slot is made by `ph(label, tint, ratio)` in `src/core/ph.ts`. Put the finished images in
-`src/assets/photos/`, named as in `docs/image-prompts.md`, and rebuild. Each file replaces its placeholder in every
-slot that uses it. Matching ignores the leading prompt number, so `2-iron-column-in-the-saal.jpg` and
-`iron-column-in-the-saal.jpg` both work. A picture that is not there yet keeps its tinted placeholder.
+All 50 pictures are in. To replace or add one:
+
+1. Name the generated file as in `docs/image-prompts.md` (the leading number is optional).
+2. `python3 tools/prepare-originals.py <generated files> <masters>` removes the Gemini sparkle from photos 1-40,
+   trims any white frame, and cuts cut-outs 41-50 free of their white background.
+3. `python3 tools/make-photos.py <masters>` writes AVIF and WebP at 480, 800, 1200, 1600 and up to 2048 px into
+   `public/photos/`, picks each picture's quality by measurement (SSIM 0.97 against the original), and lists them in
+   `src/assets/photos.json`. The cleaned masters used for the current set are in the project files under
+   `elbtonwerk/photo-masters/`.
+
+A file dropped straight into `src/assets/photos/` also works, at a single size, until it goes through the script.
+
+Loading (`src/core/imgs.ts`): every photo is sized to its frame (capped at 2x pixel density), the photos on the first
+screen load first at high priority, everything within two screens in any direction follows, and after the page has
+loaded the rest of the page loads in the background, nearest first. Photos fade in over a tiny blurred preview once
+decoded. Slow connections get 1x files first and are sharpened afterwards. A service worker (`public/sw.js`) keeps
+photos on the device for repeat visits.
 
 ## Background textures
 
@@ -67,11 +80,10 @@ All forms (booking, newsletter, instrument reservation) are for show only. They 
 - Reduced motion: no loader animation (still a 3 second cover), no scroll scenes, everything visible.
 - Touch devices: no custom cursor, magnetic buttons or tilt; pinned horizontal sections become swipeable rows.
 
-## Swapping in the gear cut-outs
+## Gear cut-outs
 
-The floating studio objects (mic, headphones, guitar, synth, cable, reel, vu, sticks, knob) are drawn placeholders.
-Put transparent PNGs in `src/assets/photos/` named as in the prompt file (`42-gear-mic.png`, `43-gear-headphones.png` and so on).
-Each one found replaces its drawing; the float, pointer drift and glare carry over, and the glare is masked to each PNG's outline.
+The floating studio objects use cut-outs 42-50 (`public/photos/*-g.webp`, 720 px wide with transparency). A missing
+one falls back to its drawn shape. The float, pointer drift and glare work the same, with the glare masked to the outline.
 Positions and sizes live where each `gear(...)` call is placed in `src/pages/home.ts`, `src/pages/inner.ts` and `src/components.ts`.
 
 ## Photos

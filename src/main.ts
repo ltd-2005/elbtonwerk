@@ -59,3 +59,11 @@ setRoutes([
 const fontsReady = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))])
 setIntroGate(Promise.all([runLoader(), fontsReady]).then(() => undefined))
 startRouter()
+
+// photo cache for repeat visits (see public/sw.js); top-level pages over https or on localhost only
+addEventListener('load', () => {
+  try {
+    if ('serviceWorker' in navigator && window.top === window && (location.protocol === 'https:' || location.hostname === 'localhost'))
+      navigator.serviceWorker.register(import.meta.env.BASE_URL + 'sw.js').catch(() => {})
+  } catch { /* storage or workers blocked */ }
+})
