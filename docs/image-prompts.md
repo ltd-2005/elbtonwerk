@@ -27,7 +27,7 @@ No images have been generated from these prompts yet.
 - Every photo is shown in several shapes: a tall tile, a square, a wide strip, sometimes a circle or an arch, and a few as a full-screen background. Each entry lists its tightest crops as a share of the frame.
 - The rule in every prompt is the same: the subject sits within the middle half of the frame, slightly off the centre line, and the outer parts are calm background that can be lost.
 - Photos 4 to 11 also appear as small pill-shaped crops (about 2:1, taken from the middle band) inside the scrolling word bands. Those prompts ask for one bold, simple subject and have no people.
-- Three photos are full-screen backgrounds under text: 1 (home hero), 32 (the section that grows from a photo on the home page) and 37 (the footer). Their prompts ask for a calm, even area where the text sits.
+- Four photos are full-screen backgrounds under text: 1 (home hero), 32 (the section that grows from a photo on the home page), 18 (the photo that grows to fill the screen after the opening statement) and 37 (the footer). Their prompts ask for a calm, even area where the text sits.
 - The three small colour pills inside the opening sentence on the home page are plain colour and need no photo.
 
 ## Rules for the edges
@@ -58,13 +58,13 @@ No images have been generated from these prompts yet.
 | 9 | Guitar wall in the Verleih | 3:2 | 6000 x 4000 |  |
 | 10 | Microphone in the Kammer under a warm lamp | 1:1 | 4096 x 4096 |  |
 | 11 | Brick vault with one bulb | 3:2 | 6000 x 4000 |  |
-| 12 | Drummer in the Keller under the brick vault, seen from behind | 4:5 | 4000 x 5000 | yes |
+| 12 | Drummer in the Keller under the brick vault, seen from behind | 1:1 | 4096 x 4096 | yes |
 | 13 | Foley artist stepping in the gravel pit, legs and shoes only | 1:1 | 4096 x 4096 | yes |
 | 14 | Teenager at an upright piano, hands only, afternoon light | 1:1 | 4096 x 4096 | yes |
 | 15 | Singer in the Kammer, back to camera, warm lamps | 4:5 | 4000 x 5000 | yes |
 | 16 | Console at dusk with canal light on the faders | 1:1 | 4096 x 4096 |  |
 | 17 | Attic studio with skylights and roof beams | 4:5 | 4000 x 5000 |  |
-| 18 | Band tracking live in the Saal, wide, from the back | 1:1 | 4096 x 4096 | yes |
+| 18 | Band tracking live in the Saal, wide, from the back | 16:9 | 5760 x 3240 | yes |
 | 19 | Upright piano with worn keys, side light | 1:1 | 4096 x 4096 |  |
 | 20 | Drawbar organ top with wooden cheeks | 1:1 | 4096 x 4096 |  |
 | 21 | Two copper timpani bowls under stage light | 1:1 | 4096 x 4096 |  |
@@ -249,12 +249,12 @@ AVOID: any readable text, letters, numbers, brand names, logos or signage (objec
 
 File name: `6-iron-column-in-the-saal.jpg`. Used on: Marquee pills, Home, Rooms, Tales, About, Room page "saal", Tale page "jutesaecke", and 29 more pages. Generate at 3:2 (6000 x 4000 px).
 
-It is cropped several ways: the narrowest crop keeps the middle 54% of the width; the widest crop keeps the middle 79% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost. Largest display is about 1325 px wide.
+It is cropped several ways: the narrowest crop keeps the middle 53% of the width; the widest crop keeps the middle 79% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost. Largest display is about 1325 px wide.
 
 ```text
 SUBJECT: One fluted black cast-iron column in the Saal rising from worn oak floorboards, chipped paint at its base, a strip of old gaffer tape still on it at hand height; behind it, soft, a brick wall with acoustic panels sewn from old jute coffee sacks, two more panels leaning on the floor, a chair and a coiled cable. This photo is also shown as a tiny pill-shaped crop (about 2:1, the middle band of the frame) inside the scrolling word bands that read Aufnahme, Klangdesign, Feinschliff, Verleih, so the subject must be bold, simple and readable at thumbnail size, sitting in the middle horizontal band.
 
-COMPOSITION: From knee height at 35mm, the column standing in the left third and leaning very slightly in perspective, floorboards running diagonally to the lower right; the board gaps and scuffs are uneven. It is cropped several ways: the narrowest crop keeps the middle 54% of the width; the widest crop keeps the middle 79% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost.
+COMPOSITION: From knee height at 35mm, the column standing in the left third and leaning very slightly in perspective, floorboards running diagonally to the lower right; the board gaps and scuffs are uneven. It is cropped several ways: the narrowest crop keeps the middle 53% of the width; the widest crop keeps the middle 79% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost.
 
 LIGHT AND COLOUR: Low side light from tall windows on the right, a long soft shadow of the column falling across the boards. Overall tone runs from about #B28C63 in the upper part of the frame to about #4A3524 in the lower part, so it matches the tinted placeholder it replaces.
 
@@ -305,12 +305,12 @@ AVOID: any readable text, letters, numbers, brand names, logos or signage (objec
 
 File name: `8-canal-at-dusk-from-the-loading-door.jpg`. Used on: Marquee pills, Home, Rental, Tales, Contact, Services, Rooms, and 32 more pages. Generate at 3:2 (6000 x 4000 px).
 
-It is cropped several ways: the narrowest crop keeps the middle 57% of the width; the widest crop keeps the middle 79% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost. Largest display is about 477 px wide.
+It is cropped several ways: the narrowest crop keeps the middle 53% of the width; the widest crop keeps the middle 79% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost. Largest display is about 477 px wide.
 
 ```text
 SUBJECT: The Kehrwiederfleet canal seen from the open loading door of the warehouse: dark green water, the red-brick warehouse wall opposite with copper-green hoist gables, one small barge moored, the door frame and an iron hoist hook in the near foreground. This photo is also shown as a tiny pill-shaped crop (about 2:1, the middle band of the frame) inside the scrolling word bands that read Aufnahme, Klangdesign, Feinschliff, Verleih, so the subject must be bold, simple and readable at thumbnail size, sitting in the middle horizontal band.
 
-COMPOSITION: Looking out and down the canal at an angle at 28mm, the near door frame cutting the left edge, the barge left of centre in the middle band, the canal bending away to the right. It is cropped several ways: the narrowest crop keeps the middle 57% of the width; the widest crop keeps the middle 79% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost.
+COMPOSITION: Looking out and down the canal at an angle at 28mm, the near door frame cutting the left edge, the barge left of centre in the middle band, the canal bending away to the right. It is cropped several ways: the narrowest crop keeps the middle 53% of the width; the widest crop keeps the middle 79% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost.
 
 LIGHT AND COLOUR: Dusk, deep blue sky, a few warm window lights on the far wall reflected as broken streaks on the water. Overall tone runs from about #454A5A in the upper part of the frame to about #16171C in the lower part, so it matches the tinted placeholder it replaces.
 
@@ -333,12 +333,12 @@ AVOID: any readable text, letters, numbers, brand names, logos or signage (objec
 
 File name: `9-guitar-wall-in-the-verleih.jpg`. Used on: Home, Marquee pills, Services, Rooms, Rental, Stories, Tales, and 37 more pages. Generate at 3:2 (6000 x 4000 px).
 
-It is cropped several ways: the narrowest crop keeps the middle 54% of the width; the widest crop keeps the middle 79% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost. Largest display is about 1325 px wide.
+It is cropped several ways: the narrowest crop keeps the middle 53% of the width; the widest crop keeps the middle 79% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost. Largest display is about 1325 px wide.
 
 ```text
 SUBJECT: The guitar wall in the instrument rental room: about a dozen electric and acoustic guitars hanging on a raw brick wall at slightly different heights, different shapes and worn finishes, one hook empty. This photo is also shown as a tiny pill-shaped crop (about 2:1, the middle band of the frame) inside the scrolling word bands that read Aufnahme, Klangdesign, Feinschliff, Verleih, so the subject must be bold, simple and readable at thumbnail size, sitting in the middle horizontal band.
 
-COMPOSITION: From the left end of the wall at 50mm with shallow focus, the third guitar sharp and left of centre, the others falling out of focus towards the right; spacing between the guitars is uneven. It is cropped several ways: the narrowest crop keeps the middle 54% of the width; the widest crop keeps the middle 79% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost.
+COMPOSITION: From the left end of the wall at 50mm with shallow focus, the third guitar sharp and left of centre, the others falling out of focus towards the right; spacing between the guitars is uneven. It is cropped several ways: the narrowest crop keeps the middle 53% of the width; the widest crop keeps the middle 79% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost.
 
 LIGHT AND COLOUR: Warm overhead spots making soft highlights on the varnish, the wall darker between pools of light. Overall tone runs from about #CC9C55 in the upper part of the frame to about #4D3418 in the lower part, so it matches the tinted placeholder it replaces.
 
@@ -418,14 +418,14 @@ AVOID: any readable text, letters, numbers, brand names, logos or signage (objec
 
 ### 12. Drummer in the Keller under the brick vault, seen from behind
 
-File name: `12-drummer-in-the-keller-under-the-brick-vault-seen-from-behind.jpg`. Used on: Home, Services, Service page "aufnahme". Generate at 4:5 (4000 x 5000 px).
+File name: `12-drummer-in-the-keller-under-the-brick-vault-seen-from-behind.jpg`. Used on: Home, Services, Service page "aufnahme". Generate at 1:1 (4096 x 4096 px).
 
-It is cropped several ways: the widest crop keeps the middle 80% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost. Largest display is about 626 px wide.
+It is cropped several ways: the narrowest crop keeps the middle 80% of the width; the widest crop keeps the middle 80% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost. Largest display is about 626 px wide.
 
 ```text
 SUBJECT: A drummer playing a 1960s kit in the basement drum room under a low brick vault: sticks mid-stroke with slight motion blur, worn rug under the kit, two microphones on stands near the snare, oak pallets against the wall.
 
-COMPOSITION: From behind and to the right at 35mm, slightly below shoulder height, the drummer left of centre, the ride cymbal cutting into the right of the frame, the vault curving overhead off-axis. It is cropped several ways: the widest crop keeps the middle 80% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost.
+COMPOSITION: From behind and to the right at 35mm, slightly below shoulder height, the drummer left of centre, the ride cymbal cutting into the right of the frame, the vault curving overhead off-axis. It is cropped several ways: the narrowest crop keeps the middle 80% of the width; the widest crop keeps the middle 80% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost.
 
 LIGHT AND COLOUR: A single warm work lamp from the front left rim-lighting the shoulders and cymbals, the back wall falling into shadow. Overall tone runs from about #B28C63 in the upper part of the frame to about #4A3524 in the lower part, so it matches the tinted placeholder it replaces.
 
@@ -439,7 +439,7 @@ PEOPLE: One person, seen from behind; no face visible. Natural, unposed, mid-act
 
 EDGE TO EDGE: The photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, caption, watermark, logo or signature, and it is not a photo of a printed or framed picture.
 
-OUTPUT: aspect ratio 4:5, 4000 x 5000 pixels or the largest size available, highest quality setting, photorealistic, sharp where focused, no upscaling artefacts.
+OUTPUT: aspect ratio 1:1, 4096 x 4096 pixels or the largest size available, highest quality setting, photorealistic, sharp where focused, no upscaling artefacts.
 
 AVOID: any readable text, letters, numbers, brand names, logos or signage (objects that would carry text are blank, worn off or turned away); faces looking at the camera, visible faces, blurred-out faces, portraits or headshots; symmetry, centred subjects, mirrored halves, catalogue-perfect arrangement; white or coloured borders and frames; watermarks; oversaturation, HDR, heavy vignette, lens flare added for effect, fake bokeh shapes, tilted horizon unless stated, duplicated objects, extra fingers, warped or impossible instruments, smooth plastic skin or surfaces, illustration, painting or 3D render look.
 ```
@@ -586,14 +586,14 @@ AVOID: any readable text, letters, numbers, brand names, logos or signage (objec
 
 ### 18. Band tracking live in the Saal, wide, from the back
 
-File name: `18-band-tracking-live-in-the-saal-wide-from-the-back.jpg`. Used on: Home, Services, Rooms, Rental, Stories, Tales, About, and 36 more pages. Generate at 1:1 (4096 x 4096 px).
+File name: `18-band-tracking-live-in-the-saal-wide-from-the-back.jpg`. Used on: Home, Services, Rooms, Rental, Stories, Tales, About, and 36 more pages. Generate at 16:9 (5760 x 3240 px).
 
-It is cropped several ways: the narrowest crop keeps the middle 65% of the width; the widest crop keeps the middle 67% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost. Largest display is about 763 px wide.
+It is cropped several ways: the narrowest crop keeps the middle 36% of the width. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost. Largest display is about 1325 px wide.
 
 ```text
 SUBJECT: A five-piece band recording live in the Saal: drummer at the back, bassist, two guitarists and a keyboard player in a rough half circle among microphone stands and floor monitors, cables everywhere, jackets thrown over a chair.
 
-COMPOSITION: From the back of the room at 28mm, slightly raised, looking over a foreground amp; the group sits left of centre and unevenly spaced. This photo grows from a small tile to the full screen, so keep the important action in the middle half. It is cropped several ways: the narrowest crop keeps the middle 65% of the width; the widest crop keeps the middle 67% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost.
+COMPOSITION: From the back of the room at 28mm, slightly raised, looking over a foreground amp; the group sits left of centre and unevenly spaced. This photo grows from a small tile to the full screen, so keep the important action in the middle half. It is cropped several ways: the narrowest crop keeps the middle 36% of the width. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost.
 
 LIGHT AND COLOUR: Mixed light: warm floor lamps among the band, cool window light from the right. Overall tone runs from about #A15E4A in the upper part of the frame to about #3B2622 in the lower part, so it matches the tinted placeholder it replaces.
 
@@ -607,7 +607,7 @@ PEOPLE: Five people, all seen from behind or bent over their instruments; no fac
 
 EDGE TO EDGE: The photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, caption, watermark, logo or signature, and it is not a photo of a printed or framed picture.
 
-OUTPUT: aspect ratio 1:1, 4096 x 4096 pixels or the largest size available, highest quality setting, photorealistic, sharp where focused, no upscaling artefacts.
+OUTPUT: aspect ratio 16:9, 5760 x 3240 pixels or the largest size available, highest quality setting, photorealistic, sharp where focused, no upscaling artefacts.
 
 AVOID: any readable text, letters, numbers, brand names, logos or signage (objects that would carry text are blank, worn off or turned away); faces looking at the camera, visible faces, blurred-out faces, portraits or headshots; symmetry, centred subjects, mirrored halves, catalogue-perfect arrangement; white or coloured borders and frames; watermarks; oversaturation, HDR, heavy vignette, lens flare added for effect, fake bokeh shapes, tilted horizon unless stated, duplicated objects, extra fingers, warped or impossible instruments, smooth plastic skin or surfaces, illustration, painting or 3D render look.
 ```
@@ -986,12 +986,12 @@ AVOID: any readable text, letters, numbers, brand names, logos or signage (objec
 
 File name: `32-pilot-boat-in-fog-on-the-elbe.jpg`. Used on: Home, Stories, Not found page, Service page "aufnahme", Service page "klangdesign", Story page "nebelhorn". Generate at 3:2 (6000 x 4000 px).
 
-It is cropped several ways: the narrowest crop keeps the middle 50% of the width. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost. Largest display is about 763 px wide.
+It is cropped several ways: the narrowest crop keeps the middle 50% of the width; the widest crop keeps the middle 94% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost. Largest display is about 1440 px wide.
 
 ```text
 SUBJECT: A small orange-and-black pilot boat pushing through thick fog on the Elbe, a low wake, one deck lamp lit, the dim outline of a channel marker far behind.
 
-COMPOSITION: From a low quay at 85mm, the boat left of centre and heading out of frame to the left, a large calm area of fog and water on the right. This photo also fills the whole screen behind a heading, so keep the right half quiet and even. It is cropped several ways: the narrowest crop keeps the middle 50% of the width. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost.
+COMPOSITION: From a low quay at 85mm, the boat left of centre and heading out of frame to the left, a large calm area of fog and water on the right. This photo also fills the whole screen behind a heading, so keep the right half quiet and even. It is cropped several ways: the narrowest crop keeps the middle 50% of the width; the widest crop keeps the middle 94% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost.
 
 LIGHT AND COLOUR: Cold pre-dawn light, the fog faintly lit from the right, the deck lamp a small warm point. Overall tone runs from about #454A5A in the upper part of the frame to about #16171C in the lower part, so it matches the tinted placeholder it replaces.
 
@@ -1014,12 +1014,12 @@ AVOID: any readable text, letters, numbers, brand names, logos or signage (objec
 
 File name: `33-choir-in-rows-from-behind-warm-light.jpg`. Used on: Home, Stories, Service page "klangdesign", Service page "feinschliff", Story page "kiezchor". Generate at 1:1 (4096 x 4096 px).
 
-It is cropped several ways: the narrowest crop keeps the middle 75% of the width; the widest crop keeps the middle 62% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost. Largest display is about 1440 px wide.
+It is cropped several ways: the narrowest crop keeps the middle 75% of the width; the widest crop keeps the middle 67% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost. Largest display is about 561 px wide.
 
 ```text
 SUBJECT: A community choir of about thirty adults standing in three loose rows in the Saal holding black folders, coats and scarves on chairs behind them, two microphones on tall stands in front.
 
-COMPOSITION: From behind the back row at 35mm, slightly to the right, the rows running diagonally; heads at uneven heights, a gap where someone is missing. It is cropped several ways: the narrowest crop keeps the middle 75% of the width; the widest crop keeps the middle 62% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost.
+COMPOSITION: From behind the back row at 35mm, slightly to the right, the rows running diagonally; heads at uneven heights, a gap where someone is missing. It is cropped several ways: the narrowest crop keeps the middle 75% of the width; the widest crop keeps the middle 67% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost.
 
 LIGHT AND COLOUR: Warm floor lamps in front of the choir rim-lighting hair and shoulders, the foreground in shade. Overall tone runs from about #A15E4A in the upper part of the frame to about #3B2622 in the lower part, so it matches the tinted placeholder it replaces.
 
@@ -1185,7 +1185,7 @@ AVOID: any readable text, letters, numbers, brand names, logos or signage (objec
 
 File name: `39-front-desk-with-a-bell-and-a-plant.jpg`. Used on: Home, Services, Rooms, Rental, Stories, Tales, About, and 36 more pages. Generate at 4:5 (4000 x 5000 px).
 
-It is cropped several ways: the narrowest crop keeps the middle 91% of the width; the widest crop keeps the middle 80% of the height; a tiny round avatar is cut from the centre. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost. Largest display is about 268 px wide.
+It is cropped several ways: the narrowest crop keeps the middle 91% of the width; the widest crop keeps the middle 80% of the height; a tiny round avatar is cut from the centre. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost. Largest display is about 440 px wide.
 
 ```text
 SUBJECT: The studio's small front desk: an old oak counter, a brass desk bell, a trailing pothos in a clay pot, a ledger, a bowl of plectrums and a ferry timetable with unreadable print.

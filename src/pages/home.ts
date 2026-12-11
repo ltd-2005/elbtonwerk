@@ -12,7 +12,7 @@ import {
 } from '../components'
 import { hamburgNow } from '../core/shell'
 import { gear } from '../core/gear'
-import { slantLane, mountSlant, stairs, mountStairs, sideTrack, mountSide } from '../core/lanes'
+import { driftScene, mountDrift, stairs, mountStairs, sideTrack, mountSide } from '../core/lanes'
 
 const inlinePh = (t: [string, string]) => `<span class="inline-ph" style="--a:${t[0]};--b:${t[1]}" aria-hidden="true"></span>`
 
@@ -46,17 +46,15 @@ function render() {
     ${marquee([...marqueeWords].reverse(), -1, 'red', 'mq-b')}
   </section>
 
-  <!-- 3. Statement, with photos travelling past on a 45 degree lane -->
-  <section class="intro has-gear">
-    ${gear('cable', { x: 40, y: 4, w: 9, r: 8, depth: 1.3, cls: 'hide-sm' })}
-    ${slantLane({
+  <!-- 3. Statement, then photos crossing on a 45 degree line and one growing to fill the screen -->
+  <section class="intro">
+    ${driftScene({
       copy: `<p class="intro-t" data-lane-words>We record bands ${inlinePh(T.oak)} choirs, films and podcasts in a warehouse that stored coffee for ninety years. ${inlinePh(T.brick)} Five rooms, one analogue desk, a wall of instruments you can take home, and six people who care how your snare sounds ${inlinePh(T.night)} at three in the morning.</p>`,
-      after: `<div class="intro-facts">
-      <div data-r="up"><b data-count>4,800</b><span>sessions since 2009</span></div>
-      <div data-r="up"><b data-count>140</b><span>instruments in the Verleih</span></div>
-      <div data-r="up"><b data-count>64</b><span>microphones in the locker</span></div>
-    </div>`,
-      shots: [['Iron column in the Saal', T.oak, '4/5'], ['Console at dusk with canal light on the faders', T.night, '1/1'], ['Guitar wall in the Verleih', T.amber, '5/4'], ['Drummer in the Keller under the brick vault, seen from behind', T.oak, '4/5'], ['Canal at dusk from the loading door', T.night, '1/1'], ['Attic studio with skylights and roof beams', T.sky, '4/5']],
+      around: [['Iron column in the Saal', T.oak, '4/5'], ['Tape echo unit with green panel and knobs', T.moss, '1/1'], ['Canal at dusk from the loading door', T.night, '4/5'], ['Brass flugelhorn bell, reflections of windows', T.amber, '1/1']],
+      stream: [['Guitar wall in the Verleih', T.amber, '4/5'], ['Console at dusk with canal light on the faders', T.night, '1/1'], ['Double bass scroll close-up', T.oak, '4/5'], ['Drummer in the Keller under the brick vault, seen from behind', T.oak, '5/4'], ['Attic studio with skylights and roof beams', T.sky, '1/1']],
+      big: ['Band tracking live in the Saal, wide, from the back', T.brick, '16/9'],
+      dial: 'Since 2009',
+      facts: [['4,800', 'sessions recorded in this building'], ['140', 'instruments in the Verleih'], ['64', 'microphones in the locker']],
     })}
   </section>
 
@@ -138,7 +136,7 @@ function render() {
 
   <!-- 12. Process as a staircase on a 45 degree slope -->
   <section class="proc-sec tx tx-slats">
-    ${stairs({ head: 'From first call to <em>finished file</em>', text: 'Most projects take two weeks from enquiry to master. Here is what happens in between.', steps: [['Anfrage', 'Tell us what you are making. Svea replies within one working day.'], ['Vorgespräch', 'A 30 minute call with your engineer about songs and references.'], ['Session', 'Record in the room that suits the song, rough mixes the same night.'], ['Feinschliff', 'Mix and master with two rounds of notes.'], ['Abgabe', 'Masters for streaming, vinyl and radio, plus every raw file.']] })}
+    ${stairs({ head: 'From first call to <em>finished file</em>', text: 'Most projects take two weeks from enquiry to master. Here is what happens in between.', steps: [['Anfrage', 'Tell us what you are making. Svea replies within one working day.', 'Front desk with a bell and a plant', T.moss], ['Vorgespräch', 'A 30 minute call with your engineer about songs and references.', 'Two ribbon microphones on a stereo bar', T.steel], ['Session', 'Record in the room that suits the song, rough mixes the same night.', 'Engineer moving a microphone stand in the Saal', T.oak], ['Feinschliff', 'Mix and master with two rounds of notes.', 'Tape reels on the Brücke desk', T.amber], ['Abgabe', 'Masters for streaming, vinyl and radio, plus every raw file.', 'Harbour ferry passing at sunrise, seen from a window', T.sky]] })}
   </section>
 
   <div class="aura" data-aura aria-hidden="true"><span class="aura-g"></span></div>
@@ -220,7 +218,7 @@ function mount(root: HTMLElement) {
   $$('[data-status]', root).forEach((s) => (s.innerHTML = `<i class="dot ${n.open ? 'on' : ''}"></i>${n.text}`))
   $$('[data-clock]', root).forEach((c) => (c.textContent = `Hamburg ${n.time}`))
   mountAccordion(root); mountRoomTrack(root); mountAcoustics(root); mountGrow(root); mountRows(root)
-  mountBeforeAfter(root); mountStack(root); mountProcess(root); mountTales(root); mountSlant(root); mountStairs(root); mountSide(root); mountWall(root); mountCable(root); mountBooking(root)
+  mountBeforeAfter(root); mountStack(root); mountProcess(root); mountTales(root); mountDrift(root); mountStairs(root); mountSide(root); mountWall(root); mountCable(root); mountBooking(root)
   // crossed marquee bands tilt with scroll
   if (!prefersReduced) {
     gsap.fromTo('.mq-a', { rotate: -3 }, { rotate: -1, ease: 'none', scrollTrigger: { trigger: '.mqs', start: 'top bottom', end: 'bottom top', scrub: true } })

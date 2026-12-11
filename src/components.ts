@@ -79,7 +79,8 @@ export function heroScroll(root: HTMLElement) {
   if (!hero || prefersReduced) return
   const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 } })
   tl.to($$('.pw, .hw', hero), { yPercent: (i) => (i % 2 ? -18 : 14), ease: 'none' }, 0)
-    .to($$('.phero-ph, .hero-ph', hero), { yPercent: (i) => (i % 2 ? -40 : -70), rotate: (i) => (i % 2 ? -14 : 12), ease: 'none' }, 0)
+    .to($$('.phero-ph, .hero-ph', hero), { yPercent: (i) => (i % 2 ? -40 : -70), xPercent: (i) => (i % 2 ? 150 : -170), scale: (i) => (i % 2 ? 0.8 : 1.15), rotate: (i) => (i % 2 ? -14 : 12), ease: 'none' }, 0)
+    .to($$('.hero-obj', hero), { yPercent: 160, xPercent: 240, rotate: 30, ease: 'none' }, 0)
     .to($$('.ph-pill, .hero-pill', hero), { yPercent: -160, ease: 'none' }, 0)
 }
 
