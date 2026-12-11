@@ -4,6 +4,7 @@ import { Flip } from 'gsap/Flip'
 import { Draggable } from 'gsap/Draggable'
 import { InertiaPlugin } from 'gsap/InertiaPlugin'
 import { ph } from './core/ph'
+import { idleOffscreen } from './core/perf'
 import { gear, type GearKind } from './core/gear'
 import { prefersReduced, finePointer, lowPower, on, onCleanup, $, $$, clamp, isPhone } from './core/env'
 import { E, weightText, hoverPreview } from './core/motion'
@@ -380,7 +381,7 @@ export function mountBeforeAfter(root: HTMLElement) {
     if (!prefersReduced) {
       const o = { p: 50 }
       gsap.fromTo(o, { p: 8 }, { p: 50, duration: 1.8, ease: 'elastic.out(1,.5)', onUpdate: () => set(o.p), scrollTrigger: { trigger: el, start: 'top 75%', once: true } })
-      gsap.fromTo(head, { left: '0%' }, { left: '100%', duration: 6, ease: 'none', repeat: -1 })
+      idleOffscreen(el, gsap.fromTo(head, { left: '0%' }, { left: '100%', duration: 6, ease: 'none', repeat: -1 }))
       gsap.from($$('rect', el), { scaleY: 0, transformOrigin: '50% 50%', duration: 0.8, ease: E.settle, stagger: { each: 0.004, from: 'start' }, scrollTrigger: { trigger: el, start: 'top 85%', once: true } })
     }
   })

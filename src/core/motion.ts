@@ -285,8 +285,10 @@ export function weightText(el: HTMLElement, opts: { radius?: number; min?: numbe
   measure()
   on(window, 'resize', measure)
   ScrollTrigger.addEventListener('refresh', measure); onCleanup(() => ScrollTrigger.removeEventListener('refresh', measure))
-  let px = -9999, py = -9999, active = false, raf = 0
+  let px = -9999, py = -9999, active = false, raf = 0, vis = true
+  const wio = new IntersectionObserver(([e]) => { vis = e.isIntersecting }); wio.observe(el); onCleanup(() => wio.disconnect())
   const loop = () => {
+    if (!vis) { raf = 0; return }
     let moving = false
     chars.forEach((c, i) => {
       const dx = centers[i].x - px, dy = centers[i].y - (py + window.scrollY)
@@ -298,7 +300,7 @@ export function weightText(el: HTMLElement, opts: { radius?: number; min?: numbe
     })
     raf = moving || active ? requestAnimationFrame(loop) : 0
   }
-  on(window, 'pointermove', (e: PointerEvent) => { px = e.clientX; py = e.clientY; active = true; if (!raf) raf = requestAnimationFrame(loop) })
+  on(window, 'pointermove', (e: PointerEvent) => { px = e.clientX; py = e.clientY; active = true; if (!raf && vis) raf = requestAnimationFrame(loop) }, { passive: true })
   on(document.documentElement, 'pointerleave', () => { active = false })
   onCleanup(() => cancelAnimationFrame(raf))
 }

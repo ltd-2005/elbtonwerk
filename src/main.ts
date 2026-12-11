@@ -1,6 +1,9 @@
 import '@fontsource-variable/big-shoulders-display'
 import '@fontsource-variable/hanken-grotesk'
 import './styles.css'
+import fontDisplay from '@fontsource-variable/big-shoulders-display/files/big-shoulders-display-latin-wght-normal.woff2?url'
+import fontBody from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url'
+import { lowPower } from './core/env'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { CustomEase } from 'gsap/CustomEase'
@@ -17,6 +20,10 @@ CustomEase.create('architect', '0.76,0,0.24,1')
 gsap.config({ force3D: true, nullTargetWarn: false })
 ScrollTrigger.config({ ignoreMobileResize: true })
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+
+// start both font files at once instead of waiting for the first text that uses them
+for (const href of [fontDisplay, fontBody]) { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = ''; l.href = href; document.head.append(l) }
+if (lowPower) document.documentElement.classList.add('low')
 
 initTheme()
 document.getElementById('app')!.outerHTML = shellHTML()
