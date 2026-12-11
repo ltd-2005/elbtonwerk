@@ -1156,7 +1156,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.3); }
   background: radial-gradient(closest-side, color-mix(in srgb, var(--mustard) 72%, transparent), color-mix(in srgb, var(--red) 36%, transparent) 46%, color-mix(in srgb, var(--blue) 14%, transparent) 72%, transparent); }
 .aura::after { content: ''; position: absolute; left: var(--m); right: var(--m); top: 50%; height: 1px; background: color-mix(in srgb, var(--ink) 22%, transparent); }
 .takeover { position: relative; z-index: 3; min-height: 100vh; min-height: 100svh; display: grid; align-items: end; color: #F4F1EC; }
-.to-bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; aspect-ratio: auto; z-index: 0; transform-origin: 50% 50%; }
+.to-bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; aspect-ratio: auto; z-index: 0; transform-origin: 50% 50%; will-change: transform; }
 .to-bg::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(16, 15, 14, .1), rgba(16, 15, 14, .7)); }
 .to-bg .ph-cap { z-index: 2; left: auto; right: var(--m); top: calc(var(--hdr) + 12px); bottom: auto; text-align: right; }
 .to-in { position: relative; z-index: 2; display: grid; gap: 22px; justify-items: start; padding-block: 18vh 10vh; max-width: 1100px; }
