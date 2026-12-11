@@ -4,6 +4,7 @@ import { $, runCleanup } from './env'
 import { standardReveals } from './motion'
 import { mountCharts } from './charts'
 import { mountMap } from './map'
+import { prime } from './imgs'
 import { scrollTo } from './scroll'
 import { cullSections } from './perf'
 import { transitionOut, transitionIn, footerReveal } from './shell'
@@ -47,6 +48,7 @@ function mountPage(page: Page, params: string[]) {
     footerReveal()
     cullSections(main)
   }, main)
+  prime()
   requestAnimationFrame(() => ScrollTrigger.refresh())
   document.fonts?.ready.then(() => ScrollTrigger.refresh())
   // nav state

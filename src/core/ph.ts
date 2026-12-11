@@ -59,10 +59,18 @@ export function bake(a: string, b: string) {
 export function ph(label: string, tint: Tint, ratio = '4/5', cls = '', attrs = '') {
   const cap = ALIAS[label] || label
   const t = PHOTOS[cap] || tint
-  const url = photoFile(cap)
-  if (url) {
-    const eager = /hero/.test(cls)
-    return `<figure class="ph ph--photo ${cls}" style="--a:${t[0]};--b:${t[1]};--r:${ratio}" ${attrs}><div class="ph-in"><img src="${url}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div><figcaption class="ph-cap">${cap}</figcaption></figure>`
+  const pic = photoFile(cap)
+  if (pic) {
+    // srcsets are parked in data-srcset; core/imgs.ts sizes them to the frame and starts them in order
+    const dims = pic.w ? ` width="${pic.w}" height="${pic.h}"` : ''
+    const lq = pic.lq ? `;--lq:url(${pic.lq})` : ''
+    // a 1x1 stand-in src keeps the img laid out while its real file is parked (an img with no src can be left
+    // at zero size inside a content-visibility section even after its file arrives)
+    const GIF = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
+    const img = pic.url
+      ? `<img src="${GIF}" data-src="${pic.url}" alt=""${dims} decoding="async" data-pic>`
+      : `<picture><source type="image/avif" data-srcset="${pic.avif}"><img src="${GIF}" data-srcset="${pic.webp}" alt=""${dims} decoding="async" data-pic></picture>`
+    return `<figure class="ph ph--photo ${cls}" style="--a:${t[0]};--b:${t[1]};--r:${ratio}${lq}" ${attrs}><div class="ph-in">${img}</div><figcaption class="ph-cap">${cap}</figcaption></figure>`
   }
   const bk = bake(t[0], t[1])
   return `<figure class="ph ${cls}" style="--a:${t[0]};--b:${t[1]};--r:${ratio}" ${attrs}><div class="ph-in${bk ? ' bk' : ''}"${bk ? ` style="background-image:${bk}"` : ''}></div><figcaption class="ph-cap">${cap}</figcaption></figure>`
