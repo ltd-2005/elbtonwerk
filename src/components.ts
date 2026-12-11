@@ -680,7 +680,7 @@ export function burst(from: HTMLElement) {
 /* ============================== */
 const MQ_IMGS: [string, Tint][] = [
   ['Tape reels on the Brücke desk', T.amber], ['Iron column in the Saal', T.oak], ['Brick vault with one bulb', T.brick], ['Canal at dusk from the loading door', T.night],
-  ['Guitar wall in the Verleih', T.amber], ['Singer in the Kammer, back to camera', T.plum], ['Fog over the Elbe at Övelgönne', T.fog], ['Synth wall in the Dachboden', T.moss],
+  ['Guitar wall in the Verleih', T.amber], ['Microphone in the Kammer under a warm lamp', T.plum], ['Fog over the Elbe at Övelgönne', T.fog], ['Synth wall in the Dachboden', T.moss],
 ]
 export function marquee(words: string[], speed = 1, tone = 'ink', cls = '') {
   const tones = ['mustard', 'blue', 'red', 'line']

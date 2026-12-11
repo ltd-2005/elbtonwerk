@@ -73,3 +73,8 @@ The floating studio objects (mic, headphones, guitar, synth, cable, reel, vu, st
 Drop transparent PNGs named after each kind into `public/img/gear/` (for example `public/img/gear/mic.png`),
 then set `GEAR_PNG = true` in `src/core/gear.ts`. The float, pointer drift and glare carry over, and the glare is masked to each PNG's outline.
 Positions and sizes live where each `gear(...)` call is placed in `src/pages/home.ts`, `src/pages/inner.ts` and `src/components.ts`.
+
+## Photos
+
+The site uses exactly 50 images: 40 photographs and 10 cut-outs. `src/core/photos.ts` lists the 40 photographs and maps every picture slot on the site onto one of them.
+`docs/image-prompts.md` has one generation prompt per image. File names start with the prompt number (`6-iron-column-in-the-saal.jpg`); the photo build step will ignore that leading number.
