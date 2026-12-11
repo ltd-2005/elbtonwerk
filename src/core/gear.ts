@@ -1,12 +1,12 @@
 import { gsap } from 'gsap'
 import { prefersReduced, finePointer, on, onCleanup, $$ } from './env'
 import { idleOffscreen } from './perf'
+import { gearFile } from './files'
 /* Floating studio gear.
    Each object is drawn as a flat placeholder until real cut-outs arrive.
-   To use your own images: put transparent PNGs in public/img/gear/ named after the kind
-   (mic.png, headphones.png, guitar.png ...) and set GEAR_PNG to true. Nothing else changes:
-   the float, the pointer drift and the glare (masked to the image's own outline) all carry over. */
-export const GEAR_PNG = false
+   To use real cut-outs: put transparent PNGs in src/assets/photos named as in docs/image-prompts.md
+   (42-gear-mic.png, 43-gear-headphones.png ...; the number is optional). Each one found replaces its drawing.
+   The float, the pointer drift and the glare (masked to the image's own outline) all carry over. */
 
 const INK = '#2F2E2C', RED = '#D7644A', MUS = '#D5A649', BLUE = '#4F86E6', CREAM = '#F1EDE6', STEEL = '#9DA3A8', WOOD = '#B07A45'
 
@@ -32,7 +32,7 @@ const SHAPES: Record<string, string> = {
   knob: svg(`<circle cx="100" cy="100" r="80" fill="${INK}"/><circle cx="100" cy="100" r="62" fill="${STEEL}"/><circle cx="100" cy="100" r="50" fill="${INK}"/><rect x="96" y="54" width="8" height="34" rx="4" fill="${RED}"/>${Array.from({ length: 11 }, (_, i) => `<rect x="98" y="8" width="4" height="10" fill="${INK}" transform="rotate(${-135 + i * 27} 100 100)"/>`).join('')}`),
 }
 export type GearKind = keyof typeof SHAPES
-const src = (k: string) => (GEAR_PNG ? `./img/gear/${k}.png` : `data:image/svg+xml;utf8,${encodeURIComponent(SHAPES[k])}`)
+const src = (k: string) => gearFile(k) || `data:image/svg+xml;utf8,${encodeURIComponent(SHAPES[k])}`
 
 /** A floating object. x and y place it inside the nearest positioned section (in %), w is its width (vw on desktop). */
 export function gear(kind: GearKind, o: { x: number; y: number; w: number; r?: number; depth?: number; cls?: string; label?: string }) {

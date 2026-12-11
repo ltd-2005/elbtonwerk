@@ -49,14 +49,14 @@ without a 404 fallback.
 
 ## Swapping in real photos
 
-Every image is a tinted placeholder made by `ph(label, tint, ratio)` in `src/core/ph.ts`.
-The label is the caption shown on the placeholder and describes the shot. To use a real photo, put the file in
-`public/img/` and change `ph()` to render an `<img>` inside `.ph-in` (keep the `.ph` wrapper so the reveal and
-parallax effects still work). Searching `src/` for a caption finds the exact slot.
+Every picture slot is made by `ph(label, tint, ratio)` in `src/core/ph.ts`. Put the finished images in
+`src/assets/photos/`, named as in `docs/image-prompts.md`, and rebuild. Each file replaces its placeholder in every
+slot that uses it. Matching ignores the leading prompt number, so `2-iron-column-in-the-saal.jpg` and
+`iron-column-in-the-saal.jpg` both work. A picture that is not there yet keeps its tinted placeholder.
 
 ## Background textures
 
-The page background and the section textures (`tx-dots`, `tx-weave`, `tx-check`, `tx-slats`, `tx-rings`) are drawn in code. Prompts for real texture photos and the footer photo are in `docs/background-image-prompts.md`.
+The page background and the section textures (`tx-dots`, `tx-weave`, `tx-check`, `tx-rings`) are drawn in code. 
 
 ## Forms
 
@@ -70,11 +70,11 @@ All forms (booking, newsletter, instrument reservation) are for show only. They 
 ## Swapping in the gear cut-outs
 
 The floating studio objects (mic, headphones, guitar, synth, cable, reel, vu, sticks, knob) are drawn placeholders.
-Drop transparent PNGs named after each kind into `public/img/gear/` (for example `public/img/gear/mic.png`),
-then set `GEAR_PNG = true` in `src/core/gear.ts`. The float, pointer drift and glare carry over, and the glare is masked to each PNG's outline.
+Put transparent PNGs in `src/assets/photos/` named as in the prompt file (`42-gear-mic.png`, `43-gear-headphones.png` and so on).
+Each one found replaces its drawing; the float, pointer drift and glare carry over, and the glare is masked to each PNG's outline.
 Positions and sizes live where each `gear(...)` call is placed in `src/pages/home.ts`, `src/pages/inner.ts` and `src/components.ts`.
 
 ## Photos
 
 The site uses exactly 50 images: 40 photographs and 10 cut-outs. `src/core/photos.ts` lists the 40 photographs and maps every picture slot on the site onto one of them.
-`docs/image-prompts.md` has one generation prompt per image. File names start with the prompt number (`6-iron-column-in-the-saal.jpg`); the photo build step will ignore that leading number.
+`docs/image-prompts.md` has one generation prompt per image. Related images are grouped and numbered together (one room or theme per group). File names start with the prompt number (`2-iron-column-in-the-saal.jpg`); the site ignores that number when it matches a file to its slots.

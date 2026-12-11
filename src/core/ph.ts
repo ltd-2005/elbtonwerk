@@ -1,5 +1,6 @@
 import type { Tint } from '../data'
 import { ALIAS, PHOTOS } from './photos'
+import { photoFile } from './files'
 
 /* Placeholder paint, baked once per colour pair.
    The placeholders used to be three CSS gradients plus a blended highlight. The inner layer moves on scroll
@@ -52,11 +53,17 @@ export function bake(a: string, b: string) {
   return `${stripeTile()}, ${u}`
 }
 
-/** Tinted, labelled image placeholder. Replace `.ph-in` with a <picture> when photos arrive.
+/** A photo slot. Shows the real photo when its file is in src/assets/photos (see files.ts), otherwise a tinted,
+    labelled placeholder.
     The caption a page asks for is first mapped onto one of the site's 40 photographs (see photos.ts). */
 export function ph(label: string, tint: Tint, ratio = '4/5', cls = '', attrs = '') {
   const cap = ALIAS[label] || label
   const t = PHOTOS[cap] || tint
+  const url = photoFile(cap)
+  if (url) {
+    const eager = /hero/.test(cls)
+    return `<figure class="ph ph--photo ${cls}" style="--a:${t[0]};--b:${t[1]};--r:${ratio}" ${attrs}><div class="ph-in"><img src="${url}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div><figcaption class="ph-cap">${cap}</figcaption></figure>`
+  }
   const bk = bake(t[0], t[1])
   return `<figure class="ph ${cls}" style="--a:${t[0]};--b:${t[1]};--r:${ratio}" ${attrs}><div class="ph-in${bk ? ' bk' : ''}"${bk ? ` style="background-image:${bk}"` : ''}></div><figcaption class="ph-cap">${cap}</figcaption></figure>`
 }
