@@ -986,12 +986,12 @@ AVOID: any readable text, letters, numbers, brand names, logos or signage (objec
 
 File name: `32-pilot-boat-in-fog-on-the-elbe.jpg`. Used on: Home, Stories, Not found page, Service page "aufnahme", Service page "klangdesign", Story page "nebelhorn". Generate at 3:2 (6000 x 4000 px).
 
-It is cropped several ways: the narrowest crop keeps the middle 50% of the width; the widest crop keeps the middle 94% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost. Largest display is about 1440 px wide.
+It is cropped several ways: the narrowest crop keeps the middle 50% of the width. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost. Largest display is about 763 px wide.
 
 ```text
 SUBJECT: A small orange-and-black pilot boat pushing through thick fog on the Elbe, a low wake, one deck lamp lit, the dim outline of a channel marker far behind.
 
-COMPOSITION: From a low quay at 85mm, the boat left of centre and heading out of frame to the left, a large calm area of fog and water on the right. This photo also fills the whole screen behind a heading, so keep the right half quiet and even. It is cropped several ways: the narrowest crop keeps the middle 50% of the width; the widest crop keeps the middle 94% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost.
+COMPOSITION: From a low quay at 85mm, the boat left of centre and heading out of frame to the left, a large calm area of fog and water on the right. This photo also fills the whole screen behind a heading, so keep the right half quiet and even. It is cropped several ways: the narrowest crop keeps the middle 50% of the width. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost.
 
 LIGHT AND COLOUR: Cold pre-dawn light, the fog faintly lit from the right, the deck lamp a small warm point. Overall tone runs from about #454A5A in the upper part of the frame to about #16171C in the lower part, so it matches the tinted placeholder it replaces.
 
@@ -1014,12 +1014,12 @@ AVOID: any readable text, letters, numbers, brand names, logos or signage (objec
 
 File name: `33-choir-in-rows-from-behind-warm-light.jpg`. Used on: Home, Stories, Service page "klangdesign", Service page "feinschliff", Story page "kiezchor". Generate at 1:1 (4096 x 4096 px).
 
-It is cropped several ways: the narrowest crop keeps the middle 75% of the width; the widest crop keeps the middle 67% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost. Largest display is about 561 px wide.
+It is cropped several ways: the narrowest crop keeps the middle 75% of the width; the widest crop keeps the middle 62% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost. Largest display is about 1440 px wide.
 
 ```text
 SUBJECT: A community choir of about thirty adults standing in three loose rows in the Saal holding black folders, coats and scarves on chairs behind them, two microphones on tall stands in front.
 
-COMPOSITION: From behind the back row at 35mm, slightly to the right, the rows running diagonally; heads at uneven heights, a gap where someone is missing. It is cropped several ways: the narrowest crop keeps the middle 75% of the width; the widest crop keeps the middle 67% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost.
+COMPOSITION: From behind the back row at 35mm, slightly to the right, the rows running diagonally; heads at uneven heights, a gap where someone is missing. It is cropped several ways: the narrowest crop keeps the middle 75% of the width; the widest crop keeps the middle 62% of the height. Keep the subject and anything important inside the middle half of the frame, slightly off centre, and let the outer parts be calm background that can be lost.
 
 LIGHT AND COLOUR: Warm floor lamps in front of the choir rim-lighting hair and shoulders, the foreground in shade. Overall tone runs from about #A15E4A in the upper part of the frame to about #3B2622 in the lower part, so it matches the tinted placeholder it replaces.
 
