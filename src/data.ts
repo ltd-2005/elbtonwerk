@@ -364,7 +364,6 @@ export const availability = {
   ] as [string, number[]][],
 }
 
-export const genres: [string, number][] = [['Indie', 812], ['Folk', 604], ['Jazz', 466], ['Hip-hop', 538], ['Classical', 392], ['Electronic', 571], ['Spoken word', 418], ['Punk', 287]]
 
 export const sessionsPerYear: [number, number][] = [[2012, 118], [2014, 176], [2016, 244], [2018, 301], [2020, 212], [2022, 338], [2024, 402], [2026, 446]]
 

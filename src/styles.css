@@ -392,13 +392,6 @@ section > .mq, .page-mq { margin-block: 40px; }
 @media (max-width: 767px) { .crate { grid-template-columns: minmax(0, 1fr); row-gap: 160px; padding-inline: 6vw; } .svc-stage { rotate: calc(var(--rot) * .5); } .rec { translate: 0 -24%; } }
 @media (prefers-reduced-motion: reduce) { .rec, .rec-in { transition: none; } }
 
-/* ---------- stats ---------- */
-.stats { display: grid; grid-template-columns: .9fr 1.1fr; gap: 6vw; align-items: center; }
-.odo-list { margin-top: 48px; display: grid; gap: 0; }
-.odo { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid var(--line); padding: 14px 0; }
-.odo-v { font: 850 clamp(44px, 4.8vw, 84px)/.9 var(--fd); }
-.odo:nth-child(2n) .odo-v { color: var(--red); }
-.odo-k { color: var(--ink2); text-align: right; }
 .chart-card { margin: 0; background: var(--paper); padding: clamp(20px, 2.2vw, 36px); position: relative; transition: background-color .5s; }
 .chart-card figcaption, .acou-card figcaption { display: flex; flex-direction: column; gap: 2px; margin-bottom: 18px; }
 .chart-card figcaption b, .acou-card figcaption b { font: 750 clamp(20px, 1.6vw, 28px)/1 var(--fd); text-transform: uppercase; }
@@ -492,9 +485,6 @@ section > .mq, .page-mq { margin-block: 40px; }
 .grow-cap { position: absolute; left: var(--m); bottom: 5vh; z-index: 3; margin: 0; font: 700 clamp(18px, 1.6vw, 26px)/1.1 var(--fd); text-transform: uppercase; color: #F4F1EC; background: rgba(20, 18, 16, .45); padding: .5em .9em; border-radius: 99px; backdrop-filter: blur(6px); }
 
 /* ---------- rental ---------- */
-.rent-head { display: grid; grid-template-columns: 1.5fr 1fr; gap: 4vw; align-items: start; }
-.rent-head .shead { grid-template-columns: 1fr; }
-.rent-donut { margin-bottom: 48px; }
 .rent-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2vw, 32px) var(--gut); }
 .rent-grid.four .item:nth-child(n+5) { display: none; }
 .item { display: grid; gap: 12px; will-change: transform; }
@@ -929,8 +919,8 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.3); }
   .acou-curve { grid-row: auto; }
   .val-grid { grid-template-columns: repeat(2, 1fr); }
   .masonry { columns: 2; }
-  .stats, .avail, .visit, .book, .rent-head, .tline { grid-template-columns: 1fr; }
-  .stats-r, .avail-r { min-width: 0; }
+  .avail, .visit, .book, .tline { grid-template-columns: 1fr; }
+  .avail-r { min-width: 0; }
   .split2, .split2.rev, .item-detail { grid-template-columns: 1fr; }
   .hero-h { --fs: 13.4vw; }
 }
@@ -947,7 +937,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.3); }
   :root { --hdr: 64px; }
   .hdr-r .btn { display: none; }
   .logo { font-size: 24px; }
-  .shead, .stats, .avail, .visit, .book, .split2, .split2.rev, .prose2, .rent-head, .item-detail, .spv, .tline, .feat-card, .news, .menu-in { grid-template-columns: 1fr; }
+  .shead, .avail, .visit, .book, .split2, .split2.rev, .prose2, .item-detail, .spv, .tline, .feat-card, .news, .menu-in { grid-template-columns: 1fr; }
   .menu-pv { display: none; }
   /* hero stacks */
   .hero-h { --fs: 31vw; flex-direction: column; align-items: flex-start; width: 100%; padding: 0 var(--m); margin-top: -10vh; }
@@ -1028,7 +1018,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.3); }
 }
 .acou-specs .k { white-space: nowrap; margin-bottom: 4px; }
 
-.chart-card, .acou-card, .split2 > *, .stats > *, .avail > *, .visit > *, .book > * { min-width: 0; }
+.chart-card, .acou-card, .split2 > *, .avail > *, .visit > *, .book > * { min-width: 0; }
 
 /* =========================================================
    Round 2: varied 3D glare cards, sliding galleries
@@ -1081,7 +1071,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.3); }
 .gl-end { flex: none; width: clamp(260px, 24vw, 400px); align-self: center; display: grid; gap: 24px; justify-items: start; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.35; }
 
 /* home rental rows sliding against each other */
-.rows-sec { position: relative; padding-bottom: clamp(80px, 10vw, 160px); overflow: hidden; }
+.rows-sec { position: relative; padding-block: clamp(96px, 11vw, 180px) clamp(80px, 10vw, 160px); overflow: hidden; }
 .rows { display: grid; gap: clamp(40px, 5vw, 80px); }
 .row { display: flex; align-items: flex-start; gap: clamp(36px, 4.5vw, 80px); width: max-content; padding-inline: var(--m); will-change: transform; }
 .row .gl-slot { margin-top: calc(var(--y) * .6vh); }
