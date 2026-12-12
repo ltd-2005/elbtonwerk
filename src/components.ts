@@ -111,15 +111,11 @@ export function accordion() {
 export function mountAccordion(root: HTMLElement) {
   $$('[data-acc]', root).forEach((crate) => {
     if (prefersReduced) return
-    const svcs = $$('.svc', crate)
     const tl = gsap.timeline({ scrollTrigger: { trigger: crate, start: 'top 78%', once: true } })
     tl.from($$('.svc-stage', crate), { y: 160, rotate: (i) => (i % 2 ? 9 : -9), autoAlpha: 0, duration: 1.2, ease: E.settle, stagger: 0.12 })
       .from($$('.svc-info', crate), { y: 40, autoAlpha: 0, duration: 0.9, ease: E.settle, stagger: 0.1 }, '-=.8')
-      // each record peeks out once, as if someone flicked through the crate
-      .fromTo($$('.rec', crate), { yPercent: 0 }, { yPercent: -34, duration: 0.5, ease: 'power2.out', stagger: 0.12, yoyo: true, repeat: 1, clearProps: 'transform' }, '-=.6')
+    // the records stay in their sleeves; they slide out only under a mouse pointer (CSS :hover)
     onCleanup(() => tl.kill())
-    svcs.forEach((s) => on(s, 'focus', () => s.classList.add('is-on')))
-    svcs.forEach((s) => on(s, 'blur', () => s.classList.remove('is-on')))
   })
 }
 

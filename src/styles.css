@@ -395,8 +395,7 @@ section > .mq, .page-mq { margin-block: 40px; }
 .svc-sleeve::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 45%, rgba(16, 15, 14, .7)); pointer-events: none; }
 .svc-no { position: absolute; z-index: 2; left: 16px; top: 14px; font: 700 13px var(--fd); letter-spacing: .14em; text-transform: uppercase; color: #F4F1EC; }
 .svc-t { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 12px; margin: 0; padding-bottom: .04em; font: 850 min(14.5cqw, 56px)/.88 var(--fd); text-transform: uppercase; color: #F4F1EC; white-space: nowrap; transition: color .2s; }
-.svc:hover .rec, .svc.is-on .rec { translate: 0 -62%; }
-.svc:hover .rec-in, .svc.is-on .rec-in { rotate: 400deg; }
+@media (hover: hover) and (pointer: fine) { .svc:hover .rec { translate: 0 -62%; } .svc:hover .rec-in { rotate: 400deg; } }
 .svc:hover .svc-t { color: var(--mustard); }
 .svc-info { display: grid; gap: 12px; justify-items: start; }
 .svc-info p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink2); max-width: 34ch; }
