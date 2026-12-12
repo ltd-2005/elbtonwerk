@@ -13,7 +13,7 @@ import { hamburgNow } from '../core/shell'
 import { gear } from '../core/gear'
 import { driftScene, mountDrift, stairs, mountStairs, sideTrack, mountSide } from '../core/lanes'
 
-const inlinePh = (t: [string, string]) => `<span class="inline-ph" style="--a:${t[0]};--b:${t[1]}" aria-hidden="true"></span>`
+const inlinePh = (cap: string, t: [string, string]) => ph(cap, t, '', 'inline')
 
 function render() {
   return `
@@ -47,7 +47,7 @@ function render() {
   <!-- 3. Statement, then photos crossing on a 45 degree line and one growing to fill the screen -->
   <section class="intro">
     ${driftScene({
-      copy: `<p class="intro-t" data-lane-words>We record bands ${inlinePh(T.oak)} choirs, films and podcasts in a warehouse that stored coffee for ninety years. ${inlinePh(T.brick)} Five rooms, one analogue desk, a wall of instruments you can take home, and six people who care how your snare sounds ${inlinePh(T.night)} at three in the morning.</p>`,
+      copy: `<p class="intro-t" data-lane-words>We record bands ${inlinePh('Vintage drum kit with sparkle wrap, low angle', T.oak)} choirs, films and podcasts in a warehouse that stored coffee for ninety years. ${inlinePh('Canal at dusk from the loading door', T.brick)} Five rooms, one analogue desk, a wall of instruments you can take home, and six people who care how your snare sounds ${inlinePh('Console at dusk with canal light on the faders', T.night)} at three in the morning.</p>`,
       around: [['Iron column in the Saal', T.oak, '4/5'], ['Tape echo unit with green panel and knobs', T.moss, '1/1'], ['Canal at dusk from the loading door', T.night, '4/5'], ['Brass flugelhorn bell, reflections of windows', T.amber, '1/1']],
       stream: [['Guitar wall in the Verleih', T.amber, '4/5'], ['Console at dusk with canal light on the faders', T.night, '1/1'], ['Double bass scroll close-up', T.oak, '4/5'], ['Drummer in the Keller under the brick vault, seen from behind', T.oak, '5/4'], ['Attic studio with skylights and roof beams', T.sky, '1/1']],
       big: ['Band tracking live in the Saal, wide, from the back', T.brick, '16/9'],
@@ -56,7 +56,6 @@ function render() {
     })}
   </section>
 
-  <div class="aura" data-aura aria-hidden="true"><span class="aura-g"></span></div>
 
   <!-- 4. Services accordion -->
   <section class="sec wrap">
@@ -107,7 +106,6 @@ function render() {
     ${stairs({ head: 'From first call to <em>finished file</em>', text: 'Most projects take two weeks from enquiry to master. Here is what happens in between.', steps: [['Anfrage', 'Tell us what you are making. Svea replies within one working day.', 'Front desk with a bell and a plant', T.moss], ['Vorgespräch', 'A 30 minute call with your engineer about songs and references.', 'Two ribbon microphones on a stereo bar', T.steel], ['Session', 'Record in the room that suits the song, rough mixes the same night.', 'Engineer moving a microphone stand in the Saal', T.oak], ['Feinschliff', 'Mix and master with two rounds of notes.', 'Tape reels on the Brücke desk', T.amber], ['Abgabe', 'Masters for streaming, vinyl and radio, plus every raw file.', 'Harbour ferry passing at sunrise, seen from a window', T.sky]] })}
   </section>
 
-  <div class="aura" data-aura aria-hidden="true"><span class="aura-g"></span></div>
 
   <!-- 12. Marquee of rooms -->
   <section class="mq-sec">${marquee(['Saal', 'Kammer', 'Brücke', 'Keller', 'Dachboden', 'Verleih'], -1, 'plain')}</section>

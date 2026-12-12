@@ -1,7 +1,7 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
-import { builds, waves, auras, takeovers } from './reveals2'
+import { builds, waves, takeovers } from './reveals2'
 import { mountGear } from './gear'
 import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin'
 import { prefersReduced, finePointer, lowPower, on, onCleanup, $$, clamp, isPhone } from './env'
@@ -50,10 +50,9 @@ function splitHeads(root: HTMLElement) {
         type: 'lines', mask: 'lines', linesClass: 'ln', aria: 'auto', autoSplit: true,
         onSplit(self) {
           gsap.set(el, { autoAlpha: 1 })
-          const ems = el.querySelectorAll('em')
           const tl = gsap.timeline({ scrollTrigger: immediate ? undefined : { trigger: el, start, once: true }, onComplete: () => release(self) })
           tl.from(self.lines, { yPercent: 112, rotate: 2.5, transformOrigin: '0 100%', duration: 1.15, ease: E.settle, stagger: 0.08 })
-          if (ems.length) tl.from(ems, { color: 'currentColor', duration: 0.8, ease: E.quiet }, '-=.6')
+          // accent words rise with the rest of their line and wear their colour from the first frame
           return tl
         },
       })
@@ -347,7 +346,6 @@ export function standardReveals(root: HTMLElement) {
   zones(root)
   builds(root)
   waves(root)
-  auras(root)
   takeovers(root)
   mountGear(root)
 }

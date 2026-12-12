@@ -369,7 +369,7 @@ section > .mq, .page-mq { margin-block: 40px; }
 /* ---------- intro statement ---------- */
 .intro { display: grid; grid-template-columns: 1fr; gap: 64px; }
 .intro-t { font: 750 clamp(32px, 4.3vw, 76px)/1.02 var(--fd); text-transform: uppercase; max-width: 22ch; margin: 0; }
-.inline-ph { display: inline-block; width: 1.9em; height: .76em; vertical-align: -.04em; border-radius: 99px; background: linear-gradient(135deg, var(--a), var(--b)); margin: 0 .08em; }
+.inline-ph { position: relative; overflow: hidden; display: inline-block; width: 1.9em; height: .76em; vertical-align: -.04em; border-radius: 99px; background: linear-gradient(135deg, var(--a), var(--b)); margin: 0 .08em; }
 .intro-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gut); border-top: 1px solid var(--line); padding-top: 24px; }
 .intro-facts b { display: block; font: 850 clamp(48px, 6vw, 104px)/.9 var(--fd); color: var(--red); }
 .intro-facts span { color: var(--ink2); }
@@ -1148,7 +1148,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.3); }
 }
 
 /* =========================================================
-   Round 3: blocky build, wave edge, aura dividers, photo takeover
+   Round 3: blocky build, wave edge, photo takeover
    ========================================================= */
 [data-build] { position: relative; }
 .blk { position: absolute; inset: -1px; z-index: 8; display: grid; grid-template-columns: repeat(var(--c), 1fr); grid-template-rows: repeat(var(--r), 1fr); pointer-events: none; }
@@ -1161,10 +1161,6 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.3); }
 .cta-band[data-wave] { overflow: visible; }
 .cta-band[data-wave] > .mq { overflow: hidden; }
 .book[data-wave] { background-color: color-mix(in srgb, var(--mustard) 30%, var(--bg)); background-image: var(--tex); background-size: 512px 512px; --wave-fill: color-mix(in srgb, var(--mustard) 30%, var(--bg)); }
-.aura { position: relative; height: clamp(120px, 16vw, 240px); display: grid; place-items: center; overflow: hidden; pointer-events: none; }
-.aura-g { width: 84vw; height: 100%; border-radius: 50%; opacity: .15; will-change: transform, opacity;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--mustard) 72%, transparent), color-mix(in srgb, var(--red) 36%, transparent) 46%, color-mix(in srgb, var(--blue) 14%, transparent) 72%, transparent); }
-.aura::after { content: ''; position: absolute; left: var(--m); right: var(--m); top: 50%; height: 1px; background: color-mix(in srgb, var(--ink) 22%, transparent); }
 .takeover { position: relative; z-index: 3; min-height: 100vh; min-height: 100svh; display: grid; align-items: end; color: #F4F1EC; }
 .to-bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; aspect-ratio: auto; z-index: 0; transform-origin: 50% 50%; will-change: transform; }
 .to-bg::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(16, 15, 14, .1), rgba(16, 15, 14, .7)); }

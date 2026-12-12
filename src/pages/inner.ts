@@ -411,7 +411,6 @@ const aboutPage: Page = {
       <div class="tline-year" aria-hidden="true"><span class="ty-roll">${timeline.map((t) => `<b>${t.year}</b>`).join('')}</span></div>
       <ol class="tline-list">${timeline.map((t) => `<li class="tl-i" data-year="${t.year}"><h3 class="h-s">${t.title}</h3><p>${t.text}</p><div class="tl-ph" data-img="left">${ph(`${t.title}, ${t.year}`, [T.oak, T.night, T.amber, T.sand, T.brick, T.harbor, T.sky][timeline.indexOf(t) % 7], '3/2')}</div></li>`).join('')}</ol>
     </section>
-    <div class="aura" data-aura aria-hidden="true"><span class="aura-g"></span></div>
     <section class="sec team-sec">${`<div class="wrap">${head('Who is in the <em>building</em>', 'Drag, click or use the arrow keys.')}</div>`}${cardLoop(team)}</section>
     <section class="sec wrap split2">
       <div>${head('Growing <em>slowly</em>', 'Sessions per year. We would rather fill five rooms well than open a sixth.')}</div>
@@ -442,7 +441,6 @@ const pricesPage: Page = {
   label: () => ['Preise', 'Prices'],
   render: () => `
     ${pageHero({ words: ['FAIR', 'PRICES'], pills: ['Preise', 'All prices include VAT'], lead: 'Hourly, daily or weekly, always with an engineer. You see the total before you book, and overtime is announced before it happens.', imgs: [['Invoice-free handshake over the console, hands only', T.amber], ['Clock on a brick wall above the door', T.brick]], crumbs: [['#/', 'Home'], ['', 'Preise']] })}
-    <div class="aura" data-aura aria-hidden="true"><span class="aura-g"></span></div>
     <section class="sec wrap tx tx-dots" data-build><div class="plans">${plans.map((p, i) => `
       <div class="plan plan--${p.tone} ${i === 1 ? 'hot' : ''}" data-tilt="5" data-r="${['left', 'up', 'right'][i]}">
         <span class="gloss"></span>${pill(p.en, p.tone === 'red' ? 'ink' : p.tone)}

@@ -60,18 +60,6 @@ export function waves(root: HTMLElement) {
   })
 }
 
-/* ---------- Aura between sections: a soft light swells as it crosses the middle of the screen, then settles ---------- */
-export function auras(root: HTMLElement) {
-  $$('[data-aura]', root).forEach((el) => {
-    const glow = el.querySelector<HTMLElement>('.aura-g')
-    if (!glow) return
-    if (prefersReduced) { gsap.set(glow, { scaleX: 0.7, scaleY: 0.7, opacity: 0.5 }); return }
-    gsap.timeline({ scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.6 } })
-      .fromTo(glow, { scaleX: 0.25, scaleY: 0.3, opacity: 0.15 }, { scaleX: 1.35, scaleY: 1.5, opacity: 1, ease: 'sine.in', duration: 1 })
-      .to(glow, { scaleX: 0.7, scaleY: 0.6, opacity: 0.45, ease: 'sine.out', duration: 1 })
-  })
-}
-
 /* ---------- Photo takeover: a random photo from the previous section grows and turns until it is this section's background ---------- */
 export function takeovers(root: HTMLElement) {
   $$('[data-takeover]', root).forEach((sec) => {

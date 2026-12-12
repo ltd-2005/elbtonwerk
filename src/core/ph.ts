@@ -56,6 +56,7 @@ export function bake(a: string, b: string) {
 /** A photo slot. Shows the real photo when its file is in src/assets/photos (see files.ts), otherwise a tinted,
     labelled placeholder.
     The caption a page asks for is first mapped onto one of the site's 40 photographs (see photos.ts). */
+/** cls 'inline' gives the small photo pill that sits inside a sentence (a span, so it can live in a paragraph). */
 export function ph(label: string, tint: Tint, ratio = '4/5', cls = '', attrs = '') {
   const cap = ALIAS[label] || label
   const t = PHOTOS[cap] || tint
@@ -70,8 +71,10 @@ export function ph(label: string, tint: Tint, ratio = '4/5', cls = '', attrs = '
     const img = pic.url
       ? `<img src="${GIF}" data-src="${pic.url}" alt=""${dims} decoding="async" data-pic>`
       : `<picture><source type="image/avif" data-srcset="${pic.avif}"><img src="${GIF}" data-srcset="${pic.webp}" alt=""${dims} decoding="async" data-pic></picture>`
+    if (cls === 'inline') return `<span class="inline-ph ph--photo" style="--a:${t[0]};--b:${t[1]}${lq}" aria-hidden="true"><span class="ph-in">${img}</span></span>`
     return `<figure class="ph ph--photo ${cls}" style="--a:${t[0]};--b:${t[1]};--r:${ratio}${lq}" ${attrs}><div class="ph-in">${img}</div><figcaption class="ph-cap">${cap}</figcaption></figure>`
   }
+  if (cls === 'inline') return `<span class="inline-ph" style="--a:${t[0]};--b:${t[1]}" aria-hidden="true"></span>`
   const bk = bake(t[0], t[1])
   return `<figure class="ph ${cls}" style="--a:${t[0]};--b:${t[1]};--r:${ratio}" ${attrs}><div class="ph-in${bk ? ' bk' : ''}"${bk ? ` style="background-image:${bk}"` : ''}></div><figcaption class="ph-cap">${cap}</figcaption></figure>`
 }
