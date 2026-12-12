@@ -296,7 +296,10 @@ export function initFooter() {
     path.setAttribute('d', d)
     line.setAttribute('d', d)
   })
-  // water shimmer over the photo
+  // water shimmer over the photo. The streaks only ever sit in the lower part of the footer (y from 0.55), so the
+  // canvas covers just that strip (see .ftr-water): its screen blend is redone every frame, and blending a
+  // full-screen layer was the most expensive thing left on the page.
+  const TOP = 0.55
   const c = $<HTMLCanvasElement>('.ftr-water', ftr)!
   const g = c.getContext('2d')!
   const streaks = Array.from({ length: lowPower ? 26 : 60 }, () => ({ x: Math.random(), y: 0.55 + Math.random() * 0.45, w: 0.02 + Math.random() * 0.08, s: 0.004 + Math.random() * 0.014, a: Math.random() * Math.PI * 2 }))
@@ -304,14 +307,14 @@ export function initFooter() {
   size(); new ResizeObserver(size).observe(c)
   if (!prefersReduced) gsap.ticker.add((_t, dt) => {
     if (!fw.visible) return
-    const W = c.width, H = c.height
-    g.clearRect(0, 0, W, H)
+    const W = c.width, H = c.height / (1 - TOP) // H is the full footer height in canvas pixels
+    g.clearRect(0, 0, W, c.height)
     for (const k of streaks) {
       k.x += k.s * dt * 0.006; if (k.x > 1.1) k.x = -0.1
       k.a += dt * 0.003
       const al = (Math.sin(k.a) * 0.5 + 0.5) * 0.22 * (k.y - 0.45)
       g.fillStyle = `rgba(255, 236, 200, ${al.toFixed(3)})`
-      g.fillRect(k.x * W, k.y * H, k.w * W * (k.y - 0.3), Math.max(1, H * 0.003))
+      g.fillRect(k.x * W, (k.y - TOP) * H, k.w * W * (k.y - 0.3), Math.max(1, H * 0.003))
     }
   })
   // the photo itself drifts and breathes
