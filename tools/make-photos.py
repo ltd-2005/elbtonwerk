@@ -21,7 +21,6 @@ WIDTHS = [480, 800, 1200, 1600, 2048]  # never upscaled past the original
 TARGET = 0.97                          # SSIM on luminance; above the usual 0.96, Đạt asked for high quality
 AVIF_Q = list(range(54, 91, 4))
 WEBP_Q = list(range(76, 96, 3))
-GEAR_W = 720                           # floating gear is at most ~16vw wide, so 720 px covers 2x screens
 
 def slugify(s):
     s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()
@@ -79,10 +78,7 @@ def build(path):
     entry = {'n': n, 'f': base, 'w': W, 'h': H, 'ws': ws, 'qa': qa, 'qw': qw}
     if cut:
         entry['cut'] = True
-        if slug.startswith('gear-'):  # one file for the floating gear (also used as a CSS mask)
-            g = im.resize((GEAR_W, round(H * GEAR_W / W)), Image.LANCZOS) if W > GEAR_W else im
-            open(os.path.join(OUT, f'{base}-g.webp'), 'wb').write(enc(g, 'webp', 90))
-            entry['g'] = f'{base}-g.webp'
+        # floating gear uses the same scored AVIF/WebP widths as every other cut-out (src/core/gear.ts)
     else:
         # tiny blurred preview, inlined, shown under the photo while it loads
         t = im.resize((24, max(1, round(24 * H / W))), Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.6))

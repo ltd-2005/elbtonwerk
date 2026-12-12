@@ -637,8 +637,7 @@
 ],
 "qa":54,
 "qw":94,
-"cut":true,
-"g":"42-gear-mic-g.webp"
+"cut":true
 },
 "gear-headphones":{
 "n":43,
@@ -652,8 +651,7 @@
 ],
 "qa":54,
 "qw":94,
-"cut":true,
-"g":"43-gear-headphones-g.webp"
+"cut":true
 },
 "gear-cable":{
 "n":44,
@@ -668,8 +666,7 @@
 ],
 "qa":54,
 "qw":94,
-"cut":true,
-"g":"44-gear-cable-g.webp"
+"cut":true
 },
 "gear-knob":{
 "n":45,
@@ -683,8 +680,7 @@
 ],
 "qa":70,
 "qw":94,
-"cut":true,
-"g":"45-gear-knob-g.webp"
+"cut":true
 },
 "gear-vu":{
 "n":46,
@@ -698,8 +694,7 @@
 ],
 "qa":62,
 "qw":94,
-"cut":true,
-"g":"46-gear-vu-g.webp"
+"cut":true
 },
 "gear-reel":{
 "n":47,
@@ -713,8 +708,7 @@
 ],
 "qa":62,
 "qw":94,
-"cut":true,
-"g":"47-gear-reel-g.webp"
+"cut":true
 },
 "gear-synth":{
 "n":48,
@@ -729,8 +723,7 @@
 ],
 "qa":54,
 "qw":91,
-"cut":true,
-"g":"48-gear-synth-g.webp"
+"cut":true
 },
 "gear-guitar":{
 "n":49,
@@ -744,8 +737,7 @@
 ],
 "qa":54,
 "qw":91,
-"cut":true,
-"g":"49-gear-guitar-g.webp"
+"cut":true
 },
 "gear-sticks":{
 "n":50,
@@ -760,7 +752,6 @@
 ],
 "qa":54,
 "qw":91,
-"cut":true,
-"g":"50-gear-sticks-g.webp"
+"cut":true
 }
 }

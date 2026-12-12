@@ -33,13 +33,24 @@ const SHAPES: Record<string, string> = {
   knob: svg(`<circle cx="100" cy="100" r="80" fill="${INK}"/><circle cx="100" cy="100" r="62" fill="${STEEL}"/><circle cx="100" cy="100" r="50" fill="${INK}"/><rect x="96" y="54" width="8" height="34" rx="4" fill="${RED}"/>${Array.from({ length: 11 }, (_, i) => `<rect x="98" y="8" width="4" height="10" fill="${INK}" transform="rotate(${-135 + i * 27} 100 100)"/>`).join('')}`),
 }
 export type GearKind = keyof typeof SHAPES
-const src = (k: string) => gearFile(k) || `data:image/svg+xml;utf8,${encodeURIComponent(SHAPES[k])}`
+const drawn = (k: string) => `data:image/svg+xml;utf8,${encodeURIComponent(SHAPES[k])}`
+/* The real cut-out comes as AVIF (WebP where AVIF is missing) at the width it is shown, so a 6vw knob fetches
+   the 480 px file, not a 720 px WebP five times the size. It loads lazily at low priority, so it never takes
+   bandwidth from the photos on the first screen, and fades in once it has arrived. The glare is masked to the
+   cut-out's outline with the very file the browser picked (set on load), so the mask costs no second download. */
+function picture(k: string, w: number) {
+  const p = gearFile(k)
+  if (!p) { const s = drawn(k); return { html: `<img src="${s}" alt="" draggable="false">`, mask: s } }
+  const sizes = `(max-width: 767px) ${(w * 1.7 * 0.9).toFixed(1)}vw, ${(w * 0.9).toFixed(1)}vw`
+  if (p.url) return { html: `<img src="${p.url}" alt="" draggable="false" loading="lazy" decoding="async" fetchpriority="low" data-gear>`, mask: '' }
+  return { html: `<picture><source type="image/avif" srcset="${p.avif}" sizes="${sizes}"><img srcset="${p.webp}" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="" draggable="false" loading="lazy" decoding="async" fetchpriority="low" data-gear></picture>`, mask: '' }
+}
 
 /** A floating object. x and y place it inside the nearest positioned section (in %), w is its width (vw on desktop). */
 export function gear(kind: GearKind, o: { x: number; y: number; w: number; r?: number; depth?: number; cls?: string; label?: string }) {
-  const s = src(kind)
+  const pic = picture(kind, o.w)
   return `<figure class="gear ${o.cls || ''}" data-depth="${o.depth ?? 1}" style="--x:${o.x}%;--y:${o.y}%;--w:${o.w};--r:${o.r ?? 0}deg;--dur:${(5 + (o.x % 4)).toFixed(1)}s;--del:-${(o.y % 5).toFixed(1)}s" aria-hidden="true">
-    <div class="gear-f"><div class="gear-t" style="--mask:url('${s}')"><img src="${s}" alt="" draggable="false"><span class="gear-glare"></span></div></div>
+    <div class="gear-f"><div class="gear-t${pic.mask ? ' ok' : ''}"${pic.mask ? ` style="--mask:url('${pic.mask}')"` : ''}>${pic.html}<span class="gear-glare"></span></div></div>
   </figure>`
 }
 
@@ -48,6 +59,14 @@ export function gear(kind: GearKind, o: { x: number; y: number; w: number; r?: n
 export function mountGear(root: ParentNode) {
   const els = $$<HTMLElement>('.gear', root as HTMLElement)
   if (!els.length) return
+  els.forEach((g) => {
+    const img = g.querySelector<HTMLImageElement>('img[data-gear]')
+    if (!img) return
+    const t = g.querySelector<HTMLElement>('.gear-t')!
+    const ok = () => { if (img.currentSrc) t.style.setProperty('--mask', `url('${img.currentSrc}')`); t.classList.add('ok') }
+    if (img.complete && img.naturalWidth) ok()
+    else { img.addEventListener('load', ok, { once: true }); img.addEventListener('error', () => t.classList.add('ok'), { once: true }) }
+  })
   els.forEach((g, i) => {
     const f = g.querySelector<HTMLElement>('.gear-f')!
     gsap.from(g, { autoAlpha: 0, scale: 0.6, rotate: (i % 2 ? 1 : -1) * 25, duration: 1.2, ease: 'back.out(1.6)', scrollTrigger: { trigger: g, start: 'top 95%', once: true } })

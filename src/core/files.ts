@@ -17,15 +17,15 @@ export function slugify(s: string) {
 export interface Pic {
   /** AVIF and WebP srcset strings, or a single url for a file dropped in by hand */
   avif?: string; webp?: string; url?: string
-  w: number; h: number; lq?: string; cut?: boolean; gear?: string
+  w: number; h: number; lq?: string; cut?: boolean
 }
-type Built = { n: number; f: string; w: number; h: number; ws: number[]; lq?: string; cut?: boolean; g?: string }
+type Built = { n: number; f: string; w: number; h: number; ws: number[]; lq?: string; cut?: boolean }
 
 const BASE = import.meta.env.BASE_URL + 'photos/'
 const bySlug = new Map<string, Pic>()
 for (const [slug, b] of Object.entries(built as Record<string, Built>)) {
   const set = (ext: string) => b.ws.map((w) => `${BASE}${b.f}-${w}.${ext} ${w}w`).join(', ')
-  bySlug.set(slug, { avif: set('avif'), webp: set('webp'), w: b.w, h: b.h, lq: b.lq, cut: b.cut, gear: b.g && BASE + b.g })
+  bySlug.set(slug, { avif: set('avif'), webp: set('webp'), w: b.w, h: b.h, lq: b.lq, cut: b.cut })
 }
 const RANK: Record<string, number> = { avif: 4, webp: 3, jpg: 2, jpeg: 2, png: 1 }
 const loose = new Map<string, { url: string; rank: number }>()
@@ -44,5 +44,5 @@ const find = (key: string): Pic | undefined => {
 
 /** The photo for a caption, if it has been added. */
 export const photoFile = (caption: string) => find(slugify(caption))
-/** URL of a gear cut-out ("gear-mic"), if it has been added. */
-export const gearFile = (kind: string) => { const p = find(`gear-${kind}`); return p?.url || p?.gear }
+/** The gear cut-out ("gear-mic"), if it has been added. */
+export const gearFile = (kind: string) => find(`gear-${kind}`)

@@ -81,7 +81,14 @@ export function prime(root: ParentNode = document) {
   const vis = fresh.map(onScreen)
   fresh.forEach((i, k) => setSizes(i, widths[k]))
   const now = fresh.filter((_, k) => vis[k])
-  first = Promise.race([Promise.all(now.map((i) => start(i, true))).then(() => {}), new Promise<void>((r) => setTimeout(r, 2500))])
+  // slow links: a full-screen photo on the first screen (the hero) starts with a small file, shown under its
+  // blurred preview until the sharp one arrives, so it does not take all the bandwidth from the other photos
+  // on the first screen. It is sharpened as soon as the first screen is in.
+  const wide = slowNet ? now.filter((i) => (i._w || 0) > innerWidth * 0.7) : []
+  wide.forEach((i) => { const s = sourceOf(i); if (s) s.sizes = '400px'; i.sizes = '400px' })
+  // on a slow link the first screen takes longer, so the rest waits longer for it (never forever)
+  first = Promise.race([Promise.all(now.map((i) => start(i, true))).then(() => {}), new Promise<void>((r) => setTimeout(r, slowNet ? 5000 : 2500))])
+  first.then(() => wide.forEach((i) => { if (i.isConnected) setSizes(i, i._w!) }))
 
   io ??= new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return
