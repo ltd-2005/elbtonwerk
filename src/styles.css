@@ -26,6 +26,8 @@
 @property --ink2 { syntax: '<color>'; inherits: true; initial-value: #625E57; }
 @property --line { syntax: '<color>'; inherits: true; initial-value: rgba(47, 46, 44, .17); }
 :root { --shadow: #1F1E1C; transition: --bg .65s cubic-bezier(.45, 0, .55, 1), --bg2 .65s cubic-bezier(.45, 0, .55, 1), --paper .65s cubic-bezier(.45, 0, .55, 1), --ink .65s cubic-bezier(.45, 0, .55, 1), --ink2 .65s cubic-bezier(.45, 0, .55, 1), --line .65s cubic-bezier(.45, 0, .55, 1); }
+/* phones: the dark-stretch fade restyles the whole page every frame, so it runs in 0.35 s there (Đạt, Dec 12) */
+@media (max-width: 767px) { :root { transition-duration: .35s; } }
 :root[data-theme="dark"] { --shadow: #0C0B0A; }
 /* a dark-mode stretch of the page: colours shift as the visitor scrolls into it */
 :root.zone-dark { --water: #283034; --land: #2F2D2A; --bg: #1A1B1D; --bg2: #24252A; --paper: #2A2B30; --ink: #ECE8E0; --ink2: #A9A59D; --line: rgba(236, 232, 224, .16); --shadow: #08090A; color-scheme: dark; }
