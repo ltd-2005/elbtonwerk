@@ -24,7 +24,7 @@ let queue: P[] = []
 let io: IntersectionObserver | null = null
 let first: Promise<void> = Promise.resolve()
 
-const frameOf = (img: HTMLElement) => (img.closest('.ph') || img.parentElement || img) as HTMLElement
+const frameOf = (img: HTMLElement) => (img.closest('.ph, .inline-ph') || img.parentElement || img) as HTMLElement
 const onScreen = (img: HTMLElement) => {
   const r = frameOf(img).getBoundingClientRect()
   return r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth
