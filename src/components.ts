@@ -177,28 +177,32 @@ export function mountRoomTrack(root: HTMLElement) {
       const inner = slots.map((s) => gsap.quickSetter($('.ph-in', s)!, 'xPercent'))
       const rot0 = slots.map((s) => parseFloat(getComputedStyle(s).getPropertyValue('--rot')) || 0)
       let last = -1
+      const bar = $('.hrz-bar i', el)!
+      /* Cards tilt, drift and shift their photo from the track's position. This also runs before the pin starts
+         (on load and every refresh), so the cards already sit in their first-frame pose and nothing jumps on entry. */
+      const pose = () => {
+        const x = gsap.getProperty(track, 'x') as number
+        const mid = window.innerWidth / 2
+        let best = 0, bd = 1e9
+        slots.forEach((_, i) => {
+          const d = (centers[i] + x - mid) / window.innerWidth
+          const a = Math.abs(d)
+          if (a < bd) { bd = a; best = i }
+          sx[i](d * (depth[i] - 1) * -window.innerWidth * 0.32)
+          sr[i](rot0[i] * clamp(a * 2.2, 0, 1.6))
+          inner[i](d * -14)
+        })
+        if (roll && best !== last) { last = best; gsap.to(roll, { yPercent: -100 * best / rooms.length, duration: 0.5, ease: 'expo.out', overwrite: true }) }
+      }
       gsap.to(track, {
         x: () => -dist(), ease: 'none',
         scrollTrigger: {
-          trigger: el, start: 'top top', end: () => `+=${dist()}`, pin: $('.gl-pin', el), scrub: 0.9, invalidateOnRefresh: true, anticipatePin: 1,
-          onRefresh: measure,
-          onUpdate: (self) => {
-            gsap.set($('.hrz-bar i', el), { scaleX: self.progress })
-            const x = gsap.getProperty(track, 'x') as number
-            const mid = window.innerWidth / 2
-            let best = 0, bd = 1e9
-            slots.forEach((_, i) => {
-              const d = (centers[i] + x - mid) / window.innerWidth
-              const a = Math.abs(d)
-              if (a < bd) { bd = a; best = i }
-              sx[i](d * (depth[i] - 1) * -window.innerWidth * 0.32)
-              sr[i](rot0[i] * clamp(a * 2.2, 0, 1.6))
-              inner[i](d * -14)
-            })
-            if (roll && best !== last) { last = best; gsap.to(roll, { yPercent: -100 * best / rooms.length, duration: 0.5, ease: 'expo.out', overwrite: true }) }
-          },
+          trigger: el, start: 'top top', end: () => `+=${dist()}`, pin: $('.gl-pin', el), scrub: true, invalidateOnRefresh: true,
+          onRefresh: () => { measure(); pose() },
+          onUpdate: (self) => { gsap.set(bar, { scaleX: self.progress }); pose() },
         },
       })
+      pose()
     })
     onCleanup(() => mm.revert())
   })
