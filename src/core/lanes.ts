@@ -62,7 +62,7 @@ export function mountDrift(root: HTMLElement) {
     mm.add(DESK, () => {
       // everything travels on the same 45 degree line: right and up by equal amounts
       const D = () => (innerWidth + innerHeight) / 2
-      const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: el, start: 'top top', end: () => `+=${innerHeight * 3.4}`, pin, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1 } })
+      const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: el, start: 'top top', end: () => `+=${innerHeight * 3.4}`, pin, scrub: true, invalidateOnRefresh: true } })
       words(tl, 0.02, 0.22)
       around.forEach((a, i) => {
         const g = 50 + (i % 4) * 28
@@ -120,7 +120,7 @@ export function mountStairs(root: HTMLElement) {
       size()
       let cur = -1
       const st = ScrollTrigger.create({
-        trigger: el, start: 'top top', end: () => `+=${d() * (steps.length - 1) * 1.5}`, pin: $('.stairs-pin', el), scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1,
+        trigger: el, start: 'top top', end: () => `+=${d() * (steps.length - 1) * 1.5}`, pin: $('.stairs-pin', el), scrub: true, invalidateOnRefresh: true,
         onRefreshInit: size,
         animation: gsap.timeline({ defaults: { ease: 'none' } })
           .to(flight, { x: () => -d() * (steps.length - 1), y: () => -d() * (steps.length - 1), duration: 1 }, 0)
@@ -166,19 +166,22 @@ export function mountSide(root: HTMLElement) {
       measure()
       const imgs = panels.map((p) => gsap.quickSetter($('.ph-in', p)!, 'xPercent'))
       const sqs = panels.map((p) => gsap.quickSetter($('.side-sq', p)!, 'x', 'px'))
+      // photo shift and squares follow the track's progress; also applied before the pin starts so entry doesn't jump
+      const pose = (pr: number) => {
+        const x = -dist() * pr, mid = innerWidth / 2
+        let best = 0, bd = 1e9
+        centers.forEach((c, i) => { const d = (c + x - mid) / innerWidth; if (Math.abs(d) < bd) { bd = Math.abs(d); best = i } imgs[i](gsap.utils.clamp(-6, 6, d * 8)); if (Math.abs(d) < 1.2) sqs[i](Math.round(d * -220)) })
+        if (best !== cur) { cur = best; count.textContent = String(best + 1) }
+      }
       const tw = gsap.to(track, {
         x: () => -dist(), ease: 'none',
         scrollTrigger: {
-          trigger: el, start: 'top top', end: () => `+=${dist()}`, pin: $('.side-pin', el), scrub: 0.9, invalidateOnRefresh: true, anticipatePin: 1, onRefresh: measure,
-          onUpdate: (self) => {
-            gsap.set(bar, { scaleX: self.progress })
-            const x = -dist() * self.progress, mid = innerWidth / 2
-            let best = 0, bd = 1e9
-            centers.forEach((c, i) => { const d = (c + x - mid) / innerWidth; if (Math.abs(d) < bd) { bd = Math.abs(d); best = i } imgs[i](gsap.utils.clamp(-6, 6, d * 8)); if (Math.abs(d) < 1.2) sqs[i](Math.round(d * -220)) })
-            if (best !== cur) { cur = best; count.textContent = String(best + 1) }
-          },
+          trigger: el, start: 'top top', end: () => `+=${dist()}`, pin: $('.side-pin', el), scrub: true, invalidateOnRefresh: true,
+          onRefresh: (self) => { measure(); pose(self.progress) },
+          onUpdate: (self) => { gsap.set(bar, { scaleX: self.progress }); pose(self.progress) },
         },
       })
+      pose(0)
       return () => { tw.scrollTrigger?.kill(); tw.kill() }
     })
   })
