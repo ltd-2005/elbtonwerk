@@ -67,7 +67,7 @@ function render() {
   <section class="sec-h">${roomTrack()}</section>
 
   <!-- 6. Split-word grow scene -->
-  ${growScene('FROM ROOM', 'TO RECORD', 'Band tracking live in the Saal, wide, from the back', T.brick, 'Die Kaltmamsells, Fischmarkt Sessions, day four')}
+  ${growScene('FROM ROOM', 'TO RECORD', 'Folk band in a circle in the Saal, seen from above', T.harbor, 'Die Kaltmamsells, Fischmarkt Sessions, day four')}
 
   <!-- 7. Verleih -->
   <section class="rows-sec" aria-label="Instruments to rent">${rentalRows()}
