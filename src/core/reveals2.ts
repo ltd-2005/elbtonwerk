@@ -83,7 +83,7 @@ export function takeovers(root: HTMLElement) {
     if (prefersReduced || isPhone()) return
     // Until the growth starts the chosen photo stays an ordinary card in its own slot. The stand-in is hidden,
     // then takes over at exactly the card's place, size, tilt and corner shape, and grows from there.
-    const HOLD = 0.3
+    const HOLD = 0.12
     let ang = 0, rad = '0px'
     const style = () => {
       ang = 0; rad = '0px'
@@ -113,11 +113,14 @@ export function takeovers(root: HTMLElement) {
       gsap.set(bg, { left: cx + (W / 2 - cx) * p - bw / 2, top: cy + (H / 2 - cy) * p - bh / 2, width: bw, height: bh, rotate: ang * (1 - p), borderRadius: p > 0.6 ? 0 : rad })
     }
     const tl = gsap.timeline({
-      scrollTrigger: { trigger: sec, start: 'top 95%', end: 'top top', scrub: 0.8, invalidateOnRefresh: true, onRefresh: style },
+      scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top top', scrub: 0.8, invalidateOnRefresh: true, onRefresh: style },
     })
-    tl.to({}, { duration: 0.7 })
-    tl.fromTo(sec.querySelectorAll('.to-in > *'), { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.08, ease: 'power3.out', duration: 0.4 }, 0.7)
-    tl.eventCallback('onUpdate', () => draw(tl.progress() * tl.duration() / 0.7 > 1 ? 1 : tl.progress() * tl.duration() / 0.7))
+    // The growth runs over the whole approach, so it ends just as the section reaches the top of the screen:
+    // the photo then only travels from its card to the viewport instead of overshooting down to a section still
+    // below the fold. The copy rises in over the last stretch.
+    tl.to({}, { duration: 1 })
+    tl.fromTo(sec.querySelectorAll('.to-in > *'), { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.06, ease: 'power3.out', duration: 0.24 }, 0.7)
+    tl.eventCallback('onUpdate', () => draw(Math.min(1, tl.progress() * tl.duration())))
     onCleanup(() => { tl.kill(); src.style.visibility = '' })
   })
 }

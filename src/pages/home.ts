@@ -84,8 +84,8 @@ function render() {
     ${beforeAfter()}
   </section>
 
-  <!-- 9. Stories stack -->
-  <section class="sec wrap">
+  <!-- 9. Stories stack (short bottom gap so the takeover photo has little ground to cover) -->
+  <section class="sec wrap stories-sec">
     ${head('Records that started <em>here</em>', 'Albums, films, a choir of 62 and a game about a lighthouse.')}
     ${storyStack()}
     <div class="center" data-r="up">${btn('#/geschichten', 'All stories', 'ink')}</div>
