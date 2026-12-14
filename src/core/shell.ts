@@ -88,6 +88,7 @@ export function shellHTML() {
     <a href="#/" class="logo" aria-label="Elbtonwerk home">${'ELBTON'.split('').map((c) => `<span>${c}</span>`).join('')}<em>${'WERK'.split('').map((c) => `<span>${c}</span>`).join('')}</em></a>
     <nav class="hdr-nav" aria-label="Main">${nav.slice(0, 5).map((n) => `<a href="${n.href}" data-nav>${roll(n.label)}</a>`).join('')}</nav>
     <div class="hdr-r">
+      <button class="snd-t" aria-pressed="true" aria-label="Turn sound off" data-cursor-mini><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w w1" d="M15.2 9.3a4 4 0 0 1 0 5.4"/><path class="w w2" d="M17.8 6.8a7.6 7.6 0 0 1 0 10.4"/><path class="x" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button>
       <button class="theme-t" aria-label="Switch light or dark theme" data-cursor-mini><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg></button>
       <a class="btn btn--red btn--sm" href="#/kontakt"><span class="btn-fill"></span><span class="btn-t">${roll('Book a session')}</span></a>
       <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="btn-fill"></span><span class="mb-lines"><i></i><i></i></span><span class="btn-t">Menu</span></button>
@@ -405,6 +406,7 @@ export function initCursor() {
     if (btn) {
       if (btn.matches('.menu-btn')) return document.body.classList.contains('menu-open') ? 'Close' : 'Menu'
       if (btn.matches('.theme-t')) return 'Switch theme'
+      if (btn.matches('.snd-t')) return document.documentElement.dataset.sound === 'off' ? 'Sound on' : 'Sound off'
       if (btn.matches('[data-f], .chip')) return 'Filter'
       if (btn.matches('.faq-q, [aria-expanded]')) return btn.getAttribute('aria-expanded') === 'true' ? 'Close' : 'Open'
       if (btn.matches('[data-reel-prev], [data-prev], .back, [data-back]')) return 'Back'
