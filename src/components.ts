@@ -517,9 +517,9 @@ export function mountWall(root: HTMLElement) {
     })[0]
     on(window, 'resize', () => d.applyBounds(bounds()))
     onCleanup(() => d.kill())
-    // depth drift with pointer
+    // depth drift with pointer: the whole tile moves, so the white frame and its shadow travel with the photo
     if (finePointer && !prefersReduced) {
-      const qs = tiles.map((t, i) => ({ x: gsap.quickTo($('.ph', t)!, 'x', { duration: 1, ease: 'power3.out' }), y: gsap.quickTo($('.ph', t)!, 'y', { duration: 1, ease: 'power3.out' }), d: 0.4 + (i % 4) * 0.35 }))
+      const qs = tiles.map((t, i) => ({ x: gsap.quickTo(t, 'x', { duration: 1, ease: 'power3.out' }), y: gsap.quickTo(t, 'y', { duration: 1, ease: 'power3.out' }), d: 0.4 + (i % 4) * 0.35 }))
       on(el, 'pointermove', (e: PointerEvent) => { const r = el.getBoundingClientRect(); const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5; qs.forEach((q) => { q.x(nx * 30 * q.d); q.y(ny * 24 * q.d) }) })
     }
   })
