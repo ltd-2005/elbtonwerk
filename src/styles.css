@@ -110,8 +110,8 @@ a.pill--line:hover { background: var(--ink); color: var(--bg); }
 
 .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .5em; overflow: hidden; isolation: isolate; border-radius: 8px; padding: 1.02em 1.7em .95em; font: 700 clamp(15px, 1.05vw, 18px)/1 var(--fd); letter-spacing: .05em; text-transform: uppercase; box-shadow: 0 0 0 0 var(--shadow); transition: background-color .16s cubic-bezier(.45, 0, .55, 1), color .16s cubic-bezier(.45, 0, .55, 1), translate .45s cubic-bezier(.34, 2.2, .64, 1), box-shadow .45s cubic-bezier(.34, 2.2, .64, 1); }
 /* hover: colour dissolves fast, the button pops up a touch with a bounce and leaves a solid shadow where it stood */
-.btn:hover, .menu-btn:hover, .chip:hover, .theme-t:hover { translate: -3px -4px; box-shadow: 3px 4px 0 0 var(--shadow); }
-.btn:active, .menu-btn:active, .chip:active, .theme-t:active { translate: 0 0; box-shadow: 0 0 0 0 var(--shadow); transition-duration: .08s; }
+.btn:hover, .menu-btn:hover, .chip:hover, .theme-t:hover, .snd-t:hover { translate: -3px -4px; box-shadow: 3px 4px 0 0 var(--shadow); }
+.btn:active, .menu-btn:active, .chip:active, .theme-t:active, .snd-t:active { translate: 0 0; box-shadow: 0 0 0 0 var(--shadow); transition-duration: .08s; }
 .btn--sm { padding: .8em 1.25em .74em; font-size: 15px; }
 .btn--lg { padding: 1.25em 2.2em 1.15em; font-size: clamp(17px, 1.4vw, 22px); }
 .btn--red { background: var(--red); color: var(--on-red); }
@@ -195,6 +195,16 @@ a:hover .ph-in, .ph:hover .ph-in { scale: 1.06; }
 .theme-t:hover svg { rotate: 180deg; }
 .theme-t svg { width: 20px; fill: none; stroke: var(--ink); stroke-width: 1.6; }
 .theme-t svg path { fill: var(--ink); }
+.snd-t { width: 42px; height: 42px; border-radius: 8px; display: grid; place-items: center; background: var(--bg); color: var(--ink); outline: 1.5px solid var(--line); outline-offset: -1.5px; box-shadow: 0 0 0 0 var(--shadow); transition: background-color .16s, translate .45s cubic-bezier(.34, 2.2, .64, 1), box-shadow .45s cubic-bezier(.34, 2.2, .64, 1); }
+.snd-t svg { width: 23px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.snd-t .spk { fill: currentColor; }
+.snd-t .w { transition: opacity .2s, translate .3s cubic-bezier(.34, 2.2, .64, 1); }
+.snd-t .x { opacity: 0; transition: opacity .2s; }
+.snd-t:hover .w1 { translate: 1px 0; }
+.snd-t:hover .w2 { translate: 2px 0; }
+[data-sound="off"] .snd-t .w { opacity: 0; }
+[data-sound="off"] .snd-t .x { opacity: 1; }
+.menu-open .snd-t { color: var(--bg); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--bg) 30%, transparent); }
 .menu-btn { position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 18px 0 14px; border-radius: 8px; background: var(--ink); color: var(--bg); font: 700 15px/1 var(--fd); letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 0 0 0 var(--shadow); transition: background-color .16s, color .16s, translate .45s cubic-bezier(.34, 2.2, .64, 1), box-shadow .45s cubic-bezier(.34, 2.2, .64, 1); }
 .menu-btn:hover { background: var(--red); color: var(--on-red); }
 .menu-btn .btn-fill { background: var(--red); }

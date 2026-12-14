@@ -3,6 +3,7 @@ import { prefersReduced, finePointer, on, onCleanup, $$ } from './env'
 import { idleOffscreen } from './perf'
 import { gearFile } from './files'
 import { scrollState } from './scroll'
+import { gearSound } from './sound'
 /* Floating studio gear.
    Each object is drawn as a flat placeholder until real cut-outs arrive.
    To use real cut-outs: put transparent PNGs in src/assets/photos named as in docs/image-prompts.md
@@ -49,7 +50,7 @@ function picture(k: string, w: number) {
 /** A floating object. x and y place it inside the nearest positioned section (in %), w is its width (vw on desktop). */
 export function gear(kind: GearKind, o: { x: number; y: number; w: number; r?: number; depth?: number; cls?: string; label?: string }) {
   const pic = picture(kind, o.w)
-  return `<figure class="gear ${o.cls || ''}" data-depth="${o.depth ?? 1}" style="--x:${o.x}%;--y:${o.y}%;--w:${o.w};--r:${o.r ?? 0}deg;--dur:${(5 + (o.x % 4)).toFixed(1)}s;--del:-${(o.y % 5).toFixed(1)}s" aria-hidden="true">
+  return `<figure class="gear ${o.cls || ''}" data-kind="${kind}" data-depth="${o.depth ?? 1}" style="--x:${o.x}%;--y:${o.y}%;--w:${o.w};--r:${o.r ?? 0}deg;--dur:${(5 + (o.x % 4)).toFixed(1)}s;--del:-${(o.y % 5).toFixed(1)}s" aria-hidden="true">
     <div class="gear-f"><div class="gear-t${pic.mask ? ' ok' : ''}"${pic.mask ? ` style="--mask:url('${pic.mask}')"` : ''}>${pic.html}<span class="gear-glare"></span></div></div>
   </figure>`
 }
@@ -78,7 +79,7 @@ export function mountGear(root: ParentNode) {
     const t = g.querySelector<HTMLElement>('.gear-t')!
     const d = parseFloat(g.dataset.depth || '1')
     return {
-      g, t, d, vis: false,
+      g, t, d, vis: false, inside: false, kind: g.dataset.kind || '',
       x: gsap.quickTo(t, 'x', { duration: 1.1, ease: 'power3.out' }), y: gsap.quickTo(t, 'y', { duration: 1.1, ease: 'power3.out' }),
       rx: gsap.quickTo(t, 'rotationX', { duration: 0.8, ease: 'power3.out' }), ry: gsap.quickTo(t, 'rotationY', { duration: 0.8, ease: 'power3.out' }),
     }
@@ -103,6 +104,10 @@ export function mountGear(root: ParentNode) {
     live.forEach((it) => {
       const b = boxes.get(it)!, r = { left: b.left, top: b.top - sdy, width: b.width, height: b.height }, cx = r.left + r.width / 2, cy = r.top + r.height / 2
       const dx = px - cx, dy = py - cy, dist = Math.hypot(dx, dy), near = Math.max(0, 1 - dist / 420)
+      // the pointer reaching the object plays its sound once, until the pointer leaves it again
+      const inside = dist < Math.min(r.width, r.height) * 0.55
+      if (inside && !it.inside) gearSound(it.kind)
+      it.inside = inside
       // drift with the pointer by depth, shy away a little when the pointer comes close
       it.x(nx * 46 * it.d - (dx / (dist || 1)) * near * 34)
       it.y(ny * 36 * it.d - (dy / (dist || 1)) * near * 34)
