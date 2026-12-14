@@ -1,6 +1,6 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { $, runCleanup } from './env'
+import { $, runCleanup, onCleanup } from './env'
 import { standardReveals } from './motion'
 import { mountCharts } from './charts'
 import { mountMap } from './map'
@@ -8,6 +8,7 @@ import { prime } from './imgs'
 import { scrollTo } from './scroll'
 import { cullSections, cullFar } from './perf'
 import { transitionOut, transitionIn, footerReveal } from './shell'
+import { pageLeave, pageEnter, watchSections } from './sound'
 
 export interface Page {
   title: (p: string[]) => string
@@ -49,6 +50,7 @@ function mountPage(page: Page, params: string[]) {
     cullSections(main)
     cullFar(main)
   }, main)
+  onCleanup(watchSections(main))
   prime()
   requestAnimationFrame(() => ScrollTrigger.refresh())
   document.fonts?.ready.then(() => ScrollTrigger.refresh())
@@ -70,15 +72,18 @@ async function go() {
   if (first) {
     mountPage(page, params)
     await introGate
+    pageEnter(path)
     page.intro?.($('#main')!)
     return
   }
   busy = true
   const [lab, pill] = page.label(params)
+  pageLeave()
   await transitionOut(lab, pill)
   ctx?.add(() => {})
   mountPage(page, params)
   $('#main')!.focus({ preventScroll: true })
+  pageEnter(path)
   await transitionIn()
   busy = false
   page.intro?.($('#main')!)
