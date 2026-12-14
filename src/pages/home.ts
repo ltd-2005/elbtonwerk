@@ -142,7 +142,7 @@ function render() {
   </section>
 
   <!-- 16. Booking -->
-  <section class="sec wrap book" id="book" data-wave="hill">
+  <section class="sec wrap book book--tint" id="book">
     <div class="book-l">
       <h2 class="h-xl" data-split>Book <em>a session</em></h2>
       <p data-r="up">Three short steps. You get dates and a fixed quote back, never an automatic invoice.</p>
