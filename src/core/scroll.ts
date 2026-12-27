@@ -26,7 +26,11 @@ export function initScroll() {
       getBoundingClientRect() { return { top: 0, left: 0, width: innerWidth, height: innerHeight } },
       pinType: 'fixed',
     })
-    gsap.ticker.add((t) => lenis!.raf(t * 1000))
+    // Lenis runs first in each tick, so the page has moved before any tween writes a style
+    gsap.ticker.add((t) => lenis!.raf(t * 1000), false, true)
+    // while Lenis glides, the browser's own scroll event repeats what lenis.on('scroll') already reported:
+    // stop it, so ScrollTrigger runs one pass per frame instead of two
+    document.addEventListener('scroll', (e) => { if (e.target === document && l.isScrolling === 'smooth') e.stopImmediatePropagation() }, { capture: true, passive: true })
     gsap.ticker.lagSmoothing(0)
   } else {
     window.addEventListener('scroll', () => ScrollTrigger.update(), { passive: true })

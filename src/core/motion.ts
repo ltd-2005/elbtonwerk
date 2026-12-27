@@ -350,12 +350,39 @@ export function standardReveals(root: HTMLElement) {
   mountGear(root)
 }
 
-/* ---------- Dark stretches: the whole palette eases to dark while one is on screen ---------- */
+/* ---------- Dark stretches ----------
+   Fading the root colour variables restyled and repainted the whole page on every frame of the fade (about
+   640 ms of style work per change at 4x CPU). Instead a sheet in the new background colour fades in behind
+   the content (opacity only, done by the compositor), and the palette flips once, part-way through. */
+let toneFlip = 0
 export function zones(root: HTMLElement) {
   const html = document.documentElement
+  const main = document.getElementById('main') ?? root
+  clearTimeout(toneFlip)
   html.classList.remove('zone-dark')
-  $$('[data-zone="dark"]', root).forEach((z) => ScrollTrigger.create({ trigger: z, start: 'top 55%', end: 'bottom 45%', onToggle: (self) => html.classList.toggle('zone-dark', self.isActive), refreshPriority: -10 }))
-  onCleanup(() => html.classList.remove('zone-dark'))
+  main.querySelector(':scope > .tone')?.remove()
+  const zs = $$('[data-zone="dark"]', root)
+  if (!zs.length) return
+  const box = document.createElement('div')
+  box.className = 'tone'; box.setAttribute('aria-hidden', 'true')
+  box.innerHTML = '<i></i>' // a light sheet from the start, so the texture on top is never doubled with main's own
+  main.prepend(box)
+  let dark = false
+  const active = new Set<Element>()
+  const set = (d: boolean) => {
+    if (d === dark) return
+    dark = d
+    const i = document.createElement('i')
+    if (d) i.className = 'd'
+    box.append(i)
+    const a = i.animate([{ opacity: 0 }, { opacity: 1 }], { duration: prefersReduced ? 0 : 650, easing: 'cubic-bezier(.45, 0, .55, 1)' })
+    a.onfinish = () => { while (i.previousElementSibling) i.previousElementSibling.remove() }
+    clearTimeout(toneFlip)
+    toneFlip = window.setTimeout(() => html.classList.toggle('zone-dark', d), prefersReduced ? 0 : 270)
+  }
+  zs.forEach((z) => ScrollTrigger.create({ trigger: z, start: 'top 55%', end: 'bottom 45%', refreshPriority: -10,
+    onToggle: (self) => { self.isActive ? active.add(z) : active.delete(z); set(active.size > 0) } }))
+  onCleanup(() => { clearTimeout(toneFlip); html.classList.remove('zone-dark'); box.remove() })
 }
 
 export const registerMotion = () => gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin)

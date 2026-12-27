@@ -44,7 +44,7 @@ export function cullSections(main: HTMLElement) {
     (the dark-stretch colour shift above all) and every frame's layer update cheaper. */
 export function cullFar(main: HTMLElement) {
   if (!('contentVisibility' in document.documentElement.style)) return
-  const els = ([...main.children] as HTMLElement[]).filter((c) => !c.classList.contains('cv') && c.offsetHeight > 200)
+  const els = ([...main.children] as HTMLElement[]).filter((c) => !c.classList.contains('cv') && !c.classList.contains('tone') && c.offsetHeight > 200)
   if (!els.length) return
   const off = (e: HTMLElement) => { e.style.contentVisibility = ''; e.style.containIntrinsicSize = '' }
   const io = new IntersectionObserver((es) => es.forEach((en) => {
